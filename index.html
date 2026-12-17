@@ -164,6 +164,16 @@ footer b{color:var(--blue)}
 <div><label for="toQ">To station</label><div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg><input id="toQ" placeholder="New Delhi / NDLS" autocomplete="off"></div><div id="toSug" class="suggest"></div></div>
 <button class="swap" id="swapBtn" type="button" aria-label="Swap stations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13M7 4 4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/></svg></button>
 </div>
+<div class="chips"><span>Assam:</span>
+<button class="chip achip" data-target="fromQ" data-sug="fromSug" data-code="GHY" data-name="Guwahati">Guwahati</button>
+<button class="chip achip" data-target="fromQ" data-sug="fromSug" data-code="KYQ" data-name="Kamakhya Jn">Kamakhya</button>
+<button class="chip achip" data-target="fromQ" data-sug="fromSug" data-code="JID" data-name="Jagi Road">Jagiroad</button>
+<button class="chip achip" data-target="fromQ" data-sug="fromSug" data-code="DBRG" data-name="Dibrugarh">Dibrugarh</button>
+<button class="chip achip" data-target="fromQ" data-sug="fromSug" data-code="SCL" data-name="Silchar">Silchar</button>
+<button class="chip achip" data-target="fromQ" data-sug="fromSug" data-code="LMG" data-name="Lumding Jn">Lumding</button>
+<button class="chip achip" data-target="fromQ" data-sug="fromSug" data-code="RNY" data-name="Rangiya Jn">Rangiya</button>
+<button class="chip achip" data-target="fromQ" data-sug="fromSug" data-code="NBQ" data-name="New Bongaigaon Jn">New Bongaigaon</button>
+</div>
 <label for="routeDate" style="margin-top:14px">Journey date</label>
 <input type="date" id="routeDate">
 <button class="btn" id="routeBtn">Find direct trains</button>
@@ -176,6 +186,14 @@ footer b{color:var(--blue)}
 <label for="stationQ">Station name or code</label>
 <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>
 <input id="stationQ" placeholder="e.g. Guwahati or GHY" autocomplete="off"></div>
+<div class="chips"><span>Assam:</span>
+<button class="chip schip" data-code="GHY" data-name="Guwahati">Guwahati</button>
+<button class="chip schip" data-code="KYQ" data-name="Kamakhya Jn">Kamakhya</button>
+<button class="chip schip" data-code="JID" data-name="Jagi Road">Jagiroad</button>
+<button class="chip schip" data-code="DBRG" data-name="Dibrugarh">Dibrugarh</button>
+<button class="chip schip" data-code="SCL" data-name="Silchar">Silchar</button>
+<button class="chip schip" data-code="JTTN" data-name="Jorhat Town">Jorhat</button>
+</div>
 <div id="stationSug" class="suggest"></div>
 <div id="stationResults" class="suggest"></div>
 </section>
@@ -193,7 +211,7 @@ footer b{color:var(--blue)}
 <section id="detail" class="card hidden"></section>
 </main>
 </div>
-<footer><b>RailTrack</b> · Live data via Loko API · Offline station/train search works without network</footer>
+<footer><b>RailTrack</b> · Live data via Loko API · 221 Assam stations built in for instant search</footer>
 
 <script>
 const API='https://lokox.devh.in';
@@ -203,8 +221,10 @@ const today=()=>new Date().toLocaleDateString('en-CA');
 $('routeDate').value=today();
 const TRAIN_ICON='<span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2M8.5 13.5h.01M15.5 13.5h.01"/></svg></span>';
 
+/* Assam stations embedded for instant autocomplete (name+code, works offline) */
+const ASSAM_STATIONS="GHY|Guwahati;KYQ|Kamakhya Jn;NGC|New Guwahati;AZA|Azara;AGT|Agthori;CGS|Changsari;AMJ|Amin Gaon;NNGE|Narangi;PHI|Panikhaiti;TKC|Thakurkuchi;DGU|Digaru;TTLA|Tetelia;KKET|Kamrup Khetri;JID|Jagi Road;AJRE|Aujari;DML|Dharamtul;CPK|Chaparmukh Jn;RAHA|Raha;NGAN|Nagaon;HBN|Haibargaon;PUQ|Puranigudam;SMGR|Samaguri;AONI|Amoni;SCE|Senchoa Jn;DIU|Dhing;DBZ|Dhing Bazar;MBO|Mairabari;BEE|Bebejia;BTDR|Batadrowa Road;JKB|Jakhalabandha;SLON|Salona;SHTT|Silghat Town;KWM|Kampur;PUY|Phulaguri;HJI|Hojai;JMK|Jamunamukh;JGJN|Jugijan;LKA|Lanka;HWX|Habaipur;LMG|Lumding Jn;LCT|Langcholiet;DHRY|Dhalpukhuri;BRLF|Bar Langfer;MUPA|Mupa;NLN|Nailalung;DPU|Diphu;KHKT|Khotkhoti;BXJ|Bokajan;NJN|Naojan;CJA|Chongajan;SZR|Sarupathar;BRHU|Barahu;BXP|Barpathar;FKG|Furkating Jn;GLGT|Golaghat;KXL|Kamarbandha Ali;KUTI|Khumtai;NMGY|Numaligarh;MXN|Mariani Jn;NCH|Nakachari;TTB|Titabar;KQY|Kharikatia;CMA|Cinnamara;JTTN|Jorhat Town;RWH|Rowriah;BLPR|Badulipar;CFG|Chakiting;LH|Lahing;AGI|Amguri;SLX|Seleng Hat;MZA|Mezenga;SLGR|Simaluguri Jn;SRTN|Sibsagar Town;NZR|Nazira;BOJ|Bhojo;SPK|Sapekhati;BFD|Borhat;LXA|Lakwa;NHK|Naharkatiya;NAM|Namrup;MRHT|Moranhat;DKM|Dikom;DBRG|Dibrugarh;DBRT|Dibrugarh Town;LHL|Lahoal;CHB|Chabua;DJG|Duliajan;BDT|Bordubi Road;NTSK|New Tinsukia Jn;TSK|Tinsukia Jn;MJN|Makum Jn;DBY|Digboi;MRG|Margherita;LEDO|Ledo;BGLI|Bargolai;PNT|Panitola;TII|Tingrai;DMC|Dhemaji;NLP|North Lakhimpur;SPTR|Silapathar;MZS|Murkongselek;HMY|Harmuti;BIZ|Bihpuria;VNE|Viswanath Charali;TZTB|Tezpur;DKGN|Dekargaon;RPAN|Rangapara North Jn;BTZ|Balimara;CGF|Charali;ULG|Udalguri;TNL|Tangla;RNY|Rangiya Jn;NLV|Nalbari;PBL|Pathsala;BPRD|Barpeta Road;SBE|Sorbhog Jn;BNGN|Bongaigaon;NBQ|New Bongaigaon Jn;BJF|Bijni;BSGN|Basugaon;KOJ|Kokrajhar;FKM|Fakiragram;GOGH|Gossaigaon Hat;AYU|Abhayapuri;JPZ|Jogighopa;GLPT|Goalpara Town;DDNI|Dudhnoi;KRNI|Krishnai;DPRA|Dhup Dhara;RGJI|Rangjuli;MRZA|Mirza;BOKO|Boko;CGON|Chaygaon;DBB|Dhubri;GUP|Gauripur;GKJ|Golakganj;AGMN|Agomani;BDYR|Bidyadabri;SPX|Sapatgram;PNVT|Pancharatna;PNB|Panbari;MONJ|Monglajhora;MTJR|Moterjhar;SCL|Silchar;ARCL|Arunachal Jn;SCA|Salchapra;KTX|Katakhal Jn;BPB|Badarpur Jn;BPG|Badarpur Ghat;PNGM|Panchgram;SQF|Sukritipur;HLX|Hilara;BHZ|Bihara;CNE|Chandranathpur;BXK|Bandarkhal;DTC|Ditokcherra;HJO|Harangajao;JTG|Jatinga;HFG|Haflong Hill;LFG|Lower Haflong;MXR|Mahur;MBG|Maibang;LGT|Langting;MGX|Mailongdisa;MYD|Manderdisa;DKE|Dihakho;LKG|Lamsakhang;MGE|Migrendisa;WDA|Wadrengdisa;HTL|Hatikhali;KQI|Kalachand;DCA|Damchara;DJA|Daotuhaja;ELL|Eraligu;BRGM|Baraigram Jn;KNBR|Kanaibazar;KTGM|Kayasthagram;APU|Anipur;DLCR|Dullabcherra;CGX|Chargola;RTBR|Ratabari;CHBN|Chandkhira Bagan;KXJ|Karimganj Jn;NLBR|Nilambazar;PTKD|Patharkandi;BXG|Bhanga;LLBR|Lalabazar;ALGP|Algapur;HKD|Hailakandi;KLCR|Katlicherra;KKGT|Kalkalighat;PKGM|Phakhoagram;RPB|Rupasibari;TRBE|Tarabari;TPK|Tipkai;MZQ|Majgaon;MUGN|Mahutgaon;JRX|Juriagaon;BBGN|Barua Bamungaon;BRNR|Baruanagar;BSI|Basbari;BF|Bagetar;BKS|Balikotia;BHGN|Bhilgaon;CKW|Chalkhoa;DGX|Dagaon;DLDE|Daldali;DMGN|Dhamalgaon;JMRA|Jamira;JMI|Jamguri;LPN|Laopani;LPTA|Longpatia;MOAR|Manipur Bagan;MOBD|Moabund;NMT|Namtiali;OTN|Oating;PKB|Patharkhola;RNGG|Rangaliting;RUP|Rupahigaon;SFR|Safrai;TGE|Thekeraguri".split(';').map(x=>x.split('|'));
 /* Offline fallback database (used only if the API is unreachable) */
-const OFF_STATIONS=[['GHY','Guwahati'],['KYQ','Kamakhya Jn'],['NGC','New Guwahati'],['DBRG','Dibrugarh'],['LMG','Lumding Jn'],['JTTN','Jorhat Town'],['SCL','Silchar'],['APDJ','Alipur Duar Jn'],['NJP','New Jalpaiguri'],['HWH','Howrah Jn'],['SDAH','Sealdah'],['NDLS','New Delhi'],['ANVT','Anand Vihar Terminal'],['DLI','Delhi Jn'],['MMCT','Mumbai Ctrl'],['CSMT','Mumbai CSMT'],['MAS','Chennai Central'],['SBC','KSR Bengaluru'],['HYB','Hyderabad Deccan'],['PNBE','Patna Jn'],['LKO','Lucknow Jn'],['CNB','Kanpur Central'],['JP','Jaipur Jn'],['ADI','Ahmedabad Jn'],['PUNE','Pune Jn'],['BBS','Bhubaneswar']];
+const OFF_STATIONS=[...ASSAM_STATIONS,['APDJ','Alipur Duar Jn'],['NJP','New Jalpaiguri'],['HWH','Howrah Jn'],['SDAH','Sealdah'],['NDLS','New Delhi'],['ANVT','Anand Vihar Terminal'],['DLI','Delhi Jn'],['MMCT','Mumbai Ctrl'],['CSMT','Mumbai CSMT'],['MAS','Chennai Central'],['SBC','KSR Bengaluru'],['HYB','Hyderabad Deccan'],['PNBE','Patna Jn'],['LKO','Lucknow Jn'],['CNB','Kanpur Central'],['JP','Jaipur Jn'],['ADI','Ahmedabad Jn'],['PUNE','Pune Jn'],['BBS','Bhubaneswar'],['DMV','Dimapur'],['AGTL','Agartala']];
 const OFF_TRAINS=[['12505','North East Express'],['12506','North East Express'],['15621','Kamakhya - Anand Vihar Terminal Weekly Express'],['12345','Saraighat Express'],['12346','Saraighat Express'],['15959','Kamrup Express'],['15960','Kamrup Express'],['12951','Mumbai Ctrl - New Delhi Tejas Rajdhani Express'],['12301','Howrah - New Delhi Rajdhani Express'],['12423','Dibrugarh - New Delhi Rajdhani Express'],['20504','Dibrugarh - New Delhi Rajdhani Express'],['15904','Dibrugarh - Chandigarh Express'],['15669','Nagaland Express'],['15769','Alipur Duar - Mariani InterCity Express']];
 
 let lastCall=0;
@@ -253,7 +273,7 @@ const searchTrains=debounce(async q=>{
   }
 });
 $('trainQ').addEventListener('input',e=>searchTrains(e.target.value));
-document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{$('trainQ').value=c.dataset.q;searchTrains(c.dataset.q)}));
+document.querySelectorAll('.chip[data-q]').forEach(c=>c.addEventListener('click',()=>{$('trainQ').value=c.dataset.q;searchTrains(c.dataset.q)}));
 $('trainResults').addEventListener('click',e=>{const it=e.target.closest('[data-train]');if(it)openTrain(it.dataset.train)});
 $('routeResults').addEventListener('click',e=>{const it=e.target.closest('[data-train]');if(it)openTrain(it.dataset.train)});
 
@@ -294,31 +314,48 @@ async function openTrain(num){
   }catch(e){fail(box,'Could not load train '+num+'. Check your connection and tap the train again.')}
 }
 
-/* ---- Station autocomplete (shared) ---- */
+/* ---- Station autocomplete (shared, Assam stations instant & first) ---- */
+const normQ=q=>q.trim().toLowerCase().replace(/\s+/g,'');
+function localStations(q){
+  const ql=normQ(q); if(ql.length<2)return[];
+  const score=([c,n])=>{const cl=c.toLowerCase(),nl=normQ(n);
+    if(cl===ql)return 0; if(nl.startsWith(ql))return 1; if(cl.startsWith(ql))return 2;
+    if(nl.includes(ql))return 3; if(cl.includes(ql))return 4; return 9};
+  return OFF_STATIONS.map(x=>[score(x),x]).filter(([sc])=>sc<9)
+    .sort((a,b)=>a[0]-b[0]||a[1][1].localeCompare(b[1][1])).slice(0,8).map(([,x])=>x);
+}
 function stationSearch(input,sug,onPick){
+  const render=list=>{sug.innerHTML=list.length?list.map(([code,name])=>`<div class="item" data-code="${esc(code)}" data-name="${esc(name)}"><span class="name">${esc(name)}</span><span class="code light">${esc(code)}</span></div>`).join(''):'<div class="msg">No station found.</div>'};
+  const pick=(code,name)=>{input.value=name+' ('+code+')';input.dataset.code=code;sug.innerHTML='';if(onPick)onPick(code,name)};
   const run=debounce(async q=>{
-    if(q.trim().length<2){sug.innerHTML='';return}
-    loading(sug);
+    if(q.trim().length<2)return;
     try{
       const data=await api('/api/v1/search/station?q='+encodeURIComponent(q.trim()));
-      const list=(Array.isArray(data)?data:(data.stations||[])).slice(0,8);
-      sug.innerHTML=list.length?list.map(s=>`<div class="item" data-code="${esc(s.code)}" data-name="${esc(s.name)}"><span class="name">${esc(s.name)}</span><span class="code light">${esc(s.code)}</span></div>`).join(''):'<div class="msg">No station found.</div>';
-    }catch(e){
-      const ql=q.trim().toLowerCase();
-      const list=OFF_STATIONS.filter(([c,n])=>c.toLowerCase().includes(ql)||n.toLowerCase().includes(ql)).slice(0,8);
-      sug.innerHTML=list.length?list.map(([code,name])=>`<div class="item" data-code="${code}" data-name="${esc(name)}"><span class="name">${esc(name)}</span><span class="code light">${code}</span></div>`).join(''):'<div class="msg err">Search unreachable, no offline match.</div>';
-    }
+      const apiList=(Array.isArray(data)?data:(data.stations||[])).map(x=>[x.code,x.name]);
+      const local=localStations(q), seen=new Set(local.map(([c])=>c));
+      const merged=[...local,...apiList.filter(([c])=>c&&!seen.has(c))].slice(0,8);
+      if(normQ(input.value)===normQ(q)||input.value===q)render(merged);
+    }catch(e){/* local Assam results already shown */}
+  },450);
+  input.addEventListener('input',e=>{
+    input.dataset.code='';const q=e.target.value;
+    if(q.trim().length<2){sug.innerHTML='';return}
+    render(localStations(q)); /* instant, no loading wait */
+    run(q);
   });
-  input.addEventListener('input',e=>{input.dataset.code='';run(e.target.value)});
   sug.addEventListener('click',e=>{
     const it=e.target.closest('[data-code]');if(!it)return;
-    input.value=it.dataset.name+' ('+it.dataset.code+')';input.dataset.code=it.dataset.code;sug.innerHTML='';
-    if(onPick)onPick(it.dataset.code,it.dataset.name);
+    pick(it.dataset.code,it.dataset.name);
   });
+  return {pick};
 }
 const codeOf=input=>input.dataset.code||(input.value.match(/\(([A-Z]{2,5})\)\s*$/)||[])[1]||input.value.trim().toUpperCase();
 stationSearch($('fromQ'),$('fromSug'));
 stationSearch($('toQ'),$('toSug'));
+document.querySelectorAll('.achip').forEach(c=>c.addEventListener('click',()=>{
+  const inp=$(c.dataset.target);inp.value=c.dataset.name+' ('+c.dataset.code+')';inp.dataset.code=c.dataset.code;
+  $(c.dataset.sug).innerHTML='';
+}));
 $('swapBtn').addEventListener('click',()=>{
   const a=$('fromQ'),b=$('toQ');
   [a.value,b.value]=[b.value,a.value];
@@ -341,7 +378,7 @@ $('routeBtn').addEventListener('click',async()=>{
 });
 
 /* ---- Live station board ---- */
-stationSearch($('stationQ'),$('stationSug'),async(code,name)=>{
+const stationPick=stationSearch($('stationQ'),$('stationSug'),async(code,name)=>{
   const box=$('stationResults');loading(box);
   try{
     const data=await post('/api/v1/station/live',{station:code,hrs:3});
@@ -354,6 +391,7 @@ stationSearch($('stationQ'),$('stationSug'),async(code,name)=>{
   }catch(e){fail(box,'Live station board failed. Check your connection and try again.')}
 });
 
+document.querySelectorAll('.schip').forEach(c=>c.addEventListener('click',()=>stationPick.pick(c.dataset.code,c.dataset.name)));
 /* ---- PNR ---- */
 $('pnrBtn').addEventListener('click',async()=>{
   const box=$('pnrResults'),pnr=$('pnrQ').value.trim();

@@ -5,194 +5,116 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RailTrack — Indian Train Search, Live Status & PNR</title>
 <meta name="description" content="Search Indian trains and stations, check live running status, direct trains between stations, live station board and PNR status.">
-<meta name="theme-color" content="#07804a">
+<meta name="theme-color" content="#1b7a43">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2307804a'/%3E%3Cpath d='M25 70 L45 30 H60 L75 70 M32 55 H68 M20 80 H80' stroke='%23ffffff' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--blue:#0b3d66;--blue2:#0e5a8a;--sky:#e8f1f8;--accent:#f59e0b;--bg:#eef3f8;--card:#fff;--text:#14202c;--muted:#65798c;--line:#dfe9f1;--green:#15803d;--greenbg:#dcfce7;--red:#dc2626;--redbg:#fee2e2;--radius:20px;--shadow:0 10px 30px rgba(11,61,102,.10),0 2px 6px rgba(11,61,102,.06)}
+:root{--green:#1b7a43;--ink:#202124;--muted:#70757a;--line:#e4e6e5;--red:#c62828;--amber:#e65100}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
-.wrap{max-width:880px;margin:0 auto;padding:0 14px}
-/* ---------- Hero ---------- */
-header{position:relative;overflow:hidden;background:linear-gradient(150deg,#072a47 0%,var(--blue) 45%,var(--blue2) 100%);color:#fff;padding:26px 0 58px}
-header::before{content:"";position:absolute;inset:0;background:
- radial-gradient(560px 260px at 88% -40px,rgba(245,158,11,.28),transparent 60%),
- radial-gradient(420px 220px at -60px 110%,rgba(56,150,210,.35),transparent 60%)}
-.tracks{position:absolute;left:0;right:0;bottom:-6px;width:100%;height:74px;opacity:.5;pointer-events:none}
-header .wrap{position:relative;z-index:1}
-.brand{display:flex;align-items:center;gap:13px}
-.logo{width:52px;height:52px;flex:0 0 52px;border-radius:15px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;backdrop-filter:blur(4px)}
-.logo svg{width:34px;height:34px}
-h1{font-size:31px;font-weight:800;letter-spacing:.2px;line-height:1.05}
-h1 span{color:var(--accent)}
-.sub{opacity:.88;font-size:14px;margin-top:5px}
-.live-badge{display:inline-flex;align-items:center;gap:7px;margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:600}
-.live-badge i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:pulse 1.8s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
-/* ---------- Tabs ---------- */
-nav{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:7px;margin-top:-40px}
-nav button{appearance:none;border:0;background:transparent;color:var(--muted);padding:10px 4px 9px;border-radius:14px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;transition:background .18s,color .18s}
+body{font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff;color:var(--ink);font-size:14px;line-height:1.4;padding-bottom:64px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0}
+header{position:sticky;top:0;z-index:60;background:var(--green);color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+header .wrap{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.logo{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center}
+.logo svg{width:30px;height:30px}
+.logo svg path{stroke:#fff}
+h1{font-size:19px;font-weight:500;letter-spacing:.2px;line-height:1.15}
+h1 span{color:#fff}
+.sub{font-size:11.5px;opacity:.85}
+.live-badge{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;white-space:nowrap}
+.live-badge i{width:7px;height:7px;border-radius:50%;background:#7ee2a8}
+.tracks{display:none}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);max-width:720px;margin:0 auto}
+nav button{appearance:none;border:0;background:none;color:#8a8f8c;padding:7px 2px 6px;font:inherit;font-size:11px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
 nav button svg{width:22px;height:22px}
-nav button.on{background:linear-gradient(150deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 6px 16px rgba(11,61,102,.28)}
-nav button.on svg{color:var(--accent)}
-@media(min-width:640px){nav button{flex-direction:row;justify-content:center;font-size:14.5px;padding:13px 6px}}
-main{padding:16px 0 34px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:19px 17px;margin-bottom:14px;box-shadow:var(--shadow)}
-.card h2.sec{font-size:18px;font-weight:800;display:flex;align-items:center;gap:9px}
-.card h2.sec svg{width:21px;height:21px;color:var(--blue2)}
-.sec-sub{color:var(--muted);font-size:13.5px;margin:3px 0 15px 30px}
-label{font-size:12.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:7px}
+nav button.on{color:var(--green)}
+main{padding:0}
+.card{background:#fff;border-bottom:8px solid #f1f3f1;padding:14px 16px 16px}
+.card h2.sec{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.card h2.sec svg{width:19px;height:19px;color:var(--green)}
+.sec-sub{color:var(--muted);font-size:12.5px;margin:2px 0 12px 27px}
+label{font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
 .field{position:relative}
-.field svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:#93a9bc;pointer-events:none}
-.field input{padding-left:43px}
-input{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:14px;font:inherit;font-size:16px;outline:none;background:#fbfdfe;color:var(--text);transition:border-color .15s,box-shadow .15s}
-input::placeholder{color:#9db1c2}
-input:focus{border-color:var(--blue2);box-shadow:0 0 0 4px rgba(14,90,138,.13);background:#fff}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
-@media(max-width:560px){.row{grid-template-columns:1fr}}
-.swap{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:3;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--blue);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 12px rgba(11,61,102,.16)}
-.swap svg{width:18px;height:18px;transform:rotate(90deg)}
-@media(max-width:560px){.swap{top:50%}.swap svg{transform:rotate(0)}}
-.btn{background:linear-gradient(150deg,var(--blue),var(--blue2));color:#fff;border:0;padding:15px 18px;border-radius:14px;font:inherit;font-size:15.5px;font-weight:750;cursor:pointer;width:100%;margin-top:14px;box-shadow:0 8px 20px rgba(11,61,102,.26);transition:transform .12s,box-shadow .12s}
-.btn:active{transform:scale(.985)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.chips span{font-size:12.5px;color:var(--muted);align-self:center;font-weight:600}
-.chip{border:1.5px solid var(--line);background:#fff;color:var(--blue);padding:7px 13px;border-radius:999px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
-.chip:active{background:var(--sky)}
-/* ---------- Result cards ---------- */
-.suggest{margin-top:12px;display:grid;gap:10px}
-.item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 15px;border:1.5px solid var(--line);border-radius:16px;cursor:pointer;background:#fff;transition:border-color .15s,box-shadow .15s,transform .12s}
-.item:hover{border-color:#bcd4e6;box-shadow:0 6px 18px rgba(11,61,102,.10)}
-.item:active{transform:scale(.99)}
-.item .left{display:flex;gap:12px;align-items:center;min-width:0}
-.ticon{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:var(--sky);color:var(--blue);display:grid;place-items:center}
-.ticon svg{width:24px;height:24px}
-.code{background:var(--blue);color:#fff;font-weight:800;padding:6px 11px;border-radius:10px;font-size:13.5px;letter-spacing:.4px;white-space:nowrap}
-.code.light{background:var(--sky);color:var(--blue)}
-.name{font-weight:700;font-size:15.5px;overflow-wrap:anywhere}
-.small{color:var(--muted);font-size:13px;margin-top:2px}
-.msg{padding:22px 14px;text-align:center;color:var(--muted);font-size:14px;border:1.5px dashed var(--line);border-radius:16px;background:#fbfdfe}
-.msg.plain{border:0;background:transparent;padding:8px}
+.field svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#9aa39c;pointer-events:none}
+.field input{padding-left:38px}
+input{width:100%;padding:12px;border:1px solid #c9cfcb;border-radius:4px;font:inherit;font-size:15px;outline:none;background:#fff;color:var(--ink)}
+input::placeholder{color:#a3aaa5}
+input:focus{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+#trainQ{font-size:16px;padding:14px 12px 14px 42px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+@media(max-width:560px){.row{grid-template-columns:1fr;gap:12px}}
+.swap{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid #c9cfcb;background:#fff;color:var(--green);cursor:pointer;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.swap svg{width:17px;height:17px;transform:rotate(90deg)}
+@media(max-width:560px){.swap{top:50%}.swap svg{transform:none}}
+.btn{background:var(--green);color:#fff;border:0;padding:13px 16px;border-radius:4px;font:inherit;font-size:14px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;width:100%;margin-top:14px}
+.btn:active{background:#145c32}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px;align-items:center}
+.chips span{font-size:12px;color:var(--muted)}
+.chip{border:1px solid #cfe3d4;background:#fff;color:var(--green);padding:5px 10px;border-radius:999px;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer}
+.suggest{margin-top:6px}
+.item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer;background:#fff}
+.item:active{background:#f4f8f5}
+.item .left{display:flex;gap:10px;align-items:center;min-width:0}
+.ticon{width:30px;height:30px;flex:0 0 30px;color:var(--green);display:grid;place-items:center}
+.ticon svg{width:23px;height:23px}
+.code{color:var(--green);font-weight:700;font-size:14px;white-space:nowrap}
+.code.light{color:var(--muted);font-weight:600;font-size:12.5px}
+.name{font-weight:500;font-size:14.5px;overflow-wrap:anywhere}
+.small{color:var(--muted);font-size:12.5px;margin-top:2px}
+.small b{color:var(--ink);font-variant-numeric:tabular-nums}
+.msg{padding:16px 4px;text-align:center;color:var(--muted);font-size:13px}
+.msg.plain{text-align:left;padding:10px 2px 4px;border-bottom:1px solid var(--line)}
 .err{color:var(--red)}
-.spin{display:inline-block;width:17px;height:17px;border:2.5px solid var(--line);border-top-color:var(--blue2);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-4px;margin-right:9px}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
-.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:750;white-space:nowrap}
-.ok{background:var(--greenbg);color:var(--green)}.late{background:var(--redbg);color:var(--red)}
-.amber{background:#fef3c7;color:#92400e}
+.pill{display:inline;font-size:12.5px;font-weight:700;white-space:nowrap}
+.ok{color:var(--green)}.late{color:var(--red)}.amber{color:var(--amber)}
 .hidden{display:none!important}
-/* Station autocomplete dropdown */
-.ac{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:30;background:#fff;border:1.5px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(11,61,102,.20);overflow:auto;max-height:320px}
-.ac-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;border-bottom:1px solid #eef3f8}
+.ac{position:absolute;top:calc(100% + 2px);left:0;right:0;z-index:30;background:#fff;border:1px solid var(--line);border-radius:2px;box-shadow:0 4px 14px rgba(0,0,0,.18);overflow:auto;max-height:320px}
+.ac-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 12px;cursor:pointer;border-bottom:1px solid #f0f2f0}
 .ac-item:last-child{border-bottom:0}
-.ac-item:hover,.ac-item.active{background:var(--sky)}
-.ac-item .name{font-size:15px}
-.ac-item .code{padding:4px 9px;font-size:12.5px}
-.ac-empty{padding:13px 14px;color:var(--muted);font-size:13.5px;text-align:center}
-/* ---------- Detail / timeline ---------- */
-.detail-head{background:linear-gradient(150deg,#072a47,var(--blue2));color:#fff;border-radius:16px;padding:17px;margin:-4px -4px 15px;position:relative;overflow:hidden}
-.detail-head::after{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.35),transparent 65%)}
-.detail-head .num{display:inline-block;background:var(--accent);color:#3a2400;font-weight:850;padding:3px 11px;border-radius:9px;font-size:13.5px;letter-spacing:.5px}
-.detail-head h2{font-size:20px;font-weight:800;margin-top:9px;line-height:1.25;position:relative;z-index:1}
-.route-line{display:flex;align-items:center;gap:9px;margin-top:11px;font-weight:700;font-size:14.5px;position:relative;z-index:1;flex-wrap:wrap}
-.route-line .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;flex:0 0 9px}
-.route-line .dot.end{background:var(--accent)}
-.route-line .dash{flex:1;min-width:26px;border-top:2px dashed rgba(255,255,255,.45);position:relative}
-.days{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;position:relative;z-index:1}
-.days span{font-size:11.5px;font-weight:750;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.13);color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.18)}
-.days span.on{background:#fff;color:var(--blue)}
-h3.sec{font-size:15.5px;font-weight:800;margin:19px 0 11px;display:flex;align-items:center;gap:8px}
-h3.sec::after{content:"";flex:1;border-top:1.5px solid var(--line)}
-.tl{position:relative;margin-left:7px}
-.tl::before{content:"";position:absolute;left:5px;top:12px;bottom:12px;width:2.5px;border-radius:2px;background:linear-gradient(var(--blue2),#bcd4e6)}
-.stop{position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:9px 2px 9px 28px;border-bottom:1px solid #eef3f8}
+.ac-item:hover,.ac-item.active{background:#eef6f0}
+.ac-empty{padding:12px;color:var(--muted);font-size:13px;text-align:center}
+.detail-head{border-bottom:1px solid var(--line);padding:2px 0 12px;margin-bottom:4px}
+.detail-head .num{color:var(--green);font-weight:700;font-size:14px;letter-spacing:.4px}
+.detail-head h2{font-size:17px;font-weight:600;margin-top:2px;line-height:1.3}
+.route-line{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13.5px;font-weight:500}
+.route-line .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:0 0 8px}
+.route-line .dot.end{background:#fff;border:2px solid var(--green)}
+.route-line .dash{flex:1;border-top:2px solid #cfe3d4}
+.days{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.days span{font-size:11px;font-weight:600;padding:3px 7px;border:1px solid var(--line);border-radius:3px;color:#b3b8b4}
+.days span.on{color:var(--green);border-color:#9fd0ae;background:#eef6f0}
+h3.sec{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+.tl{position:relative;margin-left:4px}
+.tl::before{content:"";position:absolute;left:5px;top:14px;bottom:14px;width:2px;background:#cfe3d4}
+.stop{position:relative;display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:9px 2px 9px 24px;border-bottom:1px solid #f0f2f0}
 .stop:last-child{border-bottom:0}
-.stop::before{content:"";position:absolute;left:0;top:15px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--blue2);z-index:1}
-.stop.first::before{background:#4ade80;border-color:#16a34a}
-.stop.last::before{background:var(--accent);border-color:#d97706}
-.stop .st{font-weight:700;font-size:14.5px}
-.stop .st b{color:var(--blue)}
-.stop .times{color:var(--muted);font-size:13px}
-.stop .times b{color:var(--text);font-variant-numeric:tabular-nums}
-.stop .meta{text-align:right;font-size:12.5px;color:var(--muted);align-self:center}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
-@media(max-width:480px){.grid2{grid-template-columns:1fr 1fr}}
-.stat{background:#f4f9fc;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.stat .k{font-size:11.5px;font-weight:750;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
-.stat .v{font-weight:800;font-size:15.5px;margin-top:3px;overflow-wrap:anywhere}
-footer{text-align:center;color:var(--muted);font-size:12.5px;padding:6px 16px 30px}
-footer b{color:var(--blue)}
-/* UI polish */
-body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-.wrap{max-width:840px}
-.card{padding:22px 20px}
-.card h2.sec{letter-spacing:-.2px}
-.sec-sub{margin-bottom:18px}
-label{font-size:11.5px;letter-spacing:.7px}
-input{border-radius:13px;padding:14px 15px}
-.btn{border-radius:13px;letter-spacing:.2px}
-.btn:hover{box-shadow:0 10px 24px rgba(11,61,102,.32)}
-nav{padding:8px}
-.item{padding:15px 16px}
-footer{padding-bottom:36px}
-@media(max-width:560px){.card{padding:19px 16px}h1{font-size:28px}header{padding:22px 0 54px}.item{padding:13px 14px}.code{padding:5px 9px}}
+.stop::before{content:"";position:absolute;left:0;top:14px;width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid #9fb8a8;z-index:1}
+.stop.first::before{background:var(--green);border-color:var(--green)}
+.stop.last::before{border-color:var(--green)}
+.stop .st{font-size:14px}
+.stop .st b{font-weight:700}
+.stop .times{color:var(--muted);font-size:12.5px}
+.stop .times b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
+.stop .meta{text-align:right;font-size:12px;color:var(--muted);align-self:center}
+.stop.passed{opacity:.55}
+.stop.current{background:#eef6f0}
+.stop.current .st{font-weight:700;color:var(--green)}
+.stop.current::before{background:var(--green);border-color:#fff;box-shadow:0 0 0 2px var(--green);width:10px;height:10px;left:-1px}
+.here{display:inline-block;background:var(--green);color:#fff;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:3px;margin-left:7px;vertical-align:1px;text-transform:uppercase;letter-spacing:.4px}
+.here svg{display:none}
+.card-route{display:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:8px}
+.stat{padding:10px 4px;border-bottom:1px solid #f0f2f0}
+.stat .k{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+.stat .v{font-weight:600;font-size:14.5px;margin-top:2px;overflow-wrap:anywhere}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:14px 16px 20px}
+footer b{color:var(--green)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-/* ---- Where-is-my-train inspired redesign: clean white/green, original ---- */
-:root{--blue:#07804a;--blue2:#0a9a58;--sky:#e7f6ee;--accent:#ffb300;--bg:#f4f7f4;--line:#e2eae3;--muted:#6b7a6e;--text:#17231a;--shadow:0 2px 10px rgba(20,60,35,.07),0 1px 3px rgba(20,60,35,.05);--radius:16px}
-body{background:var(--bg)}
-header{background:#fff;color:var(--text);padding:16px 0 18px;border-bottom:1px solid var(--line)}
-header::before{background:radial-gradient(520px 200px at 95% -60px,rgba(10,154,88,.14),transparent 60%)}
-.tracks{display:none}
-.logo{background:#07804a;border:0;border-radius:14px}
-.logo svg path{stroke:#fff}
-h1{font-size:27px;color:#12261a}h1 span{color:#07804a}
-.sub{color:var(--muted)}
-.live-badge{background:#e7f6ee;border:1px solid #bfe6cf;color:#067a45}
-.live-badge i{background:#0a9a58}
-nav{margin-top:14px;border-radius:16px;padding:6px}
-nav button.on{background:#07804a;box-shadow:0 4px 12px rgba(7,128,74,.30)}
-nav button.on svg{color:#fff}
-.card{border-radius:16px}
-.card h2.sec svg{color:#07804a}
-input{background:#fff;border-color:#cfddd2}
-input:focus{border-color:#0a9a58;box-shadow:0 0 0 4px rgba(10,154,88,.14)}
-#trainQ{font-size:18px;padding:17px 15px 17px 48px;border:2px solid #0a9a58;border-radius:16px;box-shadow:0 4px 16px rgba(7,128,74,.12)}
-.field svg{color:#7fa58c}
-.btn{background:#07804a;box-shadow:0 6px 16px rgba(7,128,74,.28);border-radius:14px;font-size:16px}
-.chip{color:#067a45;border-color:#bfe6cf;background:#f2fbf5}
-.item{border-radius:14px}
-.item:hover{border-color:#9fd4b4;box-shadow:0 4px 14px rgba(7,128,74,.10)}
-.ticon{background:#e7f6ee;color:#07804a;border-radius:50%}
-.code{background:#07804a}
-.code.light{background:#e7f6ee;color:#067a45}
-.detail-head{background:linear-gradient(150deg,#065f38,#0a9a58);border-radius:14px}
-.detail-head .num{background:#fff;color:#067a45}
-.route-line .dot{background:#fff}.route-line .dot.end{background:#ffb300}
-.days span.on{color:#067a45}
-.tl::before{background:linear-gradient(#0a9a58,#cdeeda);left:6px;width:3px}
-.stop::before{border-color:#0a9a58;width:13px;height:13px}
-.stop.first::before{background:#0a9a58;border-color:#067a45}
-.stop.last::before{background:#ffb300;border-color:#e69c00}
-.stop .st b{color:#067a45}
-.stop.passed{opacity:.62}
-.stop.current{background:#eefaf2;border-radius:12px}
-.stop.current::before{background:#07804a;border-color:#fff;box-shadow:0 0 0 3px #0a9a58}
-.here{display:inline-flex;align-items:center;gap:5px;background:#07804a;color:#fff;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;margin-left:7px;vertical-align:2px}
-.here svg{width:14px;height:14px}
-.card-route{display:flex;align-items:center;gap:7px;margin-top:7px;color:#8aa391;font-size:11px;font-weight:700}
-.card-route i{width:7px;height:7px;border-radius:50%;background:#0a9a58;flex:0 0 7px}
-.card-route i.end{background:#ffb300}
-.card-route em{flex:1;border-top:2px dashed #bfe6cf;position:relative}
-.card-route em::after{content:"";position:absolute;left:45%;top:-5px;width:8px;height:8px;border-radius:50%;background:#07804a;border:2px solid #fff;box-shadow:0 0 0 1.5px #0a9a58}
-.stat{background:#f2fbf5}
-footer b{color:#067a45}
-@media(max-width:640px){
- body{padding-bottom:78px}
- nav{position:fixed;left:10px;right:10px;bottom:10px;z-index:50;margin:0;border-radius:18px;box-shadow:0 10px 30px rgba(10,50,28,.22)}
- nav button{font-size:11.5px;padding:8px 2px}
- header{padding:14px 0 14px}
-}
 </style>
 </head>
 <body>
@@ -203,10 +125,10 @@ footer b{color:#067a45}
 <div class="logo"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M25 72 L45 30 H60 L75 72 M32 56 H68 M18 82 H82" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <div>
 <h1>Rail<span>Track</span></h1>
-<p class="sub">Train kahan hai? Live status, station board &amp; PNR — sab ek jagah.</p>
+<p class="sub">Live train status &amp; PNR</p>
 </div>
 </div>
-<div class="live-badge"><i></i>Live train data</div>
+<div class="live-badge"><i></i>LIVE</div>
 </div>
 </header>
 
@@ -220,11 +142,11 @@ footer b{color:#067a45}
 
 <main>
 <section id="tab-train" class="card">
-<h2 class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>Train khojein · Search train</h2>
-<p class="sec-sub">Number ya naam likho — tap karo, live status aur schedule milega.</p>
+<h2 class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>Search train</h2>
+<p class="sec-sub">Enter train number or name for live status and schedule.</p>
 <label for="trainQ">Train number or name</label>
 <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2"/></svg>
-<input id="trainQ" placeholder="Train number ya naam — 12951, Rajdhani…" autocomplete="off"></div>
+<input id="trainQ" placeholder="Search train — 12951, Rajdhani…" autocomplete="off"></div>
 <div class="chips"><span>Popular:</span>
 <button class="chip" data-q="12505">12505 North East</button>
 <button class="chip" data-q="12345">12345 Saraighat</button>
@@ -232,39 +154,39 @@ footer b{color:#067a45}
 <button class="chip" data-q="15959">15959 Kamrup</button>
 </div>
 <div id="trainResults" class="suggest"><div class="msg">Type at least 2 characters to search trains.</div></div>
-</section>
-
-<section id="tab-route" class="card hidden">
-<h2 class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M6 16.4V10a3 3 0 0 1 3-3h6.4" stroke-dasharray="3.5 3.5"/></svg>Do station ke beech train</h2>
-<p class="sec-sub">Seedhi direct trains, sirf exact stations.</p>
+<div id="betweenHome" style="margin-top:18px;border-top:8px solid #f1f3f1;margin-left:-16px;margin-right:-16px;padding:14px 16px 0">
+<h2 class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M6 16.4V10a3 3 0 0 1 3-3h6.4" stroke-dasharray="3.5 3.5"/></svg>Trains between stations</h2>
+<p class="sec-sub">Direct trains between exact stations.</p>
 <div class="row">
-<div><label for="fromQ">From station</label><div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg><input id="fromQ" placeholder="Guwahati / GHY" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="fromAC"><div class="ac hidden" id="fromAC" role="listbox"></div></div></div>
-<div><label for="toQ">To station</label><div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg><input id="toQ" placeholder="New Delhi / NDLS" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="toAC"><div class="ac hidden" id="toAC" role="listbox"></div></div></div>
+<div><label for="fromQ">From</label><div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg><input id="fromQ" placeholder="Guwahati / GHY" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="fromAC"><div class="ac hidden" id="fromAC" role="listbox"></div></div></div>
+<div><label for="toQ">To</label><div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg><input id="toQ" placeholder="New Delhi / NDLS" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="toAC"><div class="ac hidden" id="toAC" role="listbox"></div></div></div>
 <button class="swap" id="swapBtn" type="button" aria-label="Swap stations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13M7 4 4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/></svg></button>
 </div>
 <label for="routeDate" style="margin-top:14px">Journey date</label>
 <input type="date" id="routeDate">
-<button class="btn" id="routeBtn">Trains dikhao</button>
+<button class="btn" id="routeBtn">Search trains</button>
 <div id="routeResults" class="suggest"></div>
+</div>
 </section>
 
+
 <section id="tab-station" class="card hidden">
-<h2 class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M2.5 21h19M9.5 21v-6h5v6"/></svg>Station par live trains</h2>
+<h2 class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M2.5 21h19M9.5 21v-6h5v6"/></svg>Live station board</h2>
 <p class="sec-sub">Trains arriving and departing in the next 3 hours.</p>
 <label for="stationQ">Station name or code</label>
 <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>
 <input id="stationQ" placeholder="e.g. Guwahati or GHY" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="stationAC"><div class="ac hidden" id="stationAC" role="listbox"></div></div>
-<button class="btn" id="stationBtn">Live board dikhao</button>
+<button class="btn" id="stationBtn">Show live board</button>
 <div id="stationResults" class="suggest"></div>
 </section>
 
 <section id="tab-pnr" class="card hidden">
-<h2 class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z"/></svg>PNR status check karein</h2>
+<h2 class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z"/></svg>PNR status</h2>
 <p class="sec-sub">Booking status, chart preparation and passenger details.</p>
 <label for="pnrQ">10-digit PNR number</label>
 <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h14M5 9h14M5 14h9M5 19h6"/></svg>
 <input id="pnrQ" inputmode="numeric" maxlength="10" placeholder="e.g. 1234567890" autocomplete="off"></div>
-<button class="btn" id="pnrBtn">PNR check karo</button>
+<button class="btn" id="pnrBtn">Check PNR</button>
 <div id="pnrResults" class="suggest"></div>
 </section>
 
@@ -308,7 +230,10 @@ const debounce=(fn,ms=450)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout((
 $('tabs').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  ['train','route','station','pnr'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));
+  const tab=b.dataset.tab==='route'?'train':b.dataset.tab;
+  ['train','station','pnr'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==tab));
+  if(b.dataset.tab==='route')$('betweenHome').scrollIntoView({behavior:'smooth',block:'start'});
+  else window.scrollTo({top:0,behavior:'smooth'});
 });
 
 /* ---- Train search ---- */
@@ -360,7 +285,7 @@ async function openTrain(num){
         liveHtml='<div class="tl">'+rows.map((r,i)=>{
           const d=r.delay_in_arrival??r.delay??0;
           const cls=(i===0?' first':(i===rows.length-1?' last':''))+(i<curIdx?' passed':(i===curIdx?' current':''));
-          const here=i===curIdx?'<span class="here"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2"/></svg>Train yahan hai</span>':'';
+          const here=i===curIdx?'<span class="here"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2"/></svg>Train here</span>':'';
           return `<div class="stop${cls}"><div><div class="st"><b>${esc(r.station_code||r.code||'')}</b>${r.station_name?' · '+esc(r.station_name):''}${here}</div><div class="times">Arr <b>${esc(r.actual_arrival_time||r.arr_time||'—')}</b> · Dep <b>${esc(r.actual_departure_time||r.dep_time||'—')}</b></div></div><div class="meta">${d>0?'<span class="pill late">'+esc(d)+' min late</span>':'<span class="pill ok">On time</span>'}</div></div>`;
         }).join('')+'</div>';
       }

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RailTrack — Indian Train Search, Live Status & PNR</title>
+<meta name="description" content="Search Indian trains and stations, check live running status, direct trains between stations, live station board and PNR status.">
+<meta name="theme-color" content="#0b3d66">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b3d66'/%3E%3Cpath d='M25 70 L45 30 H60 L75 70 M32 55 H68 M20 78 H80' stroke='white' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#0b3d66;--accent:#f59e0b;--bg:#f4f7fa;--card:#fff;--text:#17212b;--muted:#66788a;--line:#e2eaf1;--green:#15803d;--red:#dc2626}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(135deg,#0b3d66,#0e5a8a);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px}
+header .wrap{padding:0}
+h1{font-size:28px;letter-spacing:.2px}h1 span{color:var(--accent)}
+.sub{opacity:.85;font-size:14px;margin-top:4px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+nav button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);padding:9px 14px;border-radius:999px;font-size:14px;cursor:pointer}
+nav button.on{background:#fff;color:var(--blue);font-weight:700}
+main{padding:18px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(11,61,102,.06)}
+label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:6px}
+input{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;outline:none;background:#fff}
+input:focus{border-color:var(--blue)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.btn{background:var(--blue);color:#fff;border:0;padding:13px 18px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;width:100%;margin-top:12px}
+.btn:active{transform:scale(.99)}
+.suggest{margin-top:8px}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
+.item:hover{background:#f0f6fb}
+.item:last-child{border-bottom:0}
+.code{background:#e8f1f8;color:var(--blue);font-weight:800;padding:4px 9px;border-radius:8px;font-size:13px;white-space:nowrap}
+.name{font-weight:600}.small{color:var(--muted);font-size:13px;margin-top:2px}
+.msg{padding:14px;text-align:center;color:var(--muted);font-size:14px}
+.err{color:var(--red)}
+.spin{display:inline-block;width:16px;height:16px;border:2.5px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px;padding:8px 6px;border-bottom:2px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700}
+.ok{background:#dcfce7;color:var(--green)}.late{background:#fee2e2;color:var(--red)}
+h2{font-size:19px;margin-bottom:4px}h3{font-size:16px;margin:14px 0 6px}
+.hidden{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+.swap{align-self:end}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Rail<span>Track</span></h1>
+<p class="sub">Train search · Live status · Direct trains · Station board · PNR</p>
+<nav id="tabs">
+<button data-tab="train" class="on">Trains</button>
+<button data-tab="route">Between Stations</button>
+<button data-tab="station">Live Station</button>
+<button data-tab="pnr">PNR Status</button>
+</nav>
+</div></header>
+
+<main class="wrap">
+<section id="tab-train" class="card">
+<label for="trainQ">Search train by number or name</label>
+<input id="trainQ" placeholder="e.g. 12951 or Rajdhani or Kamakhya" autocomplete="off">
+<div id="trainResults" class="suggest"><div class="msg">Type at least 2 characters. Try 12505, 15621 or “North East”.</div></div>
+</section>
+
+<section id="tab-route" class="card hidden">
+<div class="row">
+<div><label for="fromQ">From station</label><input id="fromQ" placeholder="Guwahati / GHY" autocomplete="off"><div id="fromSug" class="suggest"></div></div>
+<div><label for="toQ">To station</label><input id="toQ" placeholder="New Delhi / NDLS" autocomplete="off"><div id="toSug" class="suggest"></div></div>
+</div>
+<label for="routeDate" style="margin-top:12px">Journey date</label>
+<input type="date" id="routeDate">
+<button class="btn" id="routeBtn">Find direct trains</button>
+<div id="routeResults" class="suggest"></div>
+</section>
+
+<section id="tab-station" class="card hidden">
+<label for="stationQ">Station name or code</label>
+<input id="stationQ" placeholder="e.g. Guwahati or GHY" autocomplete="off">
+<div id="stationSug" class="suggest"></div>
+<div id="stationResults" class="suggest"></div>
+</section>
+
+<section id="tab-pnr" class="card hidden">
+<label for="pnrQ">10-digit PNR number</label>
+<input id="pnrQ" inputmode="numeric" maxlength="10" placeholder="e.g. 1234567890" autocomplete="off">
+<button class="btn" id="pnrBtn">Check PNR status</button>
+<div id="pnrResults" class="suggest"></div>
+</section>
+
+<section id="detail" class="card hidden"></section>
+</main>
+<footer>Live data via Loko API · Offline station/train search works without network</footer>
+
+<script>
+const API='https://lokox.devh.in';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toLocaleDateString('en-CA');
+$('routeDate').value=today();
+
+/* Offline fallback database (used only if the API is unreachable) */
+const OFF_STATIONS=[['GHY','Guwahati'],['KYQ','Kamakhya Jn'],['NGC','New Guwahati'],['DBRG','Dibrugarh'],['LMG','Lumding Jn'],['JTTN','Jorhat Town'],['SCL','Silchar'],['APDJ','Alipur Duar Jn'],['NJP','New Jalpaiguri'],['HWH','Howrah Jn'],['SDAH','Sealdah'],['NDLS','New Delhi'],['ANVT','Anand Vihar Terminal'],['DLI','Delhi Jn'],['MMCT','Mumbai Ctrl'],['CSMT','Mumbai CSMT'],['MAS','Chennai Central'],['SBC','KSR Bengaluru'],['HYB','Hyderabad Deccan'],['PNBE','Patna Jn'],['LKO','Lucknow Jn'],['CNB','Kanpur Central'],['JP','Jaipur Jn'],['ADI','Ahmedabad Jn'],['PUNE','Pune Jn'],['BBS','Bhubaneswar'],['GHY','Guwahati']];
+const OFF_TRAINS=[['12505','North East Express'],['12506','North East Express'],['15621','Kamakhya - Anand Vihar Terminal Weekly Express'],['12345','Saraighat Express'],['12346','Saraighat Express'],['15959','Kamrup Express'],['15960','Kamrup Express'],['12951','Mumbai Ctrl - New Delhi Tejas Rajdhani Express'],['12301','Howrah - New Delhi Rajdhani Express'],['12423','Dibrugarh - New Delhi Rajdhani Express'],['20504','Dibrugarh - New Delhi Rajdhani Express'],['15904','Dibrugarh - Chandigarh Express'],['15669','Nagaland Express'],['15769','Alipur Duar - Mariani InterCity Express']];
+
+let lastCall=0;
+async function api(path,opts={}){
+  const wait=Math.max(0,260-(Date.now()-lastCall)); /* stay under 4 req/sec */
+  if(wait)await new Promise(r=>setTimeout(r,wait));
+  lastCall=Date.now();
+  const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),20000);
+  try{
+    const res=await fetch(API+path,{...opts,signal:ctrl.signal,headers:{'Content-Type':'application/json',...(opts.headers||{})}});
+    if(!res.ok)throw new Error('Server returned '+res.status);
+    return await res.json();
+  }finally{clearTimeout(t)}
+}
+const post=(path,body)=>api(path,{method:'POST',body:JSON.stringify(body)});
+const loading=el=>{el.innerHTML='<div class="msg"><span class="spin"></span>Loading…</div>'};
+const fail=(el,msg)=>{el.innerHTML='<div class="msg err">'+esc(msg)+'</div>'};
+const debounce=(fn,ms=450)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}};
+
+/* Tabs */
+$('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  ['train','route','station','pnr'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));
+});
+
+/* ---- Train search ---- */
+function trainItems(list){
+  return list.map(t=>{
+    const num=t.number||Object.keys(t)[0],name=t.name||t[num];
+    return `<div class="item" data-train="${esc(num)}"><div><div class="name">${esc(name)}</div><div class="small">Tap for schedule & live status</div></div><span class="code">${esc(num)}</span></div>`;
+  }).join('');
+}
+const searchTrains=debounce(async q=>{
+  const box=$('trainResults');
+  if(q.trim().length<2){box.innerHTML='<div class="msg">Type at least 2 characters.</div>';return}
+  loading(box);
+  try{
+    const data=await api('/api/v1/search/train?q='+encodeURIComponent(q.trim()));
+    const list=Array.isArray(data)?data:(data.trains||data.results||[]);
+    box.innerHTML=list.length?trainItems(list.slice(0,15)):'<div class="msg">No trains found for “'+esc(q)+'”. Check the number or spelling.</div>';
+  }catch(e){
+    const ql=q.trim().toLowerCase();
+    const list=OFF_TRAINS.filter(([n,name])=>n.includes(ql)||name.toLowerCase().includes(ql)).map(([number,name])=>({number,name}));
+    box.innerHTML=(list.length?'<div class="msg">Offline results (live search unreachable)</div>'+trainItems(list):'<div class="msg err">Live search unreachable and no offline match. Check your connection and try again.</div>');
+  }
+});
+$('trainQ').addEventListener('input',e=>searchTrains(e.target.value));
+$('trainResults').addEventListener('click',e=>{const it=e.target.closest('[data-train]');if(it)openTrain(it.dataset.train)});
+$('routeResults').addEventListener('click',e=>{const it=e.target.closest('[data-train]');if(it)openTrain(it.dataset.train)});
+
+/* ---- Train detail: schedule + live status ---- */
+async function openTrain(num){
+  const box=$('detail');box.classList.remove('hidden');loading(box);
+  box.scrollIntoView({behavior:'smooth'});
+  try{
+    const [sch,live]=await Promise.allSettled([
+      post('/api/v1/train/schedule',{train:String(num)}),
+      post('/api/v1/train/live/status',{train_number:String(num),date:today(),provider:'wimt'})
+    ]);
+    if(sch.status!=='fulfilled')throw new Error('schedule failed');
+    const s=sch.value;
+    const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    const runs=(s.running_days||'').split('').map((d,i)=>d==='1'?days[i]:null).filter(Boolean).join(', ');
+    let liveHtml='<div class="msg">Live status not available right now.</div>';
+    if(live.status==='fulfilled'){
+      const rows=(live.value.days_schedule||live.value.stations||[]);
+      if(rows.length){
+        liveHtml='<table><tr><th>Station</th><th>Arr</th><th>Dep</th><th>Delay</th></tr>'+rows.map(r=>{
+          const d=r.delay_in_arrival??r.delay??0;
+          return `<tr><td><b>${esc(r.station_code||r.code||'')}</b></td><td>${esc(r.actual_arrival_time||r.arr_time||'—')}</td><td>${esc(r.actual_departure_time||r.dep_time||'—')}</td><td>${d>0?'<span class="pill late">'+esc(d)+' min late</span>':'<span class="pill ok">On time</span>'}</td></tr>`;
+        }).join('')+'</table>';
+      }
+    }
+    box.innerHTML=`<h2>${esc(s.train_number||num)} · ${esc(s.train_name||'')}</h2>
+      <div class="small">${esc(s.from_stn||'')} → ${esc(s.to_stn||'')}${runs?' · Runs: '+esc(runs):''}</div>
+      <h3>Live status today</h3>${liveHtml}
+      <h3>Schedule</h3>
+      <table><tr><th>Station</th><th>Arr</th><th>Dep</th><th>Km</th><th>Day</th></tr>
+      ${(s.stations||[]).filter(st=>st.is_stop!==false).map(st=>`<tr><td><b>${esc(st.code)}</b> ${esc(st.name||'')}</td><td>${esc(st.arr_time||'—')}</td><td>${esc(st.dep_time||'—')}</td><td>${esc(st.distance_km??'')}</td><td>${esc(st.day??'')}</td></tr>`).join('')}
+      </table>`;
+  }catch(e){fail(box,'Could not load train '+num+'. Check your connection and tap the train again.')}
+}
+
+/* ---- Station autocomplete (shared) ---- */
+function stationSearch(input,sug,onPick){
+  const run=debounce(async q=>{
+    if(q.trim().length<2){sug.innerHTML='';return}
+    loading(sug);
+    try{
+      const data=await api('/api/v1/search/station?q='+encodeURIComponent(q.trim()));
+      const list=(Array.isArray(data)?data:(data.stations||[])).slice(0,8);
+      sug.innerHTML=list.length?list.map(s=>`<div class="item" data-code="${esc(s.code)}" data-name="${esc(s.name)}"><span class="name">${esc(s.name)}</span><span class="code">${esc(s.code)}</span></div>`).join(''):'<div class="msg">No station found.</div>';
+    }catch(e){
+      const ql=q.trim().toLowerCase();
+      const list=OFF_STATIONS.filter(([c,n])=>c.toLowerCase().includes(ql)||n.toLowerCase().includes(ql)).slice(0,8);
+      sug.innerHTML=list.length?list.map(([code,name])=>`<div class="item" data-code="${code}" data-name="${esc(name)}"><span class="name">${esc(name)}</span><span class="code">${code}</span></div>`).join(''):'<div class="msg err">Search unreachable, no offline match.</div>';
+    }
+  });
+  input.addEventListener('input',e=>{input.dataset.code='';run(e.target.value)});
+  sug.addEventListener('click',e=>{
+    const it=e.target.closest('[data-code]');if(!it)return;
+    input.value=it.dataset.name+' ('+it.dataset.code+')';input.dataset.code=it.dataset.code;sug.innerHTML='';
+    if(onPick)onPick(it.dataset.code,it.dataset.name);
+  });
+}
+const codeOf=input=>input.dataset.code||(input.value.match(/\(([A-Z]{2,5})\)\s*$/)||[])[1]||input.value.trim().toUpperCase();
+stationSearch($('fromQ'),$('fromSug'));
+stationSearch($('toQ'),$('toSug'));
+
+/* ---- Route search ---- */
+$('routeBtn').addEventListener('click',async()=>{
+  const box=$('routeResults'),from=codeOf($('fromQ')),to=codeOf($('toQ')),date=$('routeDate').value||today();
+  if(!from||!to){fail(box,'Pick both From and To stations from the suggestions.');return}
+  loading(box);
+  try{
+    const data=await post('/api/v1/search/route',{from,to,date});
+    const list=data.trains||[];
+    box.innerHTML=list.length?`<div class="msg">${list.length} direct train(s) ${esc(from)} → ${esc(to)} on ${esc(date)} (nearby stations included)</div>`+
+      list.map(t=>`<div class="item" data-train="${esc(t.number)}"><div><div class="name">${esc(t.name)}</div><div class="small">${esc(t.from_name||t.from_code||'')} ${esc(t.dep_time||'')} → ${esc(t.to_name||t.to_code||'')} ${esc(t.arr_time||'')} · ${esc(t.duration||'')}</div></div><span class="code">${esc(t.number)}</span></div>`).join('')
+      :'<div class="msg">No direct trains found for this date. Try another date or nearby station.</div>';
+  }catch(e){fail(box,'Route search failed. Check stations/date and your connection, then try again.')}
+});
+
+/* ---- Live station board ---- */
+stationSearch($('stationQ'),$('stationSug'),async(code,name)=>{
+  const box=$('stationResults');loading(box);
+  try{
+    const data=await post('/api/v1/station/live',{station:code,hrs:3});
+    const list=data.trains||[];
+    const fmt=v=>typeof v==='number'?String(Math.floor(v/60)%24).padStart(2,'0')+':'+String(v%60).padStart(2,'0'):v;
+    box.innerHTML=list.length?`<div class="msg">Trains at ${esc(name)} (${esc(code)}) in next 3 hours</div>`+
+      list.slice(0,25).map(t=>{const st=t.from_stop||{};return `<div class="item" data-train="${esc(t.number)}"><div><div class="name">${esc(t.name)}</div><div class="small">To ${esc(t.to_name||t.to_code||'')} · Arr ${esc(fmt(st.arr_time)||'—')} · Dep ${esc(fmt(st.dep_time)||'—')}${st.platform&&st.platform!=='0'?' · PF '+esc(st.platform):''}</div></div><span class="code">${esc(t.number)}</span></div>`}).join('')
+      :'<div class="msg">No trains in the next 3 hours at this station.</div>';
+    box.querySelectorAll('[data-train]').forEach(el=>el.addEventListener('click',()=>openTrain(el.dataset.train)));
+  }catch(e){fail(box,'Live station board failed. Check your connection and try again.')}
+});
+
+/* ---- PNR ---- */
+$('pnrBtn').addEventListener('click',async()=>{
+  const box=$('pnrResults'),pnr=$('pnrQ').value.trim();
+  if(!/^\d{10}$/.test(pnr)){fail(box,'Enter a valid 10-digit PNR number.');return}
+  loading(box);
+  try{
+    const d=await post('/api/v1/pnr-details',{pnr});
+    if(!d.train_number){box.innerHTML='<div class="msg">No details found for this PNR. It may be invalid, flushed, or not yet generated.</div>';return}
+    box.innerHTML=`<h2>${esc(d.train_number)} · ${esc(d.train_name||'')}</h2>
+      <div class="small">Journey: ${esc(d.doj||'—')} · Class ${esc(d.class||'—')} · Quota ${esc(d.quota||'—')} · Chart ${d.chart_prepared?'prepared':'not prepared'}</div>
+      <div class="small">${esc(d.boarding_station?.name||'')} (${esc(d.boarding_station?.code||'')}) → ${esc(d.destination_station?.name||'')} (${esc(d.destination_station?.code||'')})</div>
+      <h3>Passengers</h3>
+      ${(d.passengers||[]).map((p,i)=>`<div class="item"><span class="name">Passenger ${i+1}</span><span class="small">${esc(p.current_status||p.booking_status||p.status||JSON.stringify(p))}</span></div>`).join('')||'<div class="msg">Passenger details not available.</div>'}`;
+  }catch(e){fail(box,'PNR check failed. Check your connection and try again.')}
+});
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

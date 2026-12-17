@@ -1,0 +1,7 @@
+# RailTrack
+
+Indian train search, live running status, direct trains between stations, live station board and PNR status.
+
+Live data: [Loko API](https://loko.devh.in/docs) (`https://lokox.devh.in`, no auth, CORS enabled). Calls are made only on user action, debounced and rate-limited client-side. A small embedded station/train list provides offline search fallback when the API is unreachable.
+
+Live: https://sauravhhh.com/RailTrack/

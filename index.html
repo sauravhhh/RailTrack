@@ -429,13 +429,23 @@ $('routeBtn').addEventListener('click',async()=>{
   const from=f.code,to=t.code;
   try{
     const data=await post('/api/v1/search/route',{from,to,date});
-    const list=(data.trains||[]).filter(t=>{
-      const fc=(t.from_code||t.from||'').toUpperCase(),tc=(t.to_code||t.to||'').toUpperCase();
-      return (!fc||fc===from)&&(!tc||tc===to);
-    });
-    box.innerHTML=list.length?`<div class="msg plain"><b>${list.length}</b> direct train(s) · ${esc(from)} → ${esc(to)} · ${esc(date)}</div>`+
-      list.map(t=>`<div class="item" data-train="${esc(t.number)}"><div class="left">${TRAIN_ICON}<div><div class="name">${esc(t.name)}</div><div class="small"><b>${esc(t.dep_time||'')}</b> ${esc(t.from_name||t.from_code||'')} → <b>${esc(t.arr_time||'')}</b> ${esc(t.to_name||t.to_code||'')}${t.duration?' · '+esc(t.duration):''}</div></div></div><span class="code">${esc(t.number)}</span></div>`).join('')
-      :'<div class="msg">No direct trains found for this date. Try another date.</div>';
+    /* Loko: from_code/to_code are the train's origin/destination, while
+       from_stop/to_stop are where you board/alight. Exact-station filtering
+       must use the stops, otherwise every through train is filtered out. */
+    const stopCode=(s)=>((s&&s.stn_code)||'').toUpperCase();
+    const all=data.trains||[];
+    const list=all.filter(t=>stopCode(t.from_stop)===from&&stopCode(t.to_stop)===to);
+    const trainRow=t=>`<div class="item" data-train="${esc(t.number)}"><div class="left">${TRAIN_ICON}<div><div class="name">${esc(t.name)}</div><div class="small"><b>${esc(t.dep_time||'')}</b> ${esc(t.from_stop?.stn_name||t.from_name||'')} (${esc(stopCode(t.from_stop))}) → <b>${esc(t.arr_time||'')}</b> ${esc(t.to_stop?.stn_name||t.to_name||'')} (${esc(stopCode(t.to_stop))})${t.duration?' · '+esc(t.duration):''}</div></div></div><span class="code">${esc(t.number)}</span></div>`;
+    if(list.length){
+      box.innerHTML=`<div class="msg plain"><b>${list.length}</b> direct train(s) · ${esc(f.name)} (${esc(from)}) → ${esc(t.name)} (${esc(to)}) · ${esc(date)}</div>`+list.map(trainRow).join('');
+    }else{
+      /* Fallback only: no exact-station trains, but the API returned trains
+         boarding at other stations. Show them in a clearly labelled
+         alternative section, never mixed into exact results. */
+      const alt=all.filter(x=>stopCode(x.to_stop)===to&&stopCode(x.from_stop)&&stopCode(x.from_stop)!==from);
+      box.innerHTML=`<div class="msg">No direct trains from ${esc(f.name)} (${esc(from)}) to ${esc(t.name)} (${esc(to)}) on ${esc(date)}. Try another date.</div>`+
+        (alt.length?`<div class="msg plain">Alternative: trains to ${esc(t.name)} boarding at other stations</div>`+alt.map(trainRow).join(''):'');
+    }
   }catch(e){fail(box,'Route search failed. Check stations/date and your connection, then try again.')}
 });
 

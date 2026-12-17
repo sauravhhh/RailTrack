@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RailTrack — Indian Train Search, Live Status & PNR</title>
 <meta name="description" content="Search Indian trains and stations, check live running status, direct trains between stations, live station board and PNR status.">
-<meta name="theme-color" content="#0b3d66">
+<meta name="theme-color" content="#07804a">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b3d66'/%3E%3Cpath d='M25 70 L45 30 H60 L75 70 M32 55 H68 M20 80 H80' stroke='%23f59e0b' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2307804a'/%3E%3Cpath d='M25 70 L45 30 H60 L75 70 M32 55 H68 M20 80 H80' stroke='%23ffffff' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{--blue:#0b3d66;--blue2:#0e5a8a;--sky:#e8f1f8;--accent:#f59e0b;--bg:#eef3f8;--card:#fff;--text:#14202c;--muted:#65798c;--line:#dfe9f1;--green:#15803d;--greenbg:#dcfce7;--red:#dc2626;--redbg:#fee2e2;--radius:20px;--shadow:0 10px 30px rgba(11,61,102,.10),0 2px 6px rgba(11,61,102,.06)}
@@ -137,6 +137,62 @@ nav{padding:8px}
 footer{padding-bottom:36px}
 @media(max-width:560px){.card{padding:19px 16px}h1{font-size:28px}header{padding:22px 0 54px}.item{padding:13px 14px}.code{padding:5px 9px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---- Where-is-my-train inspired redesign: clean white/green, original ---- */
+:root{--blue:#07804a;--blue2:#0a9a58;--sky:#e7f6ee;--accent:#ffb300;--bg:#f4f7f4;--line:#e2eae3;--muted:#6b7a6e;--text:#17231a;--shadow:0 2px 10px rgba(20,60,35,.07),0 1px 3px rgba(20,60,35,.05);--radius:16px}
+body{background:var(--bg)}
+header{background:#fff;color:var(--text);padding:16px 0 18px;border-bottom:1px solid var(--line)}
+header::before{background:radial-gradient(520px 200px at 95% -60px,rgba(10,154,88,.14),transparent 60%)}
+.tracks{display:none}
+.logo{background:#07804a;border:0;border-radius:14px}
+.logo svg path{stroke:#fff}
+h1{font-size:27px;color:#12261a}h1 span{color:#07804a}
+.sub{color:var(--muted)}
+.live-badge{background:#e7f6ee;border:1px solid #bfe6cf;color:#067a45}
+.live-badge i{background:#0a9a58}
+nav{margin-top:14px;border-radius:16px;padding:6px}
+nav button.on{background:#07804a;box-shadow:0 4px 12px rgba(7,128,74,.30)}
+nav button.on svg{color:#fff}
+.card{border-radius:16px}
+.card h2.sec svg{color:#07804a}
+input{background:#fff;border-color:#cfddd2}
+input:focus{border-color:#0a9a58;box-shadow:0 0 0 4px rgba(10,154,88,.14)}
+#trainQ{font-size:18px;padding:17px 15px 17px 48px;border:2px solid #0a9a58;border-radius:16px;box-shadow:0 4px 16px rgba(7,128,74,.12)}
+.field svg{color:#7fa58c}
+.btn{background:#07804a;box-shadow:0 6px 16px rgba(7,128,74,.28);border-radius:14px;font-size:16px}
+.chip{color:#067a45;border-color:#bfe6cf;background:#f2fbf5}
+.item{border-radius:14px}
+.item:hover{border-color:#9fd4b4;box-shadow:0 4px 14px rgba(7,128,74,.10)}
+.ticon{background:#e7f6ee;color:#07804a;border-radius:50%}
+.code{background:#07804a}
+.code.light{background:#e7f6ee;color:#067a45}
+.detail-head{background:linear-gradient(150deg,#065f38,#0a9a58);border-radius:14px}
+.detail-head .num{background:#fff;color:#067a45}
+.route-line .dot{background:#fff}.route-line .dot.end{background:#ffb300}
+.days span.on{color:#067a45}
+.tl::before{background:linear-gradient(#0a9a58,#cdeeda);left:6px;width:3px}
+.stop::before{border-color:#0a9a58;width:13px;height:13px}
+.stop.first::before{background:#0a9a58;border-color:#067a45}
+.stop.last::before{background:#ffb300;border-color:#e69c00}
+.stop .st b{color:#067a45}
+.stop.passed{opacity:.62}
+.stop.current{background:#eefaf2;border-radius:12px}
+.stop.current::before{background:#07804a;border-color:#fff;box-shadow:0 0 0 3px #0a9a58}
+.here{display:inline-flex;align-items:center;gap:5px;background:#07804a;color:#fff;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;margin-left:7px;vertical-align:2px}
+.here svg{width:14px;height:14px}
+.card-route{display:flex;align-items:center;gap:7px;margin-top:7px;color:#8aa391;font-size:11px;font-weight:700}
+.card-route i{width:7px;height:7px;border-radius:50%;background:#0a9a58;flex:0 0 7px}
+.card-route i.end{background:#ffb300}
+.card-route em{flex:1;border-top:2px dashed #bfe6cf;position:relative}
+.card-route em::after{content:"";position:absolute;left:45%;top:-5px;width:8px;height:8px;border-radius:50%;background:#07804a;border:2px solid #fff;box-shadow:0 0 0 1.5px #0a9a58}
+.stat{background:#f2fbf5}
+footer b{color:#067a45}
+@media(max-width:640px){
+ body{padding-bottom:78px}
+ nav{position:fixed;left:10px;right:10px;bottom:10px;z-index:50;margin:0;border-radius:18px;box-shadow:0 10px 30px rgba(10,50,28,.22)}
+ nav button{font-size:11.5px;padding:8px 2px}
+ header{padding:14px 0 14px}
+}
 </style>
 </head>
 <body>
@@ -147,10 +203,10 @@ footer{padding-bottom:36px}
 <div class="logo"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M25 72 L45 30 H60 L75 72 M32 56 H68 M18 82 H82" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <div>
 <h1>Rail<span>Track</span></h1>
-<p class="sub">Indian trains, live status, station board &amp; PNR — one place.</p>
+<p class="sub">Train kahan hai? Live status, station board &amp; PNR — sab ek jagah.</p>
 </div>
 </div>
-<div class="live-badge"><i></i>Live data · Loko API</div>
+<div class="live-badge"><i></i>Live train data</div>
 </div>
 </header>
 
@@ -164,11 +220,11 @@ footer{padding-bottom:36px}
 
 <main>
 <section id="tab-train" class="card">
-<h2 class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>Search a train</h2>
-<p class="sec-sub">By number or name — tap a result for schedule &amp; live running status.</p>
+<h2 class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>Train khojein · Search train</h2>
+<p class="sec-sub">Number ya naam likho — tap karo, live status aur schedule milega.</p>
 <label for="trainQ">Train number or name</label>
 <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2"/></svg>
-<input id="trainQ" placeholder="e.g. 12951 or Rajdhani or Kamakhya" autocomplete="off"></div>
+<input id="trainQ" placeholder="Train number ya naam — 12951, Rajdhani…" autocomplete="off"></div>
 <div class="chips"><span>Popular:</span>
 <button class="chip" data-q="12505">12505 North East</button>
 <button class="chip" data-q="12345">12345 Saraighat</button>
@@ -179,8 +235,8 @@ footer{padding-bottom:36px}
 </section>
 
 <section id="tab-route" class="card hidden">
-<h2 class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M6 16.4V10a3 3 0 0 1 3-3h6.4" stroke-dasharray="3.5 3.5"/></svg>Trains between stations</h2>
-<p class="sec-sub">Direct trains for your date, exact stations only.</p>
+<h2 class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M6 16.4V10a3 3 0 0 1 3-3h6.4" stroke-dasharray="3.5 3.5"/></svg>Do station ke beech train</h2>
+<p class="sec-sub">Seedhi direct trains, sirf exact stations.</p>
 <div class="row">
 <div><label for="fromQ">From station</label><div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg><input id="fromQ" placeholder="Guwahati / GHY" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="fromAC"><div class="ac hidden" id="fromAC" role="listbox"></div></div></div>
 <div><label for="toQ">To station</label><div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg><input id="toQ" placeholder="New Delhi / NDLS" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="toAC"><div class="ac hidden" id="toAC" role="listbox"></div></div></div>
@@ -188,34 +244,34 @@ footer{padding-bottom:36px}
 </div>
 <label for="routeDate" style="margin-top:14px">Journey date</label>
 <input type="date" id="routeDate">
-<button class="btn" id="routeBtn">Find direct trains</button>
+<button class="btn" id="routeBtn">Trains dikhao</button>
 <div id="routeResults" class="suggest"></div>
 </section>
 
 <section id="tab-station" class="card hidden">
-<h2 class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M2.5 21h19M9.5 21v-6h5v6"/></svg>Live station board</h2>
+<h2 class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M2.5 21h19M9.5 21v-6h5v6"/></svg>Station par live trains</h2>
 <p class="sec-sub">Trains arriving and departing in the next 3 hours.</p>
 <label for="stationQ">Station name or code</label>
 <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>
 <input id="stationQ" placeholder="e.g. Guwahati or GHY" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="stationAC"><div class="ac hidden" id="stationAC" role="listbox"></div></div>
-<button class="btn" id="stationBtn">Show live board</button>
+<button class="btn" id="stationBtn">Live board dikhao</button>
 <div id="stationResults" class="suggest"></div>
 </section>
 
 <section id="tab-pnr" class="card hidden">
-<h2 class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z"/></svg>PNR status</h2>
+<h2 class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z"/></svg>PNR status check karein</h2>
 <p class="sec-sub">Booking status, chart preparation and passenger details.</p>
 <label for="pnrQ">10-digit PNR number</label>
 <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h14M5 9h14M5 14h9M5 19h6"/></svg>
 <input id="pnrQ" inputmode="numeric" maxlength="10" placeholder="e.g. 1234567890" autocomplete="off"></div>
-<button class="btn" id="pnrBtn">Check PNR status</button>
+<button class="btn" id="pnrBtn">PNR check karo</button>
 <div id="pnrResults" class="suggest"></div>
 </section>
 
 <section id="detail" class="card hidden"></section>
 </main>
 </div>
-<footer><b>RailTrack</b> · Live data via Loko API</footer>
+<footer><b>RailTrack</b> · Live train data</footer>
 
 <script>
 const API='https://lokox.devh.in';
@@ -259,7 +315,7 @@ $('tabs').addEventListener('click',e=>{
 function trainItems(list){
   return list.map(t=>{
     const num=t.number||Object.keys(t)[0],name=t.name||t[num];
-    return `<div class="item" data-train="${esc(num)}"><div class="left">${TRAIN_ICON}<div><div class="name">${esc(name)}</div><div class="small">Tap for schedule &amp; live status</div></div></div><span class="code">${esc(num)}</span></div>`;
+    return `<div class="item" data-train="${esc(num)}"><div class="left">${TRAIN_ICON}<div><div class="name">${esc(name)}</div><div class="card-route"><i></i><em></em><i class="end"></i></div><div class="small">Tap for schedule &amp; live status</div></div></div><span class="code">${esc(num)}</span></div>`;
   }).join('');
 }
 const searchTrains=debounce(async q=>{
@@ -298,10 +354,14 @@ async function openTrain(num){
     if(live.status==='fulfilled'){
       const rows=(live.value.days_schedule||live.value.stations||[]);
       if(rows.length){
+        const nowMin=new Date().getHours()*60+new Date().getMinutes();
+        const tMin=v=>{const m=String(v||'').match(/(\d{1,2}):(\d{2})/);return m?(+m[1])*60+(+m[2]):null};
+        let curIdx=0;rows.forEach((r,i)=>{const t=tMin(r.actual_arrival_time||r.arr_time);if(t!==null&&t<=nowMin)curIdx=i});
         liveHtml='<div class="tl">'+rows.map((r,i)=>{
           const d=r.delay_in_arrival??r.delay??0;
-          const cls=i===0?' first':(i===rows.length-1?' last':'');
-          return `<div class="stop${cls}"><div><div class="st"><b>${esc(r.station_code||r.code||'')}</b>${r.station_name?' · '+esc(r.station_name):''}</div><div class="times">Arr <b>${esc(r.actual_arrival_time||r.arr_time||'—')}</b> · Dep <b>${esc(r.actual_departure_time||r.dep_time||'—')}</b></div></div><div class="meta">${d>0?'<span class="pill late">'+esc(d)+' min late</span>':'<span class="pill ok">On time</span>'}</div></div>`;
+          const cls=(i===0?' first':(i===rows.length-1?' last':''))+(i<curIdx?' passed':(i===curIdx?' current':''));
+          const here=i===curIdx?'<span class="here"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2"/></svg>Train yahan hai</span>':'';
+          return `<div class="stop${cls}"><div><div class="st"><b>${esc(r.station_code||r.code||'')}</b>${r.station_name?' · '+esc(r.station_name):''}${here}</div><div class="times">Arr <b>${esc(r.actual_arrival_time||r.arr_time||'—')}</b> · Dep <b>${esc(r.actual_departure_time||r.dep_time||'—')}</b></div></div><div class="meta">${d>0?'<span class="pill late">'+esc(d)+' min late</span>':'<span class="pill ok">On time</span>'}</div></div>`;
         }).join('')+'</div>';
       }
     }

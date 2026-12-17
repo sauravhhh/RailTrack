@@ -81,6 +81,14 @@ input:focus{border-color:var(--blue2);box-shadow:0 0 0 4px rgba(14,90,138,.13);b
 .ok{background:var(--greenbg);color:var(--green)}.late{background:var(--redbg);color:var(--red)}
 .amber{background:#fef3c7;color:#92400e}
 .hidden{display:none!important}
+/* Station autocomplete dropdown */
+.ac{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:30;background:#fff;border:1.5px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(11,61,102,.20);overflow:auto;max-height:320px}
+.ac-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;border-bottom:1px solid #eef3f8}
+.ac-item:last-child{border-bottom:0}
+.ac-item:hover,.ac-item.active{background:var(--sky)}
+.ac-item .name{font-size:15px}
+.ac-item .code{padding:4px 9px;font-size:12.5px}
+.ac-empty{padding:13px 14px;color:var(--muted);font-size:13.5px;text-align:center}
 /* ---------- Detail / timeline ---------- */
 .detail-head{background:linear-gradient(150deg,#072a47,var(--blue2));color:#fff;border-radius:16px;padding:17px;margin:-4px -4px 15px;position:relative;overflow:hidden}
 .detail-head::after{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.35),transparent 65%)}
@@ -174,8 +182,8 @@ footer{padding-bottom:36px}
 <h2 class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M6 16.4V10a3 3 0 0 1 3-3h6.4" stroke-dasharray="3.5 3.5"/></svg>Trains between stations</h2>
 <p class="sec-sub">Direct trains for your date, exact stations only.</p>
 <div class="row">
-<div><label for="fromQ">From station</label><div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg><input id="fromQ" placeholder="Guwahati / GHY" autocomplete="off"></div></div>
-<div><label for="toQ">To station</label><div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg><input id="toQ" placeholder="New Delhi / NDLS" autocomplete="off"></div></div>
+<div><label for="fromQ">From station</label><div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg><input id="fromQ" placeholder="Guwahati / GHY" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="fromAC"><div class="ac hidden" id="fromAC" role="listbox"></div></div></div>
+<div><label for="toQ">To station</label><div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg><input id="toQ" placeholder="New Delhi / NDLS" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="toAC"><div class="ac hidden" id="toAC" role="listbox"></div></div></div>
 <button class="swap" id="swapBtn" type="button" aria-label="Swap stations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13M7 4 4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/></svg></button>
 </div>
 <label for="routeDate" style="margin-top:14px">Journey date</label>
@@ -189,7 +197,7 @@ footer{padding-bottom:36px}
 <p class="sec-sub">Trains arriving and departing in the next 3 hours.</p>
 <label for="stationQ">Station name or code</label>
 <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>
-<input id="stationQ" placeholder="e.g. Guwahati or GHY" autocomplete="off"></div>
+<input id="stationQ" placeholder="e.g. Guwahati or GHY" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="stationAC"><div class="ac hidden" id="stationAC" role="listbox"></div></div>
 <button class="btn" id="stationBtn">Show live board</button>
 <div id="stationResults" class="suggest"></div>
 </section>
@@ -310,11 +318,84 @@ async function openTrain(num){
   }catch(e){fail(box,'Could not load train '+num+'. Check your connection and tap the train again.')}
 }
 
-/* ---- Station name/code resolution on submit (no suggestions shown) ---- */
+/* ---- Station name/code resolution ---- */
 const normQ=q=>q.trim().toLowerCase().replace(/\s+/g,'');
+
+/* ---- Station autocomplete: Assam instant + Loko merge ---- */
+function localStationMatches(q){
+  const nq=normQ(q); if(!nq)return[];
+  const rank=([c,n])=>{
+    const nc=c.toLowerCase(),nn=normQ(n);
+    if(nc===nq||nn===nq)return 0;
+    if(nc.startsWith(nq)||nn.startsWith(nq))return 1;
+    if(nn.includes(nq))return 2;
+    return 9;
+  };
+  const seen=new Set(),out=[];
+  for(const list of [ASSAM_STATIONS,OFF_STATIONS]){
+    const hits=list.map(x=>[rank(x),x]).filter(([r])=>r<9)
+      .sort((a,b)=>a[0]-b[0]||a[1][1].localeCompare(b[1][1]));
+    for(const[,x]of hits){if(!seen.has(x[0])){seen.add(x[0]);out.push({code:x[0],name:x[1]})}}
+  }
+  return out.slice(0,8);
+}
+function attachAutocomplete(inputId,acId){
+  const input=$(inputId),box=$(acId);let token=0,active=-1,items=[];
+  const hide=()=>{box.classList.add('hidden');input.setAttribute('aria-expanded','false');active=-1};
+  const render=list=>{
+    items=list;active=-1;
+    if(!list.length){box.innerHTML='<div class="ac-empty">No station found</div>'}
+    else box.innerHTML=list.map((x,i)=>`<div class="ac-item" role="option" data-i="${i}"><span class="name">${esc(x.name)}</span><span class="code light">${esc(x.code)}</span></div>`).join('');
+    box.classList.remove('hidden');input.setAttribute('aria-expanded','true');
+  };
+  const pick=x=>{if(!x)return;input.value=x.name+' ('+x.code+')';input.dataset.code=x.code;input.dataset.name=x.name;hide();input.focus()};
+  const fetchRemote=debounce(async(q,tk)=>{
+    try{
+      const data=await api('/api/v1/search/station?q='+encodeURIComponent(q));
+      if(tk!==token||document.activeElement!==input)return;
+      const remote=(Array.isArray(data)?data:(data.stations||[])).filter(x=>x.code)
+        .map(x=>({code:String(x.code).toUpperCase(),name:x.name||x.code}));
+      const merged=[...localStationMatches(q)];
+      const seen=new Set(merged.map(x=>x.code));
+      for(const x of remote)if(!seen.has(x.code)){seen.add(x.code);merged.push(x)}
+      if(input.value.trim()===q)render(merged.slice(0,10));
+    }catch(e){/* local matches already shown */}
+  },350);
+  input.addEventListener('input',()=>{
+    delete input.dataset.code;delete input.dataset.name;
+    const q=input.value.trim(),tk=++token;
+    if(q.length<1){hide();return}
+    render(localStationMatches(q)); /* instant, Assam first */
+    if(q.length>=2)fetchRemote(q,tk); /* Loko results merge behind */
+  });
+  input.addEventListener('focus',()=>{const q=input.value.trim();if(q&&!input.dataset.code)render(localStationMatches(q))});
+  box.addEventListener('pointerdown',e=>{
+    const el=e.target.closest('.ac-item');if(!el)return;
+    e.preventDefault();pick(items[+el.dataset.i]);
+  });
+  input.addEventListener('keydown',e=>{
+    if(box.classList.contains('hidden'))return;
+    if(e.key==='Escape'){hide()}
+    else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();
+      active=e.key==='ArrowDown'?Math.min(active+1,items.length-1):Math.max(active-1,0);
+      box.querySelectorAll('.ac-item').forEach((el,i)=>el.classList.toggle('active',i===active));
+    }else if(e.key==='Enter'&&active>=0){e.preventDefault();e.stopPropagation();pick(items[active])}
+  });
+  input.addEventListener('blur',()=>setTimeout(hide,150));
+}
+attachAutocomplete('fromQ','fromAC');
+attachAutocomplete('toQ','toAC');
+attachAutocomplete('stationQ','stationAC');
+document.addEventListener('pointerdown',e=>{
+  if(!e.target.closest('.field'))document.querySelectorAll('.ac').forEach(b=>b.classList.add('hidden'));
+});
+
+
 async function resolveStation(input){
   const raw=input.value.trim();
   if(!raw)return null;
+  if(input.dataset.code)return{code:input.dataset.code,name:input.dataset.name||raw};
   const m=raw.match(/\(([A-Za-z]{2,5})\)\s*$/);
   if(m)return{code:m[1].toUpperCase(),name:raw.replace(/\s*\([^)]*\)\s*$/,'')};
   const q=normQ(raw);
@@ -333,6 +414,9 @@ async function resolveStation(input){
 $('swapBtn').addEventListener('click',()=>{
   const a=$('fromQ'),b=$('toQ');
   [a.value,b.value]=[b.value,a.value];
+  const ac=a.dataset.code,an=a.dataset.name;
+  if(b.dataset.code){a.dataset.code=b.dataset.code;a.dataset.name=b.dataset.name}else{delete a.dataset.code;delete a.dataset.name}
+  if(ac){b.dataset.code=ac;b.dataset.name=an}else{delete b.dataset.code;delete b.dataset.name}
 });
 
 /* ---- Route search ---- */
@@ -365,10 +449,7 @@ $('stationBtn').addEventListener('click',async()=>{
   const code=st.code,name=st.name;
   try{
     const data=await post('/api/v1/station/live',{station:code,hrs:3});
-    const list=(data.trains||[]).filter(t=>{
-      const fc=(t.from_code||t.from||'').toUpperCase(),tc=(t.to_code||t.to||'').toUpperCase();
-      return (!fc||fc===from)&&(!tc||tc===to);
-    });
+    const list=data.trains||[];
     const fmt=v=>typeof v==='number'?String(Math.floor(v/60)%24).padStart(2,'0')+':'+String(v%60).padStart(2,'0'):v;
     box.innerHTML=list.length?`<div class="msg plain">Trains at <b>${esc(name)} (${esc(code)})</b> in next 3 hours</div>`+
       list.slice(0,25).map(t=>{const s=t.from_stop||{};return `<div class="item" data-train="${esc(t.number)}"><div class="left">${TRAIN_ICON}<div><div class="name">${esc(t.name)}</div><div class="small">To ${esc(t.to_name||t.to_code||'')} · Arr <b>${esc(fmt(s.arr_time)||'—')}</b> · Dep <b>${esc(fmt(s.dep_time)||'—')}</b>${s.platform&&s.platform!=='0'?' · <span class="pill amber">PF '+esc(s.platform)+'</span>':''}</div></div></div><span class="code">${esc(t.number)}</span></div>`}).join('')

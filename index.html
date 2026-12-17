@@ -115,6 +115,16 @@ footer b{color:var(--blue)}
 .rr-days .letters i{font-style:normal}
 .rr-days .letters i.on{color:var(--blue);text-decoration:underline;font-weight:600}
 .rr-note{color:#666;font-size:15px;margin-top:6px}
+.cls-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.cls-chip{appearance:none;border:1px solid #b9d2ea;background:#eef5fc;color:var(--blue-d);border-radius:999px;padding:5px 11px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.cls-chip.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.result-row.grey .cls-chip{opacity:.65}
+.fare-link{margin-left:auto;color:var(--blue);font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap;padding:5px 0 5px 8px}
+.detail-classes{background:#fff;border-bottom:1px solid var(--line);padding:11px 14px 12px}
+.detail-classes .cls-label{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+.detail-classes .cls-row{margin-top:7px}
+.detail-classes .fare-line{margin-top:9px;font-size:14.5px;color:#333}
+.detail-classes .fare-line a{color:var(--blue);font-weight:600;text-decoration:none}
 .seatbar{position:sticky;bottom:0;background:#dcecfb;color:#333;display:flex;align-items:center;justify-content:space-between;padding:18px 16px;font-size:18px;text-decoration:none;box-shadow:0 -1px 5px rgba(0,0,0,.12)}
 .seatbar span:last-child{font-size:24px;color:#333}
 /* ---------- detail view ---------- */
@@ -285,12 +295,12 @@ h3.sec{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:upperca
 </header>
 <div class="filterbar">
 <select id="filterDates" aria-label="Dates filter"><option value="all">All Dates</option><option value="running">Running on date</option></select>
-<select id="filterClass" aria-label="Class filter"><option value="">All Classes</option><option value="SL">SL - Sleeper</option><option value="3A">3A - AC 3 Tier</option><option value="2A">2A - AC 2 Tier</option><option value="1A">1A - AC First</option><option value="CC">CC - Chair Car</option><option value="GS">GS - General</option></select>
+<select id="filterClass" aria-label="Class filter"><option value="">All Classes</option><option value="GS">General</option><option value="SL">SL - Sleeper</option><option value="3A">3AC</option><option value="2A">2AC</option><option value="1A">1AC</option><option value="CC">CC - Chair Car</option><option value="EC">EC - Exec Chair</option><option value="3E">3E - AC 3 Economy</option><option value="2S">2S - Second Sitting</option><option value="FC">FC - First Class</option><option value="EV">EV - Vistadome</option></select>
 <select id="filterSort" aria-label="Sort by"><option value="dep">Sort by</option><option value="dep">Departure time</option><option value="arr">Arrival time</option><option value="dur">Duration</option></select>
 </div>
 <div class="route-strip" id="routeStrip"></div>
 <div id="routeResults"></div>
-<a class="seatbar" href="https://www.irctc.co.in/" target="_blank" rel="noopener"><span>Check seat availability</span><span>›</span></a>
+<a class="seatbar" href="https://www.irctc.co.in/" target="_blank" rel="noopener"><span>Check seat availability &amp; fare</span><span>›</span></a>
 </section>
 
 <!-- ================= DETAIL ================= -->
@@ -306,6 +316,7 @@ h3.sec{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:upperca
 <button class="pill" id="coachBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2"/></svg>Coach</button>
 <button class="pill" id="detailShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.8 6.8-4M8.4 13.2l6.8 4"/></svg>Share</button>
 </div>
+<div id="detailClasses" class="detail-classes"></div>
 <div id="coachPanel" class="coach-panel hidden"></div>
 <div class="blackbar"><span>Arrival</span><span class="c" id="detailDayLabel"></span><span class="r">Departure</span></div>
 <div id="detailBody" class="timeline"></div>
@@ -621,6 +632,55 @@ $('swapBtn').addEventListener('click',()=>{
 /* ---------- route results ---------- */
 let routeState=null;
 const rakeByTrain={};
+const classesByTrain={};
+/* Loko classes_offered bitmask (verified vs rake): 1=2S 2=SL 4=CC 8=EC 16=3A 32=FC 64=2A 128=1A 256=3E 512=GS 2048=EV. No fare field in any Loko payload. */
+const CLASS_DEFS=[['GS','General',512],['SL','Sleeper',2],['3A','3AC',16],['2A','2AC',64],['1A','1AC',128],['CC','CC',4],['EC','EC',8],['3E','3E',256],['2S','2S',1],['FC','FC',32],['EV','Vistadome',2048]];
+const classLabel=c=>(CLASS_DEFS.find(d=>d[0]===c)||[c,c])[1];
+let selectedClass='';
+try{selectedClass=localStorage.getItem('rt-class')||''}catch(e){}
+if(!CLASS_DEFS.some(d=>d[0]===selectedClass))selectedClass='';
+function setSelectedClass(c){
+  selectedClass=c||'';
+  try{localStorage.setItem('rt-class',selectedClass)}catch(e){}
+  const f=$('filterClass');if(f)f.value=selectedClass;
+}
+function classesOfTrain(t){
+  if(!t)return [];
+  const out=new Set();
+  const bits=t.classes_offered;
+  if(typeof bits==='number')CLASS_DEFS.forEach(([c,,b])=>{if(bits&b)out.add(c)});
+  if(!out.size&&t.rake){
+    String(t.rake).toUpperCase().split(/[.\-\s]+/).filter(Boolean).forEach(tok=>{
+      if(['GEN','GS','GN','UR'].includes(tok))out.add('GS');
+      else if(/^S\d+$/.test(tok))out.add('SL');
+      else if(/^[BG]\d+$/.test(tok))out.add('3A');
+      else if(/^A\d+$/.test(tok))out.add('2A');
+      else if(/^HA?\d+$/.test(tok))out.add('1A');
+      else if(/^C\d+$/.test(tok))out.add('CC');
+      else if(/^E\d+$/.test(tok))out.add('EC');
+      else if(/^M\d+$/.test(tok))out.add('3E');
+      else if(/^D\d+$/.test(tok))out.add('2S');
+      else if(/^EV\d*$/.test(tok))out.add('EV');
+      else if(tok==='FC')out.add('FC');
+    });
+  }
+  return CLASS_DEFS.map(d=>d[0]).filter(c=>out.has(c));
+}
+function cacheTrainClasses(t){
+  if(!t||!t.number)return;
+  if(t.rake)rakeByTrain[t.number]=t.rake;
+  const cs=classesOfTrain(t);
+  if(cs.length)classesByTrain[t.number]=cs;
+}
+const IRCTC_URL='https://www.irctc.co.in/nget/train-search';
+function fareLinkHtml(){
+  const label=selectedClass?classLabel(selectedClass)+' fare':'Fare';
+  return `<a class="fare-link" href="${IRCTC_URL}" target="_blank" rel="noopener">${esc(label)} on IRCTC ›</a>`;
+}
+function classChipsHtml(classes){
+  if(!classes||!classes.length)return '';
+  return classes.map(c=>`<button type="button" class="cls-chip${c===selectedClass?' sel':''}" data-cls="${c}" aria-pressed="${c===selectedClass}">${esc(classLabel(c))}</button>`).join('');
+}
 function runsOnDate(t,dateStr){
   const bits=t.departure_days;
   if(typeof bits!=='number')return true;
@@ -641,9 +701,7 @@ function daysHtml(t){
 }
 function classMatches(t,cls){
   if(!cls)return true;
-  const tokens=String(t.rake||'').split(/[.\-\s]+/).filter(Boolean);
-  if(cls==='GS')return tokens.some(x=>x==='GS'||x==='GEN');
-  return tokens.includes(cls);
+  return classesOfTrain(t).includes(cls);
 }
 function renderRouteResults(){
   const box=$('routeResults');
@@ -662,11 +720,13 @@ function renderRouteResults(){
   const row=t=>{
     const grey=!t._runs;
     const price=t.fare||t.price;
+    const classes=classesOfTrain(t);
     return `<div class="result-row${grey?' grey':''}" data-train="${esc(t.number)}">
       <div class="rr-top"><span class="code-chip${grey?' grey':''}">${esc(t.number)}</span>
       <span class="rr-times"><b>${esc(fmt12(t.dep_time))}</b> <span class="dur">— ${esc(fmtDur(t.duration))} —</span> <b>${esc(fmt12(t.arr_time))}</b></span>
       ${price?`<span class="rr-price">₹${esc(price)}</span>`:''}</div>
       <div class="rr-bottom"><span class="rr-name">${esc(t.name)}</span>${daysHtml(t)}</div>
+      <div class="cls-row">${classChipsHtml(classes)}${fareLinkHtml()}</div>
       ${grey?`<div class="rr-note">Not running ${date===today()?'today':'on '+esc(date)}</div>`:''}
     </div>`;
   };
@@ -675,8 +735,15 @@ function renderRouteResults(){
   box.innerHTML=`<div class="msg">No direct trains from ${esc(from.name)} (${esc(from.code)}) to ${esc(to.name)} (${esc(to.code)}) on ${esc(date)}. Try another date.</div>`+
     (alt.length?'<div class="msg plain"><b>Alternative:</b> trains to '+esc(to.name)+' boarding at other stations</div>'+alt.map(t=>row({...t,_runs:runsOnDate(t,date)})).join(''):'');
 }
-['filterDates','filterClass','filterSort'].forEach(id=>$(id).addEventListener('change',renderRouteResults));
-$('routeResults').addEventListener('click',e=>{const it=e.target.closest('[data-train]');if(it)openTrain(it.dataset.train)});
+['filterDates','filterSort'].forEach(id=>$(id).addEventListener('change',renderRouteResults));
+$('filterClass').value=selectedClass;
+$('filterClass').addEventListener('change',()=>{setSelectedClass($('filterClass').value);renderRouteResults()});
+$('routeResults').addEventListener('click',e=>{
+  if(e.target.closest('a'))return;
+  const chip=e.target.closest('[data-cls]');
+  if(chip){setSelectedClass(chip.dataset.cls===selectedClass?'':chip.dataset.cls);renderRouteResults();return}
+  const it=e.target.closest('[data-train]');if(it)openTrain(it.dataset.train)
+});
 $('resultsShare').addEventListener('click',()=>{
   if(routeState)shareText('RailTrack trains',`Trains ${routeState.from.code} to ${routeState.to.code} on ${routeState.date}`);
 });
@@ -692,7 +759,7 @@ $('routeBtn').addEventListener('click',async()=>{
     const data=await post('/api/v1/search/route',{from:f.code,to:t.code,date});
     const stopCode=s=>((s&&s.stn_code)||'').toUpperCase();
     const all=data.trains||[];
-    all.forEach(x=>{if(x.rake)rakeByTrain[x.number]=x.rake});
+    all.forEach(cacheTrainClasses);
     const exact=all.filter(x=>stopCode(x.from_stop)===f.code&&stopCode(x.to_stop)===t.code);
     const alt=all.filter(x=>stopCode(x.to_stop)===t.code&&stopCode(x.from_stop)&&stopCode(x.from_stop)!==f.code);
     routeState={from:f,to:t,date,exact,alt};
@@ -702,6 +769,21 @@ $('routeBtn').addEventListener('click',async()=>{
 ['fromQ','toQ'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')$('routeBtn').click()}));
 
 /* ---------- train detail ---------- */
+function renderDetailClasses(){
+  const box=$('detailClasses');if(!box)return;
+  const classes=(detailState&&detailState.classes)||[];
+  const fareLabel=selectedClass?classLabel(selectedClass)+' fare':'Fare';
+  box.innerHTML='<div class="cls-label">Classes</div>'
+    +(classes.length?'<div class="cls-row">'+classChipsHtml(classes)+'</div>'
+      :'<div class="fare-line">Class list not available from live data for this train.</div>')
+    +`<div class="fare-line">${esc(fareLabel)}: <a href="${IRCTC_URL}" target="_blank" rel="noopener">Check on IRCTC ›</a></div>`;
+}
+$('detailClasses').addEventListener('click',e=>{
+  const chip=e.target.closest('[data-cls]');if(!chip)return;
+  setSelectedClass(chip.dataset.cls===selectedClass?'':chip.dataset.cls);
+  renderDetailClasses();
+  if(routeState)renderRouteResults();
+});
 let detailState=null,detailTick=null;
 const TRAIN_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2M8.5 13.5h.01M15.5 13.5h.01"/></svg>';
 const PIN_SVG='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" fill="#e53935"/><circle cx="12" cy="10" r="2.7" fill="#fff"/></svg>';
@@ -775,7 +857,8 @@ async function fetchLive(num,liveDate){
 }
 async function openTrain(num,dayOffset){
   const offset=dayOffset!==undefined?dayOffset:parseInt($('detailDay').value||'0',10);
-  detailState={num:String(num),offset};
+  detailState={num:String(num),offset,classes:classesByTrain[String(num)]||[]};
+  renderDetailClasses();
   clearInterval(detailTick);
   showView('detail');
   $('detailTitle').textContent=String(num);
@@ -803,6 +886,18 @@ async function openTrain(num,dayOffset){
     $('detailTitle').textContent=`${s.train_number||num} - ${name} (${s.from_stn||''}-${s.to_stn||''})`;
     detailState.name=name;detailState.from=s.from_stn;detailState.to=s.to_stn;
     detailState.rake=s.rake||rakeByTrain[num]||'';
+    if(!detailState.classes.length&&s.classes_offered)detailState.classes=classesOfTrain(s);
+    renderDetailClasses();
+    if(!detailState.classes.length&&s.from_stn&&s.to_stn){
+      post('/api/v1/search/route',{from:s.from_stn,to:s.to_stn,date:liveDate}).then(data=>{
+        (data.trains||[]).forEach(cacheTrainClasses);
+        if(detailState&&detailState.num===String(num)){
+          detailState.classes=classesByTrain[String(num)]||[];
+          detailState.rake=detailState.rake||rakeByTrain[String(num)]||'';
+          renderDetailClasses();
+        }
+      }).catch(()=>{});
+    }
     detailState.live=lv;
     addHistory(num,name,(s.from_stn&&s.to_stn)?s.from_stn+' - '+s.to_stn:'');
     let curIdx=-1;
@@ -952,6 +1047,7 @@ async function loadStationBoard(){
     const body={station:st.code,hrs:3};
     if(dest)body.d=dest.code;
     const data=await post('/api/v1/station/live',body);
+    (data.trains||[]).forEach(cacheTrainClasses);
     const seen=new Set();
     let list=(data.trains||[]).filter(t=>{
       const c=((t.from_stop&&t.from_stop.stn_code)||'').toUpperCase();

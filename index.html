@@ -5,213 +5,360 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RailTrack — Indian Train Search, Live Status & PNR</title>
 <meta name="description" content="Search Indian trains and stations, check live running status, direct trains between stations, live station board and PNR status.">
-<meta name="theme-color" content="#1b7a43">
+<meta name="theme-color" content="#0b5fa5">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2307804a'/%3E%3Cpath d='M25 70 L45 30 H60 L75 70 M32 55 H68 M20 80 H80' stroke='%23ffffff' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b5fa5'/%3E%3Cpath d='M25 70 L45 30 H60 L75 70 M32 55 H68 M20 80 H80' stroke='%23ffffff' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--green:#1b7a43;--ink:#202124;--muted:#70757a;--line:#e4e6e5;--red:#c62828;--amber:#e65100}
+:root{--blue:#0b5fa5;--blue-d:#0a4a82;--blue-dd:#083d6d;--green:#178a3c;--green-d:#0f6e2f;--ink:#1c1e21;--muted:#6f7377;--line:#dcdedd;--red:#c62828;--bg:#eeeeec;--rail:#a8d8f5}
 html{scroll-behavior:smooth}
-body{font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff;color:var(--ink);font-size:14px;line-height:1.4;padding-bottom:64px;-webkit-font-smoothing:antialiased}
-.wrap{max-width:720px;margin:0 auto;padding:0}
-header{position:sticky;top:0;z-index:60;background:var(--green);color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
-header .wrap{display:flex;align-items:center;gap:10px;padding:10px 14px}
-.logo{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center}
-.logo svg{width:30px;height:30px}
-.logo svg path{stroke:#fff}
-h1{font-size:19px;font-weight:500;letter-spacing:.2px;line-height:1.15}
-h1 span{color:#fff}
-.sub{font-size:11.5px;opacity:.85}
-.live-badge{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;white-space:nowrap}
-.live-badge i{width:7px;height:7px;border-radius:50%;background:#7ee2a8}
-.tracks{display:none}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);max-width:720px;margin:0 auto}
-nav button{appearance:none;border:0;background:none;color:#8a8f8c;padding:7px 2px 6px;font:inherit;font-size:11px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-nav button svg{width:22px;height:22px}
-nav button.on{color:var(--green)}
-main{padding:0}
-.card{background:#fff;border-bottom:8px solid #f1f3f1;padding:14px 16px 16px}
-.card h2.sec{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
-.card h2.sec svg{width:19px;height:19px;color:var(--green)}
-.sec-sub{color:var(--muted);font-size:12.5px;margin:2px 0 12px 27px}
-label{font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
-.field{position:relative}
-.field svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#9aa39c;pointer-events:none}
-.field input{padding-left:38px}
-input{width:100%;padding:12px;border:1px solid #c9cfcb;border-radius:4px;font:inherit;font-size:15px;outline:none;background:#fff;color:var(--ink)}
-input::placeholder{color:#a3aaa5}
-input:focus{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
-#trainQ{font-size:16px;padding:14px 12px 14px 42px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
-@media(max-width:560px){.row{grid-template-columns:1fr;gap:12px}}
-.swap{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid #c9cfcb;background:#fff;color:var(--green);cursor:pointer;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.18)}
-.swap svg{width:17px;height:17px;transform:rotate(90deg)}
-@media(max-width:560px){.swap{top:50%}.swap svg{transform:none}}
-.btn{background:var(--green);color:#fff;border:0;padding:13px 16px;border-radius:4px;font:inherit;font-size:14px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;width:100%;margin-top:14px}
-.btn:active{background:#145c32}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px;align-items:center}
-.chips span{font-size:12px;color:var(--muted)}
-.chip{border:1px solid #cfe3d4;background:#fff;color:var(--green);padding:5px 10px;border-radius:999px;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer}
-.suggest{margin-top:6px}
-.item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer;background:#fff}
-.item:active{background:#f4f8f5}
-.item .left{display:flex;gap:10px;align-items:center;min-width:0}
-.ticon{width:30px;height:30px;flex:0 0 30px;color:var(--green);display:grid;place-items:center}
-.ticon svg{width:23px;height:23px}
-.code{color:var(--green);font-weight:700;font-size:14px;white-space:nowrap}
-.code.light{color:var(--muted);font-weight:600;font-size:12.5px}
-.name{font-weight:500;font-size:14.5px;overflow-wrap:anywhere}
-.small{color:var(--muted);font-size:12.5px;margin-top:2px}
-.small b{color:var(--ink);font-variant-numeric:tabular-nums}
-.msg{padding:16px 4px;text-align:center;color:var(--muted);font-size:13px}
-.msg.plain{text-align:left;padding:10px 2px 4px;border-bottom:1px solid var(--line)}
-.err{color:var(--red)}
-.spin{display:inline-block;width:15px;height:15px;border:2px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px;margin-right:8px}
-@keyframes sp{to{transform:rotate(360deg)}}
-.pill{display:inline;font-size:12.5px;font-weight:700;white-space:nowrap}
-.ok{color:var(--green)}.late{color:var(--red)}.amber{color:var(--amber)}
+body{font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;position:relative}
 .hidden{display:none!important}
-.ac{position:absolute;top:calc(100% + 2px);left:0;right:0;z-index:30;background:#fff;border:1px solid var(--line);border-radius:2px;box-shadow:0 4px 14px rgba(0,0,0,.18);overflow:auto;max-height:320px}
-.ac-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 12px;cursor:pointer;border-bottom:1px solid #f0f2f0}
+button{font:inherit;cursor:pointer}
+input{font:inherit;outline:none;color:var(--ink)}
+/* ---------- headers ---------- */
+.appbar{position:sticky;top:0;z-index:60;background:var(--blue);color:#fff;display:flex;align-items:center;gap:6px;padding:0 8px;min-height:60px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.appbar h1{font-size:22px;font-weight:500;letter-spacing:.2px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:8px}
+.iconbtn{appearance:none;border:0;background:none;color:#fff;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;flex:0 0 42px}
+.iconbtn:active{background:rgba(255,255,255,.18)}
+.iconbtn svg{width:24px;height:24px}
+/* ---------- home ---------- */
+.home-main{padding:14px 14px 84px;display:flex;flex-direction:column;gap:14px}
+.card{background:#fff;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.16);padding:16px}
+.route-fields{position:relative}
+.station-row{display:flex;align-items:center;gap:12px;position:relative;padding:6px 0}
+.marker{width:17px;height:17px;border:2.5px solid #555;border-radius:50%;flex:0 0 17px;background:#fff;z-index:1;margin-left:2px}
+.dotted{position:absolute;left:10px;top:38px;height:52px;border-left:2px dotted #888}
+.dotted::after{content:"";position:absolute;left:-5px;bottom:-2px;border:4px solid transparent;border-top:6px solid #888}
+.code-chip{background:var(--blue);color:#fff;font-weight:600;font-size:14px;padding:3px 8px;border-radius:5px;letter-spacing:.4px;white-space:nowrap;min-width:44px;text-align:center}
+.code-chip.grey{background:#777}
+.station-row input,.search-row input{flex:1;min-width:0;border:0;font-size:19px;padding:8px 2px;background:transparent}
+.station-row input::placeholder,.search-row input::placeholder{color:#9aa0a3;font-size:17px}
+.clearbtn{appearance:none;border:0;background:none;color:#444;font-size:20px;width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center}
+.route-divider{border-top:1px solid #cfd2d0;margin:8px 0 8px 30px;position:relative}
+.swap{position:absolute;right:34px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid #c9ccca;background:#fff;color:var(--green-d);display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.12);z-index:2}
+.swap svg{width:22px;height:22px}
+.date-row{display:flex;align-items:center;gap:8px;margin:12px 2px 0;color:var(--muted);font-size:13.5px}
+.date-row input{border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:14px;margin-left:auto;background:#fff}
+.findbtn{width:100%;background:var(--green);color:#fff;border:0;border-radius:6px;padding:15px;font-size:19px;font-weight:500;margin-top:14px}
+.findbtn:active{background:var(--green-d)}
+.search-row{display:flex;align-items:center;gap:12px}
+.search-row .code-chip{font-size:15px;padding:4px 9px}
+.green-search{appearance:none;border:0;background:var(--green);color:#fff;width:54px;height:54px;border-radius:9px;display:grid;place-items:center;flex:0 0 54px;margin:-6px -6px -6px 0}
+.green-search:active{background:var(--green-d)}
+.green-search svg{width:26px;height:26px}
+.history-card{padding:0;overflow:hidden}
+.history-card h2{font-size:14px;font-weight:500;letter-spacing:.6px;color:#444;padding:16px 16px 10px}
+.hist-row{display:flex;align-items:center;gap:12px;padding:15px 16px;border-top:1px solid var(--line);cursor:pointer;background:#fff}
+.hist-row:active{background:#f2f7fb}
+.hist-num{font-weight:600;font-size:15.5px;flex:0 0 52px}
+.hist-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15.5px}
+.hist-route{color:#333;font-size:15px;white-space:nowrap}
+.hist-chev{color:var(--green-d);font-size:20px;font-weight:700}
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#dcecfb;display:grid;grid-template-columns:1fr 1fr;max-width:720px;margin:0 auto;box-shadow:0 -1px 5px rgba(0,0,0,.14)}
+.bottombar button,.bottombar a{appearance:none;border:0;background:none;color:var(--blue-d);text-decoration:none;display:flex;align-items:center;justify-content:center;gap:9px;padding:17px 6px;font-size:16px;font-weight:600;letter-spacing:1.2px}
+.bottombar button{border-right:1px solid #b9d2ea}
+.bottombar svg{width:22px;height:22px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:2px 0 4px}
+footer b{color:var(--blue)}
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45)}
+.drawer-panel{background:#fff;width:270px;max-width:82vw;height:100%;padding:18px 0;box-shadow:2px 0 12px rgba(0,0,0,.3)}
+.drawer-panel h2{color:var(--blue);font-size:20px;padding:0 20px 14px;border-bottom:1px solid var(--line)}
+.drawer-panel button,.drawer-panel a{display:block;width:100%;text-align:left;appearance:none;border:0;background:none;padding:14px 20px;font-size:16px;color:var(--ink);text-decoration:none}
+.drawer-panel button:active,.drawer-panel a:active{background:#eef4fa}
+/* autocomplete */
+.ac{position:absolute;top:calc(100% + 4px);left:30px;right:0;z-index:40;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.2);overflow:auto;max-height:320px}
+.search-row .ac,.to-row .ac{left:0}
+.ac-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;border-bottom:1px solid #f0f2f0;font-size:15.5px}
 .ac-item:last-child{border-bottom:0}
-.ac-item:hover,.ac-item.active{background:#eef6f0}
-.ac-empty{padding:12px;color:var(--muted);font-size:13px;text-align:center}
-.detail-head{border-bottom:1px solid var(--line);padding:2px 0 12px;margin-bottom:4px}
-.detail-head .num{color:var(--green);font-weight:700;font-size:14px;letter-spacing:.4px}
-.detail-head h2{font-size:17px;font-weight:600;margin-top:2px;line-height:1.3}
-.route-line{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13.5px;font-weight:500}
-.route-line .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:0 0 8px}
-.route-line .dot.end{background:#fff;border:2px solid var(--green)}
-.route-line .dash{flex:1;border-top:2px solid #cfe3d4}
-.days{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
-.days span{font-size:11px;font-weight:600;padding:3px 7px;border:1px solid var(--line);border-radius:3px;color:#b3b8b4}
-.days span.on{color:var(--green);border-color:#9fd0ae;background:#eef6f0}
-h3.sec{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
-.tl{position:relative;margin-left:4px}
-.tl::before{content:"";position:absolute;left:5px;top:14px;bottom:14px;width:2px;background:#cfe3d4}
-.stop{position:relative;display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:9px 2px 9px 24px;border-bottom:1px solid #f0f2f0}
-.stop:last-child{border-bottom:0}
-.stop::before{content:"";position:absolute;left:0;top:14px;width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid #9fb8a8;z-index:1}
-.stop.first::before{background:var(--green);border-color:var(--green)}
-.stop.last::before{border-color:var(--green)}
-.stop .st{font-size:14px}
-.stop .st b{font-weight:700}
-.stop .times{color:var(--muted);font-size:12.5px}
-.stop .times b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
-.stop .meta{text-align:right;font-size:12px;color:var(--muted);align-self:center}
-.stop.passed{opacity:.55}
-.stop.current{background:#eef6f0}
-.stop.current .st{font-weight:700;color:var(--green)}
-.stop.current::before{background:var(--green);border-color:#fff;box-shadow:0 0 0 2px var(--green);width:10px;height:10px;left:-1px}
-.here{display:inline-block;background:var(--green);color:#fff;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:3px;margin-left:7px;vertical-align:1px;text-transform:uppercase;letter-spacing:.4px}
-.here svg{display:none}
-.card-route{display:none}
-.grid2{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:8px}
+.ac-item:hover,.ac-item.active{background:#eaf2fa}
+.ac-empty{padding:12px;color:var(--muted);text-align:center}
+.rel{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:12px}
+/* messages / generic rows */
+.msg{padding:20px 16px;text-align:center;color:var(--muted);font-size:14.5px;background:#fff}
+.msg.plain{text-align:left;border-bottom:1px solid var(--line)}
+.err{color:var(--red)}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.item{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);cursor:pointer;background:#fff}
+.item:active{background:#f2f7fb}
+.item .name{font-weight:500;font-size:15.5px}
+.item .small{color:var(--muted);font-size:13px;margin-top:2px}
+.results-box{margin-top:12px;border-top:1px solid var(--line)}
+.results-box:empty{display:none}
+/* ---------- results view ---------- */
+.filterbar{background:var(--blue);display:flex;gap:10px;padding:2px 14px 14px}
+.filterbar select{flex:1;min-width:0;appearance:none;border:0;background:var(--blue-dd);color:#fff;font:inherit;font-size:15px;font-weight:500;padding:12px 30px 12px 16px;border-radius:999px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px;cursor:pointer}
+.route-strip{background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;gap:22px;padding:13px 14px;font-size:17px;box-shadow:0 2px 5px rgba(0,0,0,.22);position:relative;z-index:2;text-align:center}
+.route-strip b{font-weight:700}
+.route-strip .arrow{font-size:20px}
+.result-row{background:#fff;border-bottom:1px solid #c9ccca;padding:14px 16px 13px;cursor:pointer}
+.result-row:active{background:#f2f7fb}
+.result-row.grey{color:#6d6d6d}
+.rr-top{display:flex;align-items:center;gap:12px}
+.rr-times{font-size:18px;white-space:nowrap}
+.rr-times b{font-weight:700}
+.rr-times .dur{color:#555;font-size:15px}
+.result-row.grey .rr-times .dur{color:#8a8a8a}
+.rr-price{margin-left:auto;font-size:17px;color:#333;white-space:nowrap}
+.rr-bottom{display:flex;align-items:baseline;gap:14px;margin-top:9px}
+.rr-name{font-size:17px;flex:1;min-width:0}
+.rr-days{color:var(--blue);font-size:15.5px;white-space:nowrap}
+.rr-days .letters{letter-spacing:4px;color:#666;font-size:15px}
+.rr-days .letters i{font-style:normal}
+.rr-days .letters i.on{color:var(--blue);text-decoration:underline;font-weight:600}
+.rr-note{color:#666;font-size:15px;margin-top:6px}
+.seatbar{position:sticky;bottom:0;background:#dcecfb;color:#333;display:flex;align-items:center;justify-content:space-between;padding:18px 16px;font-size:18px;text-decoration:none;box-shadow:0 -1px 5px rgba(0,0,0,.12)}
+.seatbar span:last-child{font-size:24px;color:#333}
+/* ---------- detail view ---------- */
+.pillbar{background:var(--blue);display:flex;gap:10px;padding:2px 14px 14px;overflow-x:auto;scrollbar-width:none}
+.pillbar::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;border:1.6px solid rgba(255,255,255,.9);color:#fff;background:transparent;border-radius:999px;padding:9px 17px;font-size:16px;font-weight:500}
+.pill svg{width:19px;height:19px}
+select.pill{appearance:none;background:#fff;color:var(--blue-d);border-color:#fff;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a4a82' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:15px;cursor:pointer}
+.blackbar{background:#222;color:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:13px 16px;font-size:15.5px;position:sticky;top:60px;z-index:30}
+.blackbar .c{font-weight:600;text-align:center}
+.blackbar .r{text-align:right}
+.coach-panel{background:#fff;border-bottom:1px solid var(--line);padding:14px 16px;font-size:14.5px}
+.coach-panel .coaches{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.coach-panel .coaches span{border:1px solid #b9d2ea;color:var(--blue-d);border-radius:5px;padding:4px 8px;font-weight:600;font-size:13px}
+.timeline{background:#f4f4f2;padding-bottom:96px}
+.day-sep{background:#222;color:#fff;text-align:center;padding:9px 16px;font-size:14.5px;font-weight:600}
+.stop{display:grid;grid-template-columns:86px 34px 1fr 86px;column-gap:6px;padding:16px 14px 16px 10px;position:relative;min-height:88px}
+.stop .arr{text-align:left}
+.stop .dep{text-align:right}
+.stop .sch{font-size:15.5px;color:#222;white-space:nowrap}
+.stop .exp{font-size:15.5px;font-weight:600;margin-top:5px;white-space:nowrap}
+.exp.ok{color:var(--green-d)}.exp.late{color:var(--red)}
+.stop .rail{position:relative}
+.stop .rail::before{content:"";position:absolute;left:50%;top:-16px;bottom:-16px;width:13px;transform:translateX(-50%);background:var(--rail)}
+.stop.first .rail::before{top:6px;border-radius:7px 7px 0 0}
+.stop.last .rail::before{bottom:auto;height:34px;border-radius:0 0 7px 7px}
+.stop .dot{position:absolute;left:50%;top:6px;width:15px;height:15px;transform:translateX(-50%);border-radius:50%;background:var(--blue-d);z-index:1}
+.stop .train-marker{position:absolute;left:50%;top:24px;transform:translateX(-50%);z-index:2;width:40px;height:40px;border-radius:50%;background:#1293d8;color:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.stop .train-marker::after{content:"";position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top:8px solid #1293d8}
+.stop .train-marker svg{width:23px;height:23px}
+.stop .st-name{font-size:17.5px;font-weight:500}
+.stop.current .st-name{font-weight:700;color:var(--blue-dd)}
+.stop .st-sub{color:#333;font-size:14.5px;margin-top:6px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pf-chip{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid #d5d8d6;border-radius:6px;padding:2px 8px;color:var(--blue-d);font-weight:600;font-size:14px}
+.pf-chip svg{width:13px;height:13px;color:#5b8db8}
+.stop.passed .st-name,.stop.passed .sch{color:#777}
+.statusbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#e3eefb;max-width:720px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:16px;box-shadow:0 -1px 6px rgba(0,0,0,.14)}
+.statusbar .st-main{flex:1;min-width:0}
+.statusbar .st-title{font-size:17px;font-weight:600}
+.statusbar .st-title.late{color:var(--red)}
+.statusbar .st-title.ok{color:var(--green-d)}
+.statusbar .st-sub{color:#555;font-size:13.5px;margin-top:2px}
+.refreshbtn{appearance:none;border:0;background:var(--blue);color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;flex:0 0 58px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.refreshbtn svg{width:27px;height:27px}
+.refreshbtn.spinning svg{animation:sp .7s linear infinite}
+/* ---------- station view ---------- */
+.station-pill{flex:1;display:flex;align-items:center;background:var(--blue-dd);border-radius:999px;padding:0 8px 0 20px;min-width:0;position:relative}
+.station-pill input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font-size:19px;padding:13px 4px}
+.station-pill input::placeholder{color:#bcd6ee}
+.station-pill .clearbtn{color:#222}
+.to-row{background:#fff;display:flex;align-items:center;gap:14px;padding:16px;position:relative}
+.to-row .ret{color:#d32f2f;flex:0 0 auto;display:grid;place-items:center}
+.to-row .ret svg{width:24px;height:24px}
+.to-row input{flex:1;min-width:0;border:0;font-size:18px;padding:4px 2px}
+.to-row input::placeholder{color:#8a8f93}
+.blackbar.station-bar{grid-template-columns:1fr auto auto;gap:34px;top:60px;font-size:14px;letter-spacing:.4px}
+.blackbar.station-bar button{appearance:none;border:0;background:none;color:#fff;font:inherit;letter-spacing:.4px;display:inline-flex;gap:5px;align-items:center}
+.stn-row{background:#fff;border-bottom:1px solid #c9ccca;padding:15px 16px;cursor:pointer}
+.stn-row:active{background:#f2f7fb}
+.stn-top{display:flex;align-items:center;gap:12px}
+.stn-times{margin-left:auto;display:flex;gap:30px;font-size:18px;white-space:nowrap}
+.stn-times .sch{font-weight:600}
+.stn-times .exp{font-weight:700;min-width:86px;text-align:right}
+.stn-mid{display:flex;align-items:baseline;gap:14px;margin-top:10px}
+.stn-name{font-size:17px;flex:1;min-width:0}
+.stn-status{font-size:15px;white-space:nowrap}
+.stn-status.ok{color:var(--green-d)}.stn-status.late{color:var(--red)}
+.stn-route{margin-top:12px;display:grid;grid-template-columns:1fr auto;gap:4px 14px}
+.stn-route .leg{display:flex;align-items:center;gap:13px;font-size:16.5px;position:relative;padding:3px 0}
+.stn-route .leg i{width:13px;height:13px;border-radius:50%;flex:0 0 13px;z-index:1}
+.stn-route .leg .g{background:#1e7d32}.stn-route .leg .r{background:#c62828}
+.stn-route .legs{position:relative}
+.stn-route .legs::before{content:"";position:absolute;left:6px;top:16px;bottom:16px;border-left:2px solid #7a4a3a}
+.stn-pf{font-size:16.5px;align-self:center;white-space:nowrap}
+/* ---------- pnr ---------- */
+.pnr-main{padding:14px}
+.pnr-main .card{padding:18px 16px}
+.pnr-main label{font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:7px}
+.pnr-main input{width:100%;border:1px solid #c9cfcb;border-radius:8px;padding:13px;font-size:16px}
+.pnr-main input:focus{border-color:var(--blue)}
+.detail-head{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}
+.detail-head h2{font-size:17px;font-weight:600;margin-top:8px}
+.route-line{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:14px;font-weight:500}
+.route-line .dot{width:9px;height:9px;border-radius:50%;background:#1e7d32;flex:0 0 9px}
+.route-line .dot.end{background:#c62828}
+.route-line .dash{flex:1;border-top:2px dashed #b9d2ea}
+.grid2{display:grid;grid-template-columns:1fr 1fr;margin-top:6px}
 .stat{padding:10px 4px;border-bottom:1px solid #f0f2f0}
 .stat .k{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
 .stat .v{font-weight:600;font-size:14.5px;margin-top:2px;overflow-wrap:anywhere}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:14px 16px 20px}
-footer b{color:var(--green)}
+h3.sec{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+.pill-status{font-weight:700;font-size:13px}.pill-status.ok{color:var(--green-d)}.pill-status.amber{color:#e65100}.pill-status.late{color:var(--red)}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:100;background:#222;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.35);max-width:90vw;text-align:center}
+@media(max-width:420px){.stop{grid-template-columns:74px 30px 1fr 74px}.stop .sch,.stop .exp{font-size:14px}.rr-times{font-size:16px}.route-strip{font-size:15px;gap:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-
 </style>
 </head>
 <body>
-<header>
-<svg class="tracks" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 78 L430 18 M1200 78 L770 18" stroke="rgba(255,255,255,.55)" stroke-width="3"/><path d="M120 66 H1080 M250 54 H950 M360 43 H840 M450 33 H750" stroke="rgba(245,158,11,.65)" stroke-width="4" stroke-linecap="round"/></svg>
 <div class="wrap">
-<div class="brand">
-<div class="logo"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M25 72 L45 30 H60 L75 72 M32 56 H68 M18 82 H82" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<div>
-<h1>Rail<span>Track</span></h1>
-<p class="sub">Live train status &amp; PNR</p>
-</div>
-</div>
-<div class="live-badge"><i></i>LIVE</div>
-</div>
+
+<!-- ================= HOME ================= -->
+<section id="view-home">
+<header class="appbar">
+<button class="iconbtn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<h1>RailTrack</h1>
+<button class="iconbtn" id="micBtn" aria-label="Voice search"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 1 0-7 0v5A3.5 3.5 0 0 0 12 15z"/><path d="M19 11a7 7 0 0 1-14 0H3.5a8.5 8.5 0 0 0 7 8.4V22h3v-2.6a8.5 8.5 0 0 0 7-8.4H19z"/></svg></button>
 </header>
-
-<div class="wrap">
-<nav id="tabs" aria-label="RailTrack sections">
-<button data-tab="train" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2M8.5 13.5h.01M15.5 13.5h.01"/></svg>Trains</button>
-<button data-tab="route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M6 16.4V10a3 3 0 0 1 3-3h6.4" stroke-dasharray="3.5 3.5"/></svg>Between</button>
-<button data-tab="station"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M2.5 21h19M9.5 21v-6h5v6M12 8.5h.01"/></svg>Station</button>
-<button data-tab="pnr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z"/><path d="M13.5 6v2M13.5 11v2M13.5 16v2" stroke-dasharray="1 3"/></svg>PNR</button>
-</nav>
-
-<main>
-<section id="tab-train" class="card">
-<h2 class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>Search train</h2>
-<p class="sec-sub">Enter train number or name for live status and schedule.</p>
-<label for="trainQ">Train number or name</label>
-<div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2"/></svg>
-<input id="trainQ" placeholder="Search train — 12951, Rajdhani…" autocomplete="off"></div>
-<div class="chips"><span>Popular:</span>
-<button class="chip" data-q="12505">12505 North East</button>
-<button class="chip" data-q="12345">12345 Saraighat</button>
-<button class="chip" data-q="12951">12951 Rajdhani</button>
-<button class="chip" data-q="15959">15959 Kamrup</button>
+<main class="home-main">
+<div class="card">
+<div class="route-fields">
+<div class="dotted"></div>
+<div class="station-row"><span class="marker"></span><span class="code-chip" id="fromChip">JID</span>
+<div class="rel"><input id="fromQ" value="Jagi Road" data-code="JID" data-name="Jagi Road" placeholder="From station" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="fromAC" aria-label="From station"><div class="ac hidden" id="fromAC" role="listbox"></div></div>
+<button class="clearbtn" data-clear="fromQ" aria-label="Clear from station">✕</button></div>
+<div class="route-divider"><button class="swap" id="swapBtn" type="button" aria-label="Swap stations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v13M8 4 5 7M8 4l3 3M16 20V7M16 20l3-3M16 20l-3-3"/></svg></button></div>
+<div class="station-row"><span class="marker"></span><span class="code-chip" id="toChip">GHY</span>
+<div class="rel"><input id="toQ" value="Guwahati" data-code="GHY" data-name="Guwahati" placeholder="To station" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="toAC" aria-label="To station"><div class="ac hidden" id="toAC" role="listbox"></div></div>
+<button class="clearbtn" data-clear="toQ" aria-label="Clear to station">✕</button></div>
 </div>
-<div id="trainResults" class="suggest"><div class="msg">Type at least 2 characters to search trains.</div></div>
-<div id="betweenHome" style="margin-top:18px;border-top:8px solid #f1f3f1;margin-left:-16px;margin-right:-16px;padding:14px 16px 0">
-<h2 class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M6 16.4V10a3 3 0 0 1 3-3h6.4" stroke-dasharray="3.5 3.5"/></svg>Trains between stations</h2>
-<p class="sec-sub">Direct trains between exact stations.</p>
-<div class="row">
-<div><label for="fromQ">From</label><div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg><input id="fromQ" placeholder="Guwahati / GHY" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="fromAC"><div class="ac hidden" id="fromAC" role="listbox"></div></div></div>
-<div><label for="toQ">To</label><div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg><input id="toQ" placeholder="New Delhi / NDLS" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="toAC"><div class="ac hidden" id="toAC" role="listbox"></div></div></div>
-<button class="swap" id="swapBtn" type="button" aria-label="Swap stations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13M7 4 4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/></svg></button>
+<div class="date-row"><span>Journey date</span><input type="date" id="routeDate" aria-label="Journey date"></div>
+<button class="findbtn" id="routeBtn">Find trains</button>
 </div>
-<label for="routeDate" style="margin-top:14px">Journey date</label>
-<input type="date" id="routeDate">
-<button class="btn" id="routeBtn">Search trains</button>
-<div id="routeResults" class="suggest"></div>
+
+<div class="card">
+<div class="search-row"><span class="code-chip" id="trainChip">15960</span>
+<div class="rel"><input id="trainQ" value="Kamrup Express" data-num="15960" placeholder="Search train — number or name" autocomplete="off" aria-label="Search train"></div>
+<button class="clearbtn" data-clear="trainQ" aria-label="Clear train search">✕</button>
+<button class="green-search" id="trainSearchBtn" aria-label="Search train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></button></div>
+<div id="trainResults" class="results-box"></div>
 </div>
-</section>
 
+<div class="card">
+<div class="search-row"><span class="code-chip" id="stationChip">GHY</span>
+<div class="rel"><input id="stationQ" value="Guwahati" data-code="GHY" data-name="Guwahati" placeholder="Search station" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="stationAC" aria-label="Search station"><div class="ac hidden" id="stationAC" role="listbox"></div></div>
+<button class="clearbtn" data-clear="stationQ" aria-label="Clear station search">✕</button>
+<button class="green-search" id="stationBtn" aria-label="Show station board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></button></div>
+</div>
 
-<section id="tab-station" class="card hidden">
-<h2 class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M2.5 21h19M9.5 21v-6h5v6"/></svg>Live station board</h2>
-<p class="sec-sub">Trains arriving and departing in the next 3 hours.</p>
-<label for="stationQ">Station name or code</label>
-<div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>
-<input id="stationQ" placeholder="e.g. Guwahati or GHY" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="stationAC"><div class="ac hidden" id="stationAC" role="listbox"></div></div>
-<button class="btn" id="stationBtn">Show live board</button>
-<div id="stationResults" class="suggest"></div>
-</section>
-
-<section id="tab-pnr" class="card hidden">
-<h2 class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z"/></svg>PNR status</h2>
-<p class="sec-sub">Booking status, chart preparation and passenger details.</p>
-<label for="pnrQ">10-digit PNR number</label>
-<div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h14M5 9h14M5 14h9M5 19h6"/></svg>
-<input id="pnrQ" inputmode="numeric" maxlength="10" placeholder="e.g. 1234567890" autocomplete="off"></div>
-<button class="btn" id="pnrBtn">Check PNR</button>
-<div id="pnrResults" class="suggest"></div>
-</section>
-
-<section id="detail" class="card hidden"></section>
-</main>
+<div class="card history-card">
+<h2>SEARCH HISTORY</h2>
+<div id="historyList"></div>
 </div>
 <footer><b>RailTrack</b> · Live train data</footer>
+</main>
+<nav class="bottombar">
+<button id="bottomPnr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>PNR</button>
+<a href="https://www.irctc.co.in/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z"/><path d="m12 9 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2L8.8 11.3 11 11z" fill="currentColor" stroke="none"/></svg>TICKETS</a>
+</nav>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="view-results" class="hidden">
+<header class="appbar">
+<button class="iconbtn" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
+<h1>Search results</h1>
+<button class="iconbtn" id="resultsShare" aria-label="Share results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.8 6.8-4M8.4 13.2l6.8 4"/></svg></button>
+<button class="iconbtn" data-menu aria-label="More options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
+</header>
+<div class="filterbar">
+<select id="filterDates" aria-label="Dates filter"><option value="all">All Dates</option><option value="running">Running on date</option></select>
+<select id="filterClass" aria-label="Class filter"><option value="">All Classes</option><option value="SL">SL - Sleeper</option><option value="3A">3A - AC 3 Tier</option><option value="2A">2A - AC 2 Tier</option><option value="1A">1A - AC First</option><option value="CC">CC - Chair Car</option><option value="GS">GS - General</option></select>
+<select id="filterSort" aria-label="Sort by"><option value="dep">Sort by</option><option value="dep">Departure time</option><option value="arr">Arrival time</option><option value="dur">Duration</option></select>
+</div>
+<div class="route-strip" id="routeStrip"></div>
+<div id="routeResults"></div>
+<a class="seatbar" href="https://www.irctc.co.in/" target="_blank" rel="noopener"><span>Check seat availability</span><span>›</span></a>
+</section>
+
+<!-- ================= DETAIL ================= -->
+<section id="view-detail" class="hidden">
+<header class="appbar">
+<button class="iconbtn" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
+<h1 id="detailTitle">Train</h1>
+<button class="iconbtn" data-menu aria-label="More options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
+</header>
+<div class="pillbar">
+<select class="pill" id="detailDay" aria-label="Journey day"><option value="0">Today</option><option value="1">Tomorrow</option><option value="-1">Yesterday</option></select>
+<button class="pill" id="alarmBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.6M5 3 2.8 5.2M19 3l2.2 2.2"/></svg>Alarm</button>
+<button class="pill" id="coachBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2"/></svg>Coach</button>
+<button class="pill" id="detailShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.8 6.8-4M8.4 13.2l6.8 4"/></svg>Share</button>
+</div>
+<div id="coachPanel" class="coach-panel hidden"></div>
+<div class="blackbar"><span>Arrival</span><span class="c" id="detailDayLabel"></span><span class="r">Departure</span></div>
+<div id="detailBody" class="timeline"></div>
+<div class="statusbar">
+<div class="st-main"><div class="st-title" id="statusTitle">Loading live status…</div><div class="st-sub" id="statusSub"></div></div>
+<button class="refreshbtn" id="refreshBtn" aria-label="Refresh live status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg></button>
+</div>
+</section>
+
+<!-- ================= STATION ================= -->
+<section id="view-station" class="hidden">
+<header class="appbar">
+<button class="iconbtn" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
+<div class="station-pill"><input id="stationViewQ" placeholder="Station name" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="stationViewAC" aria-label="Station name"><button class="clearbtn" data-clear="stationViewQ" aria-label="Clear station">✕</button><div class="ac hidden" id="stationViewAC" role="listbox" style="left:0;right:0;top:calc(100% + 8px)"></div></div>
+<button class="iconbtn" id="stationShare" aria-label="Share station board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.8 6.8-4M8.4 13.2l6.8 4"/></svg></button>
+<button class="iconbtn" data-menu aria-label="More options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
+</header>
+<div class="to-row"><span class="ret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v7a3 3 0 0 0 3 3h11M15 9l5 5-5 5"/></svg></span>
+<div class="rel"><input id="stationToQ" placeholder="To Station (Optional)" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="stationToAC" aria-label="To station optional"><div class="ac hidden" id="stationToAC" role="listbox"></div></div>
+<button class="clearbtn hidden" id="stationToClear" aria-label="Clear to station">✕</button></div>
+<div class="blackbar station-bar"><span></span><span>SCHEDULED</span><button id="stationSort" aria-label="Sort by expected time">EXPECTED <span id="stationSortArrow">▲</span></button></div>
+<div id="stationResults"></div>
+</section>
+
+<!-- ================= PNR ================= -->
+<section id="view-pnr" class="hidden">
+<header class="appbar">
+<button class="iconbtn" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
+<h1>PNR status</h1>
+</header>
+<main class="pnr-main"><div class="card">
+<label for="pnrQ">10-digit PNR number</label>
+<input id="pnrQ" inputmode="numeric" maxlength="10" placeholder="e.g. 1234567890" autocomplete="off">
+<button class="findbtn" id="pnrBtn">Check PNR</button>
+<div id="pnrResults" class="results-box"></div>
+</div></main>
+</section>
+
+<div id="drawer" class="drawer hidden"><div class="drawer-panel">
+<h2>RailTrack</h2>
+<button data-nav="home">Home</button>
+<button data-nav="route">Find trains</button>
+<button data-nav="train">Search train</button>
+<button data-nav="station">Station board</button>
+<button data-nav="pnr">PNR status</button>
+<a href="https://www.irctc.co.in/" target="_blank" rel="noopener">Tickets (IRCTC)</a>
+</div></div>
+<div id="toast" class="toast hidden"></div>
+</div>
 
 <script>
 const API='https://lokox.devh.in';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>new Date().toLocaleDateString('en-CA');
+const datePlus=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};
 $('routeDate').value=today();
-const TRAIN_ICON='<span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2M8.5 13.5h.01M15.5 13.5h.01"/></svg></span>';
+let toastT;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.remove('hidden');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add('hidden'),3200)}
 
 /* Assam stations embedded for instant autocomplete (name+code, works offline) */
 const ASSAM_STATIONS="GHY|Guwahati;KYQ|Kamakhya Jn;NGC|New Guwahati;AZA|Azara;AGT|Agthori;CGS|Changsari;AMJ|Amin Gaon;NNGE|Narangi;PHI|Panikhaiti;TKC|Thakurkuchi;DGU|Digaru;TTLA|Tetelia;KKET|Kamrup Khetri;JID|Jagi Road;AJRE|Aujari;DML|Dharamtul;CPK|Chaparmukh Jn;RAHA|Raha;NGAN|Nagaon;HBN|Haibargaon;PUQ|Puranigudam;SMGR|Samaguri;AONI|Amoni;SCE|Senchoa Jn;DIU|Dhing;DBZ|Dhing Bazar;MBO|Mairabari;BEE|Bebejia;BTDR|Batadrowa Road;JKB|Jakhalabandha;SLON|Salona;SHTT|Silghat Town;KWM|Kampur;PUY|Phulaguri;HJI|Hojai;JMK|Jamunamukh;JGJN|Jugijan;LKA|Lanka;HWX|Habaipur;LMG|Lumding Jn;LCT|Langcholiet;DHRY|Dhalpukhuri;BRLF|Bar Langfer;MUPA|Mupa;NLN|Nailalung;DPU|Diphu;KHKT|Khotkhoti;BXJ|Bokajan;NJN|Naojan;CJA|Chongajan;SZR|Sarupathar;BRHU|Barahu;BXP|Barpathar;FKG|Furkating Jn;GLGT|Golaghat;KXL|Kamarbandha Ali;KUTI|Khumtai;NMGY|Numaligarh;MXN|Mariani Jn;NCH|Nakachari;TTB|Titabar;KQY|Kharikatia;CMA|Cinnamara;JTTN|Jorhat Town;RWH|Rowriah;BLPR|Badulipar;CFG|Chakiting;LH|Lahing;AGI|Amguri;SLX|Seleng Hat;MZA|Mezenga;SLGR|Simaluguri Jn;SRTN|Sibsagar Town;NZR|Nazira;BOJ|Bhojo;SPK|Sapekhati;BFD|Borhat;LXA|Lakwa;NHK|Naharkatiya;NAM|Namrup;MRHT|Moranhat;DKM|Dikom;DBRG|Dibrugarh;DBRT|Dibrugarh Town;LHL|Lahoal;CHB|Chabua;DJG|Duliajan;BDT|Bordubi Road;NTSK|New Tinsukia Jn;TSK|Tinsukia Jn;MJN|Makum Jn;DBY|Digboi;MRG|Margherita;LEDO|Ledo;BGLI|Bargolai;PNT|Panitola;TII|Tingrai;DMC|Dhemaji;NLP|North Lakhimpur;SPTR|Silapathar;MZS|Murkongselek;HMY|Harmuti;BIZ|Bihpuria;VNE|Viswanath Charali;TZTB|Tezpur;DKGN|Dekargaon;RPAN|Rangapara North Jn;BTZ|Balimara;CGF|Charali;ULG|Udalguri;TNL|Tangla;RNY|Rangiya Jn;NLV|Nalbari;PBL|Pathsala;BPRD|Barpeta Road;SBE|Sorbhog Jn;BNGN|Bongaigaon;NBQ|New Bongaigaon Jn;BJF|Bijni;BSGN|Basugaon;KOJ|Kokrajhar;FKM|Fakiragram;GOGH|Gossaigaon Hat;AYU|Abhayapuri;JPZ|Jogighopa;GLPT|Goalpara Town;DDNI|Dudhnoi;KRNI|Krishnai;DPRA|Dhup Dhara;RGJI|Rangjuli;MRZA|Mirza;BOKO|Boko;CGON|Chaygaon;DBB|Dhubri;GUP|Gauripur;GKJ|Golakganj;AGMN|Agomani;BDYR|Bidyadabri;SPX|Sapatgram;PNVT|Pancharatna;PNB|Panbari;MONJ|Monglajhora;MTJR|Moterjhar;SCL|Silchar;ARCL|Arunachal Jn;SCA|Salchapra;KTX|Katakhal Jn;BPB|Badarpur Jn;BPG|Badarpur Ghat;PNGM|Panchgram;SQF|Sukritipur;HLX|Hilara;BHZ|Bihara;CNE|Chandranathpur;BXK|Bandarkhal;DTC|Ditokcherra;HJO|Harangajao;JTG|Jatinga;HFG|Haflong Hill;LFG|Lower Haflong;MXR|Mahur;MBG|Maibang;LGT|Langting;MGX|Mailongdisa;MYD|Manderdisa;DKE|Dihakho;LKG|Lamsakhang;MGE|Migrendisa;WDA|Wadrengdisa;HTL|Hatikhali;KQI|Kalachand;DCA|Damchara;DJA|Daotuhaja;ELL|Eraligu;BRGM|Baraigram Jn;KNBR|Kanaibazar;KTGM|Kayasthagram;APU|Anipur;DLCR|Dullabcherra;CGX|Chargola;RTBR|Ratabari;CHBN|Chandkhira Bagan;KXJ|Karimganj Jn;NLBR|Nilambazar;PTKD|Patharkandi;BXG|Bhanga;LLBR|Lalabazar;ALGP|Algapur;HKD|Hailakandi;KLCR|Katlicherra;KKGT|Kalkalighat;PKGM|Phakhoagram;RPB|Rupasibari;TRBE|Tarabari;TPK|Tipkai;MZQ|Majgaon;MUGN|Mahutgaon;JRX|Juriagaon;BBGN|Barua Bamungaon;BRNR|Baruanagar;BSI|Basbari;BF|Bagetar;BKS|Balikotia;BHGN|Bhilgaon;CKW|Chalkhoa;DGX|Dagaon;DLDE|Daldali;DMGN|Dhamalgaon;JMRA|Jamira;JMI|Jamguri;LPN|Laopani;LPTA|Longpatia;MOAR|Manipur Bagan;MOBD|Moabund;NMT|Namtiali;OTN|Oating;PKB|Patharkhola;RNGG|Rangaliting;RUP|Rupahigaon;SFR|Safrai;TGE|Thekeraguri".split(';').map(x=>x.split('|'));
-/* Offline fallback database (used only if the API is unreachable) */
 const OFF_STATIONS=[...ASSAM_STATIONS,['APDJ','Alipur Duar Jn'],['NJP','New Jalpaiguri'],['HWH','Howrah Jn'],['SDAH','Sealdah'],['NDLS','New Delhi'],['ANVT','Anand Vihar Terminal'],['DLI','Delhi Jn'],['MMCT','Mumbai Ctrl'],['CSMT','Mumbai CSMT'],['MAS','Chennai Central'],['SBC','KSR Bengaluru'],['HYB','Hyderabad Deccan'],['PNBE','Patna Jn'],['LKO','Lucknow Jn'],['CNB','Kanpur Central'],['JP','Jaipur Jn'],['ADI','Ahmedabad Jn'],['PUNE','Pune Jn'],['BBS','Bhubaneswar'],['DMV','Dimapur'],['AGTL','Agartala']];
 const OFF_TRAINS=[['12505','North East Express'],['12506','North East Express'],['15621','Kamakhya - Anand Vihar Terminal Weekly Express'],['12345','Saraighat Express'],['12346','Saraighat Express'],['15959','Kamrup Express'],['15960','Kamrup Express'],['12951','Mumbai Ctrl - New Delhi Tejas Rajdhani Express'],['12301','Howrah - New Delhi Rajdhani Express'],['12423','Dibrugarh - New Delhi Rajdhani Express'],['20504','Dibrugarh - New Delhi Rajdhani Express'],['15904','Dibrugarh - Chandigarh Express'],['15669','Nagaland Express'],['15769','Alipur Duar - Mariani InterCity Express']];
 
 let lastCall=0;
 async function api(path,opts={}){
-  const wait=Math.max(0,260-(Date.now()-lastCall)); /* stay under 4 req/sec */
+  const wait=Math.max(0,260-(Date.now()-lastCall));
   if(wait)await new Promise(r=>setTimeout(r,wait));
   lastCall=Date.now();
   const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),20000);
@@ -225,22 +372,110 @@ const post=(path,body)=>api(path,{method:'POST',body:JSON.stringify(body)});
 const loading=el=>{el.innerHTML='<div class="msg"><span class="spin"></span>Loading…</div>'};
 const fail=(el,msg)=>{el.innerHTML='<div class="msg err">'+esc(msg)+'</div>'};
 const debounce=(fn,ms=450)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}};
+const fmt12=v=>{
+  if(v===null||v===undefined||v==='')return '—';
+  let h,m;
+  if(typeof v==='number'){h=Math.floor(v/60)%24;m=v%60}
+  else{const mm=String(v).match(/(\d{1,2}):(\d{2})/);if(!mm)return String(v);h=+mm[1];m=+mm[2]}
+  const ap=h>=12?'PM':'AM';let hh=h%12;if(hh===0)hh=12;
+  return hh+':'+String(m).padStart(2,'0')+' '+ap;
+};
+const mins=v=>{if(typeof v==='number')return v;const m=String(v||'').match(/(\d{1,2}):(\d{2})/);return m?(+m[1])*60+(+m[2]):null};
+const fmtDur=v=>{
+  if(!v)return '';
+  const m=String(v).match(/(?:(\d+)\s*h)?\s*(?:(\d+)\s*m)?/);
+  if(!m||(!m[1]&&!m[2]))return String(v);
+  return (m[1]?m[1]+'hr ':'')+(m[2]?m[2]+'min':'');
+};
+async function shareText(title,text){
+  try{
+    if(navigator.share){await navigator.share({title,text,url:location.href});return}
+    await navigator.clipboard.writeText(text+' '+location.href);toast('Copied to clipboard');
+  }catch(e){if(e&&e.name!=='AbortError')toast('Share not available')}
+}
 
-/* Tabs */
-$('tabs').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  const tab=b.dataset.tab==='route'?'train':b.dataset.tab;
-  ['train','station','pnr'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==tab));
-  if(b.dataset.tab==='route')$('betweenHome').scrollIntoView({behavior:'smooth',block:'start'});
-  else window.scrollTo({top:0,behavior:'smooth'});
+/* ---------- views ---------- */
+let currentView='home',prevView='home';
+function showView(name){
+  if(name!==currentView)prevView=currentView;
+  currentView=name;
+  ['home','results','detail','station','pnr'].forEach(v=>$('view-'+v).classList.toggle('hidden',v!==name));
+  window.scrollTo({top:0});
+}
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>{
+  showView(currentView==='detail'&&prevView!=='detail'?prevView:'home');
+}));
+/* drawer */
+const openDrawer=()=>$('drawer').classList.remove('hidden');
+const closeDrawer=()=>$('drawer').classList.add('hidden');
+$('menuBtn').addEventListener('click',openDrawer);
+document.querySelectorAll('[data-menu]').forEach(b=>b.addEventListener('click',openDrawer));
+$('drawer').addEventListener('click',e=>{if(e.target.id==='drawer')closeDrawer()});
+document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{
+  closeDrawer();const n=b.dataset.nav;
+  if(n==='pnr'){showView('pnr');return}
+  showView('home');
+  const target=n==='route'?'fromQ':n==='train'?'trainQ':n==='station'?'stationQ':null;
+  if(target)setTimeout(()=>$(target).focus(),60);
+}));
+$('bottomPnr').addEventListener('click',()=>showView('pnr'));
+/* voice */
+$('micBtn').addEventListener('click',()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('Voice search not supported here');$('trainQ').focus();return}
+  const r=new SR();r.lang='en-IN';r.interimResults=false;
+  toast('Listening… speak train number or name');
+  r.onresult=e=>{const q=e.results[0][0].transcript;$('trainQ').value=q;syncTrainChip();searchTrains(q)};
+  r.onerror=()=>toast('Could not hear that, try typing');
+  r.start();
 });
 
-/* ---- Train search ---- */
+/* ---------- code chips ---------- */
+function syncChip(inputId,chipId){
+  const input=$(inputId),chip=$(chipId);
+  const code=input.dataset.code||'';
+  chip.textContent=code||'—';
+  chip.classList.toggle('grey',!code);
+}
+const syncAllChips=()=>{syncChip('fromQ','fromChip');syncChip('toQ','toChip');syncChip('stationQ','stationChip')};
+function syncTrainChip(){
+  const q=$('trainQ').value.trim();
+  const chip=$('trainChip');
+  const num=q.match(/\d{4,5}/);
+  chip.textContent=num?num[0]:($('trainQ').dataset.num||'Train');
+}
+document.querySelectorAll('[data-clear]').forEach(b=>b.addEventListener('click',()=>{
+  const input=$(b.dataset.clear);
+  input.value='';delete input.dataset.code;delete input.dataset.name;
+  syncAllChips();syncTrainChip();input.focus();
+}));
+
+/* ---------- search history ---------- */
+const HIST_SEED=[
+  {num:'55604',name:'Mairabari - Guwahati Kolongpar Passenger',route:'JID - GHY'},
+  {num:'15612',name:'Silchar - Rangiya Express',route:'JID - GHY'},
+  {num:'75730',name:'Silghat Town - Guwahati DEMU',route:'JID - GHY'},
+  {num:'15669',name:'Nagaland Express',route:'GHY - JID'}
+];
+let historyList;
+try{historyList=JSON.parse(localStorage.getItem('rt-history')||'null')||HIST_SEED}catch(e){historyList=HIST_SEED}
+function renderHistory(){
+  $('historyList').innerHTML=historyList.slice(0,8).map(h=>
+    `<div class="hist-row" data-train="${esc(h.num)}"><span class="hist-num">${esc(h.num)}</span><span class="hist-name">${esc(h.name)}</span><span class="hist-route">${esc(h.route||'')}</span><span class="hist-chev">›</span></div>`).join('');
+}
+function addHistory(num,name,route){
+  historyList=[{num:String(num),name,route},...historyList.filter(h=>h.num!==String(num))].slice(0,12);
+  try{localStorage.setItem('rt-history',JSON.stringify(historyList))}catch(e){}
+  renderHistory();
+}
+renderHistory();
+$('historyList').addEventListener('click',e=>{const it=e.target.closest('[data-train]');if(it)openTrain(it.dataset.train)});
+
+/* ---------- train search ---------- */
 function trainItems(list){
   return list.map(t=>{
     const num=t.number||Object.keys(t)[0],name=t.name||t[num];
-    return `<div class="item" data-train="${esc(num)}"><div class="left">${TRAIN_ICON}<div><div class="name">${esc(name)}</div><div class="card-route"><i></i><em></em><i class="end"></i></div><div class="small">Tap for schedule &amp; live status</div></div></div><span class="code">${esc(num)}</span></div>`;
+    return `<div class="item" data-train="${esc(num)}"><span class="code-chip">${esc(num)}</span><div style="flex:1;min-width:0"><div class="name">${esc(name)}</div><div class="small">Tap for live status &amp; schedule</div></div><span class="hist-chev">›</span></div>`;
   }).join('');
 }
 const searchTrains=debounce(async q=>{
@@ -257,56 +492,13 @@ const searchTrains=debounce(async q=>{
     box.innerHTML=(list.length?'<div class="msg plain">Offline results (live search unreachable)</div>'+trainItems(list):'<div class="msg err">Live search unreachable and no offline match. Check your connection and try again.</div>');
   }
 });
-$('trainQ').addEventListener('input',e=>searchTrains(e.target.value));
-document.querySelectorAll('.chip[data-q]').forEach(c=>c.addEventListener('click',()=>{$('trainQ').value=c.dataset.q;searchTrains(c.dataset.q)}));
+$('trainQ').addEventListener('input',e=>{delete e.target.dataset.num;syncTrainChip();searchTrains(e.target.value)});
+$('trainQ').addEventListener('keydown',e=>{if(e.key==='Enter')searchTrains($('trainQ').value)});
+$('trainSearchBtn').addEventListener('click',()=>searchTrains($('trainQ').value));
 $('trainResults').addEventListener('click',e=>{const it=e.target.closest('[data-train]');if(it)openTrain(it.dataset.train)});
-$('routeResults').addEventListener('click',e=>{const it=e.target.closest('[data-train]');if(it)openTrain(it.dataset.train)});
 
-/* ---- Train detail: schedule + live status ---- */
-async function openTrain(num){
-  const box=$('detail');box.classList.remove('hidden');loading(box);
-  box.scrollIntoView({behavior:'smooth',block:'start'});
-  try{
-    const [sch,live]=await Promise.allSettled([
-      post('/api/v1/train/schedule',{train:String(num)}),
-      post('/api/v1/train/live/status',{train_number:String(num),date:today(),provider:'wimt'})
-    ]);
-    if(sch.status!=='fulfilled')throw new Error('schedule failed');
-    const s=sch.value;
-    const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-    const dayChips=(s.running_days||'').split('').slice(0,7).map((d,i)=>`<span class="${d==='1'?'on':''}">${days[i]}</span>`).join('');
-    let liveHtml='<div class="msg">Live status not available right now.</div>';
-    if(live.status==='fulfilled'){
-      const rows=(live.value.days_schedule||live.value.stations||[]);
-      if(rows.length){
-        const nowMin=new Date().getHours()*60+new Date().getMinutes();
-        const tMin=v=>{const m=String(v||'').match(/(\d{1,2}):(\d{2})/);return m?(+m[1])*60+(+m[2]):null};
-        let curIdx=0;rows.forEach((r,i)=>{const t=tMin(r.actual_arrival_time||r.arr_time);if(t!==null&&t<=nowMin)curIdx=i});
-        liveHtml='<div class="tl">'+rows.map((r,i)=>{
-          const d=r.delay_in_arrival??r.delay??0;
-          const cls=(i===0?' first':(i===rows.length-1?' last':''))+(i<curIdx?' passed':(i===curIdx?' current':''));
-          const here=i===curIdx?'<span class="here"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2"/></svg>Train here</span>':'';
-          return `<div class="stop${cls}"><div><div class="st"><b>${esc(r.station_code||r.code||'')}</b>${r.station_name?' · '+esc(r.station_name):''}${here}</div><div class="times">Arr <b>${esc(r.actual_arrival_time||r.arr_time||'—')}</b> · Dep <b>${esc(r.actual_departure_time||r.dep_time||'—')}</b></div></div><div class="meta">${d>0?'<span class="pill late">'+esc(d)+' min late</span>':'<span class="pill ok">On time</span>'}</div></div>`;
-        }).join('')+'</div>';
-      }
-    }
-    const stops=(s.stations||[]).filter(st=>st.is_stop!==false);
-    box.innerHTML=`<div class="detail-head">
-      <span class="num">${esc(s.train_number||num)}</span>
-      <h2>${esc(s.train_name||'Train '+num)}</h2>
-      <div class="route-line"><span class="dot"></span><span>${esc(s.from_stn||'—')}</span><span class="dash"></span><span>${esc(s.to_stn||'—')}</span><span class="dot end"></span></div>
-      ${dayChips?'<div class="days">'+dayChips+'</div>':''}
-      </div>
-      <h3 class="sec">Live status today</h3>${liveHtml}
-      <h3 class="sec">Schedule · ${stops.length} stops</h3>
-      <div class="tl">${stops.map((st,i)=>`<div class="stop${i===0?' first':(i===stops.length-1?' last':'')}"><div><div class="st"><b>${esc(st.code)}</b> ${esc(st.name||'')}</div><div class="times">Arr <b>${esc(st.arr_time||'—')}</b> · Dep <b>${esc(st.dep_time||'—')}</b></div></div><div class="meta">${esc(st.distance_km??'')} km<br>Day ${esc(st.day??'')}</div></div>`).join('')}</div>`;
-  }catch(e){fail(box,'Could not load train '+num+'. Check your connection and tap the train again.')}
-}
-
-/* ---- Station name/code resolution ---- */
+/* ---------- station autocomplete ---------- */
 const normQ=q=>q.trim().toLowerCase().replace(/\s+/g,'');
-
-/* ---- Station autocomplete: Assam instant + Loko merge ---- */
 function localStationMatches(q){
   const nq=normQ(q); if(!nq)return[];
   const rank=([c,n])=>{
@@ -324,16 +516,21 @@ function localStationMatches(q){
   }
   return out.slice(0,8);
 }
-function attachAutocomplete(inputId,acId){
+function attachAutocomplete(inputId,acId,onPick){
   const input=$(inputId),box=$(acId);let token=0,active=-1,items=[];
   const hide=()=>{box.classList.add('hidden');input.setAttribute('aria-expanded','false');active=-1};
   const render=list=>{
     items=list;active=-1;
     if(!list.length){box.innerHTML='<div class="ac-empty">No station found</div>'}
-    else box.innerHTML=list.map((x,i)=>`<div class="ac-item" role="option" data-i="${i}"><span class="name">${esc(x.name)}</span><span class="code light">${esc(x.code)}</span></div>`).join('');
+    else box.innerHTML=list.map((x,i)=>`<div class="ac-item" role="option" data-i="${i}"><span>${esc(x.name)}</span><span class="code-chip">${esc(x.code)}</span></div>`).join('');
     box.classList.remove('hidden');input.setAttribute('aria-expanded','true');
   };
-  const pick=x=>{if(!x)return;input.value=x.name+' ('+x.code+')';input.dataset.code=x.code;input.dataset.name=x.name;hide();input.focus()};
+  const pick=x=>{
+    if(!x)return;
+    input.value=x.name;input.dataset.code=x.code;input.dataset.name=x.name;
+    hide();syncAllChips();
+    if(onPick)onPick(x);else input.focus();
+  };
   const fetchRemote=debounce(async(q,tk)=>{
     try{
       const data=await api('/api/v1/search/station?q='+encodeURIComponent(q));
@@ -344,14 +541,14 @@ function attachAutocomplete(inputId,acId){
       const seen=new Set(merged.map(x=>x.code));
       for(const x of remote)if(!seen.has(x.code)){seen.add(x.code);merged.push(x)}
       if(input.value.trim()===q)render(merged.slice(0,10));
-    }catch(e){/* local matches already shown */}
+    }catch(e){}
   },350);
   input.addEventListener('input',()=>{
-    delete input.dataset.code;delete input.dataset.name;
+    delete input.dataset.code;delete input.dataset.name;syncAllChips();
     const q=input.value.trim(),tk=++token;
     if(q.length<1){hide();return}
-    render(localStationMatches(q)); /* instant, Assam first */
-    if(q.length>=2)fetchRemote(q,tk); /* Loko results merge behind */
+    render(localStationMatches(q));
+    if(q.length>=2)fetchRemote(q,tk);
   });
   input.addEventListener('focus',()=>{const q=input.value.trim();if(q&&!input.dataset.code)render(localStationMatches(q))});
   box.addEventListener('pointerdown',e=>{
@@ -372,11 +569,11 @@ function attachAutocomplete(inputId,acId){
 attachAutocomplete('fromQ','fromAC');
 attachAutocomplete('toQ','toAC');
 attachAutocomplete('stationQ','stationAC');
+attachAutocomplete('stationViewQ','stationViewAC',()=>loadStationBoard());
+attachAutocomplete('stationToQ','stationToAC',()=>{$('stationToClear').classList.remove('hidden');loadStationBoard()});
 document.addEventListener('pointerdown',e=>{
-  if(!e.target.closest('.field'))document.querySelectorAll('.ac').forEach(b=>b.classList.add('hidden'));
+  if(!e.target.closest('.rel')&&!e.target.closest('.station-pill'))document.querySelectorAll('.ac').forEach(b=>b.classList.add('hidden'));
 });
-
-
 async function resolveStation(input){
   const raw=input.value.trim();
   if(!raw)return null;
@@ -402,60 +599,335 @@ $('swapBtn').addEventListener('click',()=>{
   const ac=a.dataset.code,an=a.dataset.name;
   if(b.dataset.code){a.dataset.code=b.dataset.code;a.dataset.name=b.dataset.name}else{delete a.dataset.code;delete a.dataset.name}
   if(ac){b.dataset.code=ac;b.dataset.name=an}else{delete b.dataset.code;delete b.dataset.name}
+  syncAllChips();
 });
 
-/* ---- Route search ---- */
+/* ---------- route results ---------- */
+let routeState=null;
+const rakeByTrain={};
+function runsOnDate(t,dateStr){
+  const bits=t.departure_days;
+  if(typeof bits!=='number')return true;
+  const offset=((t.from_stop&&t.from_stop.day_num)||1)-1;
+  const d=new Date(dateStr+'T12:00:00');d.setDate(d.getDate()-offset);
+  const monIdx=(d.getDay()+6)%7; /* bit 0 = Monday */
+  return ((bits>>monIdx)&1)===1;
+}
+function daysHtml(t){
+  const bits=t.departure_days;
+  if(typeof bits!=='number'||bits===127)return '<span class="rr-days">Runs Daily</span>';
+  const letters=['S','M','T','W','T','F','S']; /* Sun..Sat */
+  const html=letters.map((L,dow)=>{
+    const on=((bits>>((dow+6)%7))&1)===1;
+    return `<i class="${on?'on':''}">${L}</i>`;
+  }).join('');
+  return `<span class="rr-days"><span class="letters">${html}</span></span>`;
+}
+function classMatches(t,cls){
+  if(!cls)return true;
+  const tokens=String(t.rake||'').split(/[.\-\s]+/).filter(Boolean);
+  if(cls==='GS')return tokens.some(x=>x==='GS'||x==='GEN');
+  return tokens.includes(cls);
+}
+function renderRouteResults(){
+  const box=$('routeResults');
+  if(!routeState){box.innerHTML='';return}
+  const {from,to,date,exact,alt}=routeState;
+  $('routeStrip').innerHTML=`<span><b>${esc(from.code)}</b> - ${esc(from.name)}</span><span class="arrow">→</span><span><b>${esc(to.code)}</b> - ${esc(to.name)}</span>`;
+  let list=exact.map(t=>({...t,_runs:runsOnDate(t,date)}));
+  if($('filterDates').value==='running')list=list.filter(t=>t._runs);
+  const cls=$('filterClass').value;
+  if(cls)list=list.filter(t=>classMatches(t,cls));
+  const sort=$('filterSort').value;
+  const durMin=t=>{const m=String(t.duration||'').match(/(?:(\d+)h)?\s*(?:(\d+)m)?/);return m?((+m[1]||0)*60+(+m[2]||0)):9999};
+  list.sort((a,b)=>sort==='arr'?(mins(a.arr_time)??9999)-(mins(b.arr_time)??9999)
+    :sort==='dur'?durMin(a)-durMin(b)
+    :(mins(a.dep_time)??9999)-(mins(b.dep_time)??9999));
+  const row=t=>{
+    const grey=!t._runs;
+    const price=t.fare||t.price;
+    return `<div class="result-row${grey?' grey':''}" data-train="${esc(t.number)}">
+      <div class="rr-top"><span class="code-chip${grey?' grey':''}">${esc(t.number)}</span>
+      <span class="rr-times"><b>${esc(fmt12(t.dep_time))}</b> <span class="dur">— ${esc(fmtDur(t.duration))} —</span> <b>${esc(fmt12(t.arr_time))}</b></span>
+      ${price?`<span class="rr-price">₹${esc(price)}</span>`:''}</div>
+      <div class="rr-bottom"><span class="rr-name">${esc(t.name)}</span>${daysHtml(t)}</div>
+      ${grey?`<div class="rr-note">Not running ${date===today()?'today':'on '+esc(date)}</div>`:''}
+    </div>`;
+  };
+  if(list.length){box.innerHTML=list.map(row).join('');return}
+  if(exact.length){box.innerHTML='<div class="msg">No trains match these filters. Change All Dates / class filter.</div>';return}
+  box.innerHTML=`<div class="msg">No direct trains from ${esc(from.name)} (${esc(from.code)}) to ${esc(to.name)} (${esc(to.code)}) on ${esc(date)}. Try another date.</div>`+
+    (alt.length?'<div class="msg plain"><b>Alternative:</b> trains to '+esc(to.name)+' boarding at other stations</div>'+alt.map(t=>row({...t,_runs:runsOnDate(t,date)})).join(''):'');
+}
+['filterDates','filterClass','filterSort'].forEach(id=>$(id).addEventListener('change',renderRouteResults));
+$('routeResults').addEventListener('click',e=>{const it=e.target.closest('[data-train]');if(it)openTrain(it.dataset.train)});
+$('resultsShare').addEventListener('click',()=>{
+  if(routeState)shareText('RailTrack trains',`Trains ${routeState.from.code} to ${routeState.to.code} on ${routeState.date}`);
+});
 $('routeBtn').addEventListener('click',async()=>{
-  const box=$('routeResults'),date=$('routeDate').value||today();
-  if(!$('fromQ').value.trim()||!$('toQ').value.trim()){fail(box,'Type both From and To station name or code.');return}
-  loading(box);
+  const date=$('routeDate').value||today();
+  if(!$('fromQ').value.trim()||!$('toQ').value.trim()){toast('Type both From and To station');return}
+  showView('results');
+  $('routeStrip').innerHTML='<span>Searching…</span>';
+  loading($('routeResults'));
   const [f,t]=await Promise.all([resolveStation($('fromQ')),resolveStation($('toQ'))]);
-  if(!f||!t){fail(box,'Station not found. Type exact station name or code, e.g. Guwahati or GHY.');return}
-  const from=f.code,to=t.code;
+  if(!f||!t){$('routeStrip').innerHTML='';fail($('routeResults'),'Station not found. Type exact station name or code, e.g. Guwahati or GHY.');return}
   try{
-    const data=await post('/api/v1/search/route',{from,to,date});
-    /* Loko: from_code/to_code are the train's origin/destination, while
-       from_stop/to_stop are where you board/alight. Exact-station filtering
-       must use the stops, otherwise every through train is filtered out. */
-    const stopCode=(s)=>((s&&s.stn_code)||'').toUpperCase();
+    const data=await post('/api/v1/search/route',{from:f.code,to:t.code,date});
+    const stopCode=s=>((s&&s.stn_code)||'').toUpperCase();
     const all=data.trains||[];
-    const list=all.filter(t=>stopCode(t.from_stop)===from&&stopCode(t.to_stop)===to);
-    const trainRow=t=>`<div class="item" data-train="${esc(t.number)}"><div class="left">${TRAIN_ICON}<div><div class="name">${esc(t.name)}</div><div class="small"><b>${esc(t.dep_time||'')}</b> ${esc(t.from_stop?.stn_name||t.from_name||'')} (${esc(stopCode(t.from_stop))}) → <b>${esc(t.arr_time||'')}</b> ${esc(t.to_stop?.stn_name||t.to_name||'')} (${esc(stopCode(t.to_stop))})${t.duration?' · '+esc(t.duration):''}</div></div></div><span class="code">${esc(t.number)}</span></div>`;
-    if(list.length){
-      box.innerHTML=`<div class="msg plain"><b>${list.length}</b> direct train(s) · ${esc(f.name)} (${esc(from)}) → ${esc(t.name)} (${esc(to)}) · ${esc(date)}</div>`+list.map(trainRow).join('');
-    }else{
-      /* Fallback only: no exact-station trains, but the API returned trains
-         boarding at other stations. Show them in a clearly labelled
-         alternative section, never mixed into exact results. */
-      const alt=all.filter(x=>stopCode(x.to_stop)===to&&stopCode(x.from_stop)&&stopCode(x.from_stop)!==from);
-      box.innerHTML=`<div class="msg">No direct trains from ${esc(f.name)} (${esc(from)}) to ${esc(t.name)} (${esc(to)}) on ${esc(date)}. Try another date.</div>`+
-        (alt.length?`<div class="msg plain">Alternative: trains to ${esc(t.name)} boarding at other stations</div>`+alt.map(trainRow).join(''):'');
-    }
-  }catch(e){fail(box,'Route search failed. Check stations/date and your connection, then try again.')}
+    all.forEach(x=>{if(x.rake)rakeByTrain[x.number]=x.rake});
+    const exact=all.filter(x=>stopCode(x.from_stop)===f.code&&stopCode(x.to_stop)===t.code);
+    const alt=all.filter(x=>stopCode(x.to_stop)===t.code&&stopCode(x.from_stop)&&stopCode(x.from_stop)!==f.code);
+    routeState={from:f,to:t,date,exact,alt};
+    renderRouteResults();
+  }catch(e){fail($('routeResults'),'Route search failed. Check stations/date and your connection, then try again.')}
 });
-
-/* ---- Live station board ---- */
-$('stationBtn').addEventListener('click',async()=>{
-  const box=$('stationResults');
-  if(!$('stationQ').value.trim()){fail(box,'Type station name or code, e.g. Guwahati or GHY.');return}
-  loading(box);
-  const st=await resolveStation($('stationQ'));
-  if(!st){fail(box,'Station not found. Type exact station name or code, e.g. Guwahati or GHY.');return}
-  const code=st.code,name=st.name;
-  try{
-    const data=await post('/api/v1/station/live',{station:code,hrs:3});
-    const list=data.trains||[];
-    const fmt=v=>typeof v==='number'?String(Math.floor(v/60)%24).padStart(2,'0')+':'+String(v%60).padStart(2,'0'):v;
-    box.innerHTML=list.length?`<div class="msg plain">Trains at <b>${esc(name)} (${esc(code)})</b> in next 3 hours</div>`+
-      list.slice(0,25).map(t=>{const s=t.from_stop||{};return `<div class="item" data-train="${esc(t.number)}"><div class="left">${TRAIN_ICON}<div><div class="name">${esc(t.name)}</div><div class="small">To ${esc(t.to_name||t.to_code||'')} · Arr <b>${esc(fmt(s.arr_time)||'—')}</b> · Dep <b>${esc(fmt(s.dep_time)||'—')}</b>${s.platform&&s.platform!=='0'?' · <span class="pill amber">PF '+esc(s.platform)+'</span>':''}</div></div></div><span class="code">${esc(t.number)}</span></div>`}).join('')
-      :'<div class="msg">No trains in the next 3 hours at this station.</div>';
-    box.querySelectorAll('[data-train]').forEach(el=>el.addEventListener('click',()=>openTrain(el.dataset.train)));
-  }catch(e){fail(box,'Live station board failed. Check your connection and try again.')}
-});
-$('stationQ').addEventListener('keydown',e=>{if(e.key==='Enter')$('stationBtn').click()});
 ['fromQ','toQ'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')$('routeBtn').click()}));
 
-/* ---- PNR ---- */
+/* ---------- train detail ---------- */
+let detailState=null;
+const TRAIN_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2M8.5 13.5h.01M15.5 13.5h.01"/></svg>';
+async function openTrain(num,dayOffset){
+  const offset=dayOffset!==undefined?dayOffset:parseInt($('detailDay').value||'0',10);
+  detailState={num:String(num),offset};
+  showView('detail');
+  $('detailTitle').textContent=String(num);
+  $('coachPanel').classList.add('hidden');
+  const d=new Date();d.setDate(d.getDate()+offset);
+  $('detailDayLabel').textContent='Day 0 - '+d.toLocaleDateString('en-IN',{month:'short',day:'numeric'})+', '+d.toLocaleDateString('en-IN',{weekday:'short'});
+  $('statusTitle').textContent='Loading live status…';$('statusTitle').className='st-title';
+  $('statusSub').textContent='';
+  loading($('detailBody'));
+  const liveDate=datePlus(offset);
+  try{
+    const [sch,live]=await Promise.allSettled([
+      post('/api/v1/train/schedule',{train:String(num)}),
+      post('/api/v1/train/live/status',{train_number:String(num),date:liveDate,provider:'wimt'})
+    ]);
+    if(sch.status!=='fulfilled')throw new Error('schedule failed');
+    const s=sch.value;
+    const stops=(s.stations||[]).filter(st=>st.is_stop!==false);
+    const liveRows=(live.status==='fulfilled'?(live.value.days_schedule||live.value.stations||[]):[]);
+    const liveByCode={};
+    liveRows.forEach(r=>{liveByCode[(r.station_code||r.code||'').toUpperCase()]=r});
+    const curCode=live.status==='fulfilled'?String(live.value.curStn||'').toUpperCase():'';
+    const name=s.train_name||'Train '+num;
+    $('detailTitle').textContent=`${s.train_number||num} - ${name} (${s.from_stn||''}-${s.to_stn||''})`;
+    detailState.name=name;detailState.from=s.from_stn;detailState.to=s.to_stn;
+    detailState.rake=s.rake||rakeByTrain[num]||'';
+    addHistory(num,name,(s.from_stn&&s.to_stn)?s.from_stn+' - '+s.to_stn:'');
+    let curIdx=stops.findIndex(st=>String(st.code).toUpperCase()===curCode);
+    if(curIdx<0&&liveRows.length){
+      let last=-1;
+      stops.forEach((st,i)=>{const r=liveByCode[String(st.code).toUpperCase()];if(r&&r.departed)last=i});
+      curIdx=last;
+    }
+    let lastDay=null,html='';
+    stops.forEach((st,i)=>{
+      const day=st.day??1;
+      if(lastDay!==null&&day!==lastDay){
+        const dd=new Date();dd.setDate(dd.getDate()+offset+(day-1));
+        html+=`<div class="day-sep">Day ${day-1} - ${dd.toLocaleDateString('en-IN',{month:'short',day:'numeric'})}, ${dd.toLocaleDateString('en-IN',{weekday:'short'})}</div>`;
+      }
+      lastDay=day;
+      const r=liveByCode[String(st.code).toUpperCase()];
+      const schArr=st.arr_time||'',schDep=st.dep_time||'';
+      const expArr=r?(r.actual_arrival_time||''):'';
+      const expDep=r?(r.actual_departure_time||''):'';
+      const dArr=r?(r.delay_in_arrival??0):0,dDep=r?(r.delay_in_departure??0):0;
+      const pf=(r&&r.platform&&r.platform!=='0')?r.platform:(st.platform&&st.platform!=='0'?String(st.platform).split(';')[0]:'');
+      const cls=(i===0?' first':(i===stops.length-1?' last':''))+(curIdx>=0&&i<curIdx?' passed':(i===curIdx?' current':''));
+      const marker=i===curIdx?`<span class="train-marker">${TRAIN_SVG}</span>`:'';
+      html+=`<div class="stop${cls}" ${i===curIdx?'id="curStop"':''}>
+        <div class="arr"><div class="sch">${esc(fmt12(schArr))}</div>${expArr&&schArr?`<div class="exp ${dArr>0?'late':'ok'}">${esc(fmt12(expArr))}</div>`:''}</div>
+        <div class="rail"><span class="dot"></span>${marker}</div>
+        <div><div class="st-name">${esc(st.name||st.code)}</div>
+        <div class="st-sub"><span>${esc(st.distance_km??'—')} km</span>${pf?`<span>Platform</span><span class="pf-chip">${esc(pf)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 5l5 5L8 21H3v-5z"/></svg></span>`:''}</div></div>
+        <div class="dep"><div class="sch">${esc(fmt12(schDep))}</div>${expDep&&schDep?`<div class="exp ${dDep>0?'late':'ok'}">${esc(fmt12(expDep))}</div>`:''}</div>
+      </div>`;
+    });
+    $('detailBody').innerHTML=html||'<div class="msg">Schedule not available.</div>';
+    /* status bar */
+    const title=$('statusTitle'),sub=$('statusSub');
+    if(live.status==='fulfilled'&&liveRows.length){
+      const delay=live.value.delay??0;
+      const next=stops[curIdx+1];
+      if(delay>0){title.textContent=delay+' min late'+(next?' · next '+next.name:'');title.className='st-title late'}
+      else{title.textContent='On time'+(next?' · next '+next.name:'');title.className='st-title ok'}
+      sub.textContent='Updated '+(live.value.lastUpdated||'just now');
+      detailState.live=live.value;
+    }else{
+      title.textContent='Live status not available';title.className='st-title';
+      sub.textContent='Showing scheduled timetable';
+      detailState.live=null;
+    }
+    const cur=$('curStop');
+    if(cur)setTimeout(()=>cur.scrollIntoView({behavior:'smooth',block:'center'}),80);
+  }catch(e){
+    fail($('detailBody'),'Could not load train '+num+'. Check your connection and try again.');
+    $('statusTitle').textContent='Could not load';$('statusSub').textContent='';
+  }
+}
+$('detailDay').addEventListener('change',()=>{if(detailState)openTrain(detailState.num,parseInt($('detailDay').value,10))});
+$('refreshBtn').addEventListener('click',async()=>{
+  if(!detailState)return;
+  $('refreshBtn').classList.add('spinning');
+  await openTrain(detailState.num,detailState.offset);
+  $('refreshBtn').classList.remove('spinning');
+});
+$('detailShare').addEventListener('click',()=>{
+  if(detailState)shareText('RailTrack train',`${detailState.num} ${detailState.name||''} live status`);
+});
+$('coachBtn').addEventListener('click',()=>{
+  const p=$('coachPanel');
+  if(!p.classList.contains('hidden')){p.classList.add('hidden');return}
+  const rake=detailState&&detailState.rake;
+  if(rake){
+    const coaches=String(rake).split(/[.\-\s]+/).filter(Boolean);
+    p.innerHTML='<b>Coach layout</b><div class="coaches">'+coaches.map(c=>`<span>${esc(c)}</span>`).join('')+'</div>';
+  }else{
+    p.innerHTML='<b>Coach layout</b><div style="margin-top:6px;color:var(--muted)">Coach layout not available from live data for this train.</div>';
+  }
+  p.classList.remove('hidden');
+});
+$('alarmBtn').addEventListener('click',async()=>{
+  if(!detailState||!detailState.live){toast('Live status needed for alarm');return}
+  const minsBefore=parseInt(prompt('Alarm how many minutes before reaching destination?','15')||'',10);
+  if(!minsBefore||minsBefore<1)return;
+  const rows=detailState.live.days_schedule||[];
+  const last=rows[rows.length-1];
+  const eta=last&&last.actual_arrival_tm?last.actual_arrival_tm*1000:null;
+  if(!eta){toast('Destination time not available');return}
+  const fireAt=eta-minsBefore*60000,wait=fireAt-Date.now();
+  if(wait<0){toast('Destination is closer than '+minsBefore+' min');return}
+  if('Notification' in window&&Notification.permission==='default')await Notification.requestPermission();
+  setTimeout(()=>{
+    const msg=`Train ${detailState.num} reaching destination in ${minsBefore} min`;
+    if('Notification' in window&&Notification.permission==='granted')new Notification('RailTrack alarm',{body:msg});
+    toast(msg);
+  },Math.min(wait,2147483647));
+  toast('Alarm set '+minsBefore+' min before destination');
+});
+
+/* ---------- station board ---------- */
+let stationState=null,stationSortAsc=true;
+function delayMins(v){
+  if(v===null||v===undefined)return null;
+  if(typeof v==='number')return v;
+  if(/RIGHT TIME/i.test(v))return 0;
+  const m=String(v).match(/(\d+):(\d{2})/);
+  return m?(+m[1])*60+(+m[2]):null;
+}
+const delayText=d=>{
+  if(d===null)return '';
+  if(d<=0)return 'On time';
+  const h=Math.floor(d/60),m=d%60;
+  return (h?h+(h===1?' hr ':' hrs '):'')+(m?m+(m===1?' min':' mins'):'')+' late';
+};
+async function loadStationBoard(){
+  const box=$('stationResults');
+  const input=$('stationViewQ');
+  if(!input.value.trim()){fail(box,'Type station name or code');return}
+  loading(box);
+  const st=await resolveStation(input);
+  if(!st){fail(box,'Station not found. Type exact station name or code.');return}
+  input.value=st.name;input.dataset.code=st.code;input.dataset.name=st.name;
+  let dest=null;
+  if($('stationToQ').value.trim())dest=await resolveStation($('stationToQ'));
+  try{
+    const body={station:st.code,hrs:3};
+    if(dest)body.d=dest.code;
+    const data=await post('/api/v1/station/live',body);
+    const seen=new Set();
+    let list=(data.trains||[]).filter(t=>{
+      const c=((t.from_stop&&t.from_stop.stn_code)||'').toUpperCase();
+      if(c!==st.code.toUpperCase())return false;
+      const key=t.number+'|'+(t.from_stop.arr_time)+'|'+(t.from_stop.dep_time);
+      if(seen.has(key))return false;seen.add(key);return true;
+    });
+    if(dest)list=list.filter(t=>String(t.to_code||'').toUpperCase()===dest.code.toUpperCase()||true);
+    stationState={station:st,dest,list};
+    renderStationBoard();
+  }catch(e){fail(box,'Live station board failed. Check your connection and try again.')}
+}
+function stationRowData(t){
+  const ld=t.live_data||null;
+  const isSource=ld&&(ld.scheduled_arrival==='Source'||ld.actArr==='Source');
+  let sch,exp,delay;
+  if(ld){
+    sch=isSource?ld.scheduled_departure:ld.scheduled_arrival;
+    exp=isSource?ld.actDep:ld.actArr;
+    delay=delayMins(isSource?ld.delay_in_departure:ld.delay_in_arrival);
+    const parse=v=>{
+      if(!v||v==='Source')return null;
+      const m=String(v).match(/(\d{1,2}):(\d{2})/);return m?(+m[1])*60+(+m[2]):null;
+    };
+    const ts=v=>{
+      if(!v||v==='Source')return null;
+      const iso=Date.parse(v);if(!isNaN(iso))return iso;
+      const m=String(v).match(/(\d{1,2}):(\d{2}),\s*(\d{1,2})\s+(\w{3})/);
+      if(m){const d=new Date(m[3]+' '+m[4]+' '+new Date().getFullYear()+' '+m[1]+':'+m[2]);return isNaN(d)?null:d.getTime()}
+      return null;
+    };
+    return{sch:parse(sch),exp:parse(exp),schTs:ts(sch),expTs:ts(exp),delay,pf:ld.platform&&ld.platform!=='0'?ld.platform:''};
+  }
+  const s=t.from_stop||{};
+  const schMin=(s.arr_time&&s.arr_time>0)?s.arr_time%1440:(s.dep_time?s.dep_time%1440:null);
+  const base=new Date();base.setHours(0,0,0,0);
+  let schTs=schMin===null?null:base.getTime()+schMin*60000;
+  if(schTs&&schTs<Date.now()-3*3600000)schTs+=86400000;
+  return{sch:schMin,exp:null,schTs,expTs:null,delay:null,pf:s.platform&&s.platform!=='0'?String(s.platform).split(';')[0]:''};
+}
+function renderStationBoard(){
+  const box=$('stationResults');
+  if(!stationState){box.innerHTML='';return}
+  let rows=stationState.list.map(t=>({t,...stationRowData(t)}));
+  rows.sort((a,b)=>{
+    const av=a.expTs??a.schTs??Number.MAX_SAFE_INTEGER,bv=b.expTs??b.schTs??Number.MAX_SAFE_INTEGER;
+    return stationSortAsc?av-bv:bv-av;
+  });
+  if(!rows.length){box.innerHTML='<div class="msg">No trains in the next 3 hours at this station.</div>';return}
+  box.innerHTML=rows.slice(0,30).map(({t,sch,exp,delay,pf})=>`
+    <div class="stn-row" data-train="${esc(t.number)}">
+      <div class="stn-top"><span class="code-chip">${esc(t.number)}</span>
+      <span class="stn-times"><span class="sch">${esc(fmt12(sch))}</span><span class="exp ${delay===null?'':delay>0?'late':'ok'}">${exp===null?'—':esc(fmt12(exp))}</span></span></div>
+      <div class="stn-mid"><span class="stn-name">${esc(t.name)}</span>${delay!==null?`<span class="stn-status ${delay>0?'late':'ok'}">${esc(delayText(delay))}</span>`:''}</div>
+      <div class="stn-route"><div class="legs">
+        <div class="leg"><i class="g"></i><span>${esc(t.from_name||t.from_code||'')}</span></div>
+        <div class="leg"><i class="r"></i><span>${esc(t.to_name||t.to_code||'')}</span></div>
+      </div><span class="stn-pf">${pf?'Platform '+esc(pf):'—'}</span></div>
+    </div>`).join('');
+}
+$('stationResults').addEventListener('click',e=>{const it=e.target.closest('[data-train]');if(it)openTrain(it.dataset.train)});
+$('stationSort').addEventListener('click',()=>{
+  stationSortAsc=!stationSortAsc;
+  $('stationSortArrow').textContent=stationSortAsc?'▲':'▼';
+  renderStationBoard();
+});
+$('stationShare').addEventListener('click',()=>{
+  if(stationState)shareText('RailTrack station board','Trains at '+stationState.station.name+' ('+stationState.station.code+')');
+});
+$('stationBtn').addEventListener('click',async()=>{
+  const st=await resolveStation($('stationQ'));
+  if(!st){toast('Type station name or code');return}
+  const v=$('stationViewQ');
+  v.value=st.name;v.dataset.code=st.code;v.dataset.name=st.name;
+  showView('station');
+  loadStationBoard();
+});
+$('stationQ').addEventListener('keydown',e=>{if(e.key==='Enter')$('stationBtn').click()});
+$('stationViewQ').addEventListener('keydown',e=>{if(e.key==='Enter')loadStationBoard()});
+$('stationToQ').addEventListener('keydown',e=>{if(e.key==='Enter')loadStationBoard()});
+$('stationToQ').addEventListener('input',e=>{
+  $('stationToClear').classList.toggle('hidden',!e.target.value.trim());
+});
+$('stationToClear').addEventListener('click',()=>{
+  const i=$('stationToQ');i.value='';delete i.dataset.code;delete i.dataset.name;
+  $('stationToClear').classList.add('hidden');loadStationBoard();
+});
+
+/* ---------- PNR ---------- */
 $('pnrBtn').addEventListener('click',async()=>{
   const box=$('pnrResults'),pnr=$('pnrQ').value.trim();
   if(!/^\d{10}$/.test(pnr)){fail(box,'Enter a valid 10-digit PNR number.');return}
@@ -464,25 +936,27 @@ $('pnrBtn').addEventListener('click',async()=>{
     const d=await post('/api/v1/pnr-details',{pnr});
     if(!d.train_number){box.innerHTML='<div class="msg">No details found for this PNR. It may be invalid, flushed, or not yet generated.</div>';return}
     box.innerHTML=`<div class="detail-head">
-      <span class="num">${esc(d.train_number)}</span>
+      <span class="code-chip">${esc(d.train_number)}</span>
       <h2>${esc(d.train_name||'')}</h2>
       <div class="route-line"><span class="dot"></span><span>${esc(d.boarding_station?.name||'')} (${esc(d.boarding_station?.code||'')})</span><span class="dash"></span><span>${esc(d.destination_station?.name||'')} (${esc(d.destination_station?.code||'')})</span><span class="dot end"></span></div>
       </div>
       <div class="grid2">
         <div class="stat"><div class="k">Journey date</div><div class="v">${esc(d.doj||'—')}</div></div>
         <div class="stat"><div class="k">Class · Quota</div><div class="v">${esc(d.class||'—')} · ${esc(d.quota||'—')}</div></div>
-        <div class="stat"><div class="k">Chart</div><div class="v">${d.chart_prepared?'<span class="pill ok">Prepared</span>':'<span class="pill amber">Not prepared</span>'}</div></div>
+        <div class="stat"><div class="k">Chart</div><div class="v">${d.chart_prepared?'<span class="pill-status ok">Prepared</span>':'<span class="pill-status amber">Not prepared</span>'}</div></div>
         <div class="stat"><div class="k">PNR</div><div class="v">${esc(pnr)}</div></div>
       </div>
       <h3 class="sec">Passengers</h3>
-      <div class="suggest" style="margin-top:0">${(d.passengers||[]).map((p,i)=>{
+      ${(d.passengers||[]).map((p,i)=>{
         const st=String(p.current_status||p.booking_status||p.status||JSON.stringify(p));
         const cls=/CNF|CONFIRM/i.test(st)?'ok':(/WL|WAIT|RAC/i.test(st)?'amber':'late');
-        return `<div class="item" style="cursor:default"><span class="name">Passenger ${i+1}</span><span class="pill ${cls}">${esc(st)}</span></div>`;
-      }).join('')||'<div class="msg">Passenger details not available.</div>'}</div>`;
+        return `<div class="item" style="cursor:default;padding-left:2px;padding-right:2px"><span style="flex:1">Passenger ${i+1}</span><span class="pill-status ${cls}">${esc(st)}</span></div>`;
+      }).join('')||'<div class="msg">Passenger details not available.</div>'}`;
   }catch(e){fail(box,'PNR check failed. Check your connection and try again.')}
 });
+$('pnrQ').addEventListener('keydown',e=>{if(e.key==='Enter')$('pnrBtn').click()});
 
+syncAllChips();syncTrainChip();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>

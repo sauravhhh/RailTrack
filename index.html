@@ -7,7 +7,12 @@
 <meta name="description" content="Search Indian trains and stations, check live running status, direct trains between stations, live station board and PNR status.">
 <meta name="theme-color" content="#0b5fa5">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b5fa5'/%3E%3Cpath d='M25 70 L45 30 H60 L75 70 M32 55 H68 M20 80 H80' stroke='%23ffffff' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="RailTrack">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{--blue:#0b5fa5;--blue-d:#0a4a82;--blue-dd:#083d6d;--green:#178a3c;--green-d:#0f6e2f;--ink:#1c1e21;--muted:#6f7377;--line:#dcdedd;--red:#c62828;--bg:#eeeeec;--rail:#a8d8f5}
@@ -113,11 +118,10 @@ footer b{color:var(--blue)}
 .seatbar{position:sticky;bottom:0;background:#dcecfb;color:#333;display:flex;align-items:center;justify-content:space-between;padding:18px 16px;font-size:18px;text-decoration:none;box-shadow:0 -1px 5px rgba(0,0,0,.12)}
 .seatbar span:last-child{font-size:24px;color:#333}
 /* ---------- detail view ---------- */
-.pillbar{background:var(--blue);display:flex;gap:10px;padding:2px 14px 14px;overflow-x:auto;scrollbar-width:none}
-.pillbar::-webkit-scrollbar{display:none}
-.pill{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;border:1.6px solid rgba(255,255,255,.9);color:#fff;background:transparent;border-radius:999px;padding:9px 17px;font-size:16px;font-weight:500}
-.pill svg{width:19px;height:19px}
-select.pill{appearance:none;background:#fff;color:var(--blue-d);border-color:#fff;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a4a82' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:15px;cursor:pointer}
+.pillbar{background:var(--blue);display:flex;gap:7px;padding:2px 12px 14px}
+.pill{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1.6px solid rgba(255,255,255,.9);color:#fff;background:transparent;border-radius:999px;padding:9px 10px;font-size:15px;font-weight:500;white-space:nowrap}
+.pill svg{width:17px;height:17px;flex:0 0 auto}
+select.pill{appearance:none;background:#fff;color:var(--blue-d);border-color:#fff;padding-right:28px;flex:1.15 1 auto;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a4a82' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:15px;cursor:pointer}
 .blackbar{background:#222;color:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:13px 16px;font-size:15.5px;position:sticky;top:60px;z-index:30}
 .blackbar .c{font-weight:600;text-align:center}
 .blackbar .r{text-align:right}
@@ -126,7 +130,7 @@ select.pill{appearance:none;background:#fff;color:var(--blue-d);border-color:#ff
 .coach-panel .coaches span{border:1px solid #b9d2ea;color:var(--blue-d);border-radius:5px;padding:4px 8px;font-weight:600;font-size:13px}
 .timeline{background:#f4f4f2;padding-bottom:96px}
 .day-sep{background:#222;color:#fff;text-align:center;padding:9px 16px;font-size:14.5px;font-weight:600}
-.stop{display:grid;grid-template-columns:86px 34px 1fr 86px;column-gap:6px;padding:16px 14px 16px 10px;position:relative;min-height:88px}
+.stop{display:grid;grid-template-columns:78px 30px 1fr 78px;column-gap:6px;padding:16px 14px 16px 10px;position:relative;min-height:88px}
 .stop .arr{text-align:left}
 .stop .dep{text-align:right}
 .stop .sch{font-size:15.5px;color:#222;white-space:nowrap}
@@ -146,6 +150,17 @@ select.pill{appearance:none;background:#fff;color:var(--blue-d);border-color:#ff
 .pf-chip{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid #d5d8d6;border-radius:6px;padding:2px 8px;color:var(--blue-d);font-weight:600;font-size:14px}
 .pf-chip svg{width:13px;height:13px;color:#5b8db8}
 .stop.passed .st-name,.stop.passed .sch{color:#777}
+.stop .term{font-size:15.5px;color:#222}
+.stop .term-sub{font-size:15px;color:#555;margin-top:5px;letter-spacing:1px}
+.marker-tip{position:absolute;left:132px;top:34px;z-index:5;background:#178a3c;color:#fff;font-size:15.5px;line-height:1.3;padding:9px 13px;border-radius:3px;max-width:min(260px,calc(100% - 146px));box-shadow:0 2px 7px rgba(0,0,0,.28);pointer-events:none}
+.marker-tip::before{content:"";position:absolute;left:-8px;top:16px;border:5px solid transparent;border-right:9px solid #178a3c;border-left:0}
+.find-way{font-size:14.5px;color:#333;margin-top:10px;white-space:nowrap}
+.stop.first.current{padding-bottom:88px}
+.stop.first.current .marker-tip{top:auto;bottom:16px}
+.stop.first.current .rail::before{bottom:-104px}
+.directions{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #d5d8d6;border-radius:999px;padding:7px 16px 7px 12px;margin-top:8px;color:var(--blue-d);font-size:15.5px;font-weight:500;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.directions svg{width:18px;height:18px}
+@media(max-width:380px){.pill{font-size:13.5px;padding:8px 7px;gap:4px}.pill svg{width:15px;height:15px}select.pill{padding-right:24px}.marker-tip{left:118px;font-size:14.5px}}
 .statusbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#e3eefb;max-width:430px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:16px;box-shadow:0 -1px 6px rgba(0,0,0,.14)}
 .statusbar .st-main{flex:1;min-width:0}
 .statusbar .st-title{font-size:17px;font-weight:600}
@@ -337,6 +352,7 @@ h3.sec{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:upperca
 <button data-nav="station">Station board</button>
 <button data-nav="pnr">PNR status</button>
 <a href="https://www.irctc.co.in/" target="_blank" rel="noopener">Tickets (IRCTC)</a>
+<button id="installBtn" class="hidden">Install app</button>
 </div></div>
 <div id="toast" class="toast hidden"></div>
 </div>
@@ -686,16 +702,86 @@ $('routeBtn').addEventListener('click',async()=>{
 ['fromQ','toQ'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')$('routeBtn').click()}));
 
 /* ---------- train detail ---------- */
-let detailState=null;
+let detailState=null,detailTick=null;
 const TRAIN_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2M8.5 13.5h.01M15.5 13.5h.01"/></svg>';
+const PIN_SVG='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" fill="#e53935"/><circle cx="12" cy="10" r="2.7" fill="#fff"/></svg>';
+function parseLiveTime(v){
+  if(!v)return null;
+  const m=String(v).match(/(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})\s+(\d{1,2}):(\d{2})/);
+  if(m){const t=Date.parse(`${m[1]} ${m[2]} ${m[3]} ${m[4]}:${m[5]}:00 +0530`);if(!isNaN(t))return t}
+  const t=Date.parse(v);
+  return isNaN(t)?null:t;
+}
+function addMins(hm,delta){
+  const m=mins(hm);if(m===null||delta===null||delta===undefined)return '';
+  const t=((m+delta)%1440+1440)%1440;
+  return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+}
+function relUpdated(ts){
+  if(!ts)return 'Updated just now';
+  const sec=Math.max(0,Math.round((Date.now()-ts)/1000));
+  if(sec<60)return 'Updated few seconds ago';
+  const min=Math.round(sec/60);
+  if(min<60)return 'Updated '+min+' min ago';
+  const hr=Math.round(min/60);
+  if(hr<24)return 'Updated '+hr+(hr===1?' hr':' hrs')+' ago';
+  return 'Updated '+new Date(ts).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+}
+/* Normalize ixigo (real platform + per-station delay) and wimt/fallback schemas */
+function normalizeLive(raw){
+  if(!raw||raw.error)return null;
+  const d=raw.data;
+  if(d&&Array.isArray(d.stations)&&d.stations.length){
+    return {
+      rows:d.stations.map(r=>({
+        code:String(r.stnCode||'').toUpperCase(),name:r.stnName||'',
+        expArr:r.actArr||'',expDep:r.actDep||'',
+        dArr:(r.delayArr??null),dDep:(r.delayDep??null),
+        platform:(r.pfNo||(r.platformArray&&r.platformArray[0])||''),
+        arrived:!!r.arr,departed:!!r.dep,distance:r.distance,
+        expArrDate:r.actArrDate||'',expDepDate:r.actDepDate||''
+      })),
+      curCode:String(d.curStn||'').toUpperCase(),curName:d.curStnName||'',
+      departed:!!d.departed,terminated:!!d.terminated,
+      running:d.isRunningDataAvailable!==false,
+      updatedTs:parseLiveTime(d.lastUpdated),delay:d.totalLateMins??null
+    };
+  }
+  const rows=raw.days_schedule||raw.stations;
+  if(Array.isArray(rows)&&rows.length){
+    return {
+      rows:rows.map(r=>({
+        code:String(r.station_code||r.code||'').toUpperCase(),name:r.station_name||r.name||'',
+        expArr:r.actual_arrival_time||'',expDep:r.actual_departure_time||'',
+        dArr:(r.delay_in_arrival??null),dDep:(r.delay_in_departure??null),
+        platform:r.platform||'',arrived:!!r.arrived,departed:!!r.departed,
+        distance:r.distance,expArrTm:r.actual_arrival_tm||null
+      })),
+      curCode:String(raw.curStn||'').toUpperCase(),curName:'',
+      departed:!!(raw.departedCurStn||raw.departed),terminated:false,running:true,
+      updatedTs:parseLiveTime(raw.lastUpdateIsoDate||raw.lastUpdated),delay:raw.delay??null
+    };
+  }
+  return null;
+}
+async function fetchLive(num,liveDate){
+  try{
+    const ix=normalizeLive(await post('/api/v1/train/live/status',{train_number:String(num),date:liveDate,provider:'ixigo'}));
+    if(ix)return ix;
+  }catch(e){}
+  try{
+    return normalizeLive(await post('/api/v1/train/live/status',{train_number:String(num),date:liveDate,provider:'wimt'}));
+  }catch(e){return null}
+}
 async function openTrain(num,dayOffset){
   const offset=dayOffset!==undefined?dayOffset:parseInt($('detailDay').value||'0',10);
   detailState={num:String(num),offset};
+  clearInterval(detailTick);
   showView('detail');
   $('detailTitle').textContent=String(num);
   $('coachPanel').classList.add('hidden');
   const d=new Date();d.setDate(d.getDate()+offset);
-  $('detailDayLabel').textContent='Day 0 - '+d.toLocaleDateString('en-IN',{month:'short',day:'numeric'})+', '+d.toLocaleDateString('en-IN',{weekday:'short'});
+  $('detailDayLabel').textContent='Day 1 - '+d.toLocaleDateString('en-IN',{month:'short',day:'numeric'})+', '+d.toLocaleDateString('en-IN',{weekday:'short'});
   $('statusTitle').textContent='Loading live status…';$('statusTitle').className='st-title';
   $('statusSub').textContent='';
   loading($('detailBody'));
@@ -703,64 +789,89 @@ async function openTrain(num,dayOffset){
   try{
     const [sch,live]=await Promise.allSettled([
       post('/api/v1/train/schedule',{train:String(num)}),
-      post('/api/v1/train/live/status',{train_number:String(num),date:liveDate,provider:'wimt'})
+      fetchLive(num,liveDate)
     ]);
     if(sch.status!=='fulfilled')throw new Error('schedule failed');
     const s=sch.value;
     const stops=(s.stations||[]).filter(st=>st.is_stop!==false);
-    const liveRows=(live.status==='fulfilled'?(live.value.days_schedule||live.value.stations||[]):[]);
+    const lv=(live.status==='fulfilled')?live.value:null;
+    const liveRows=lv?lv.rows:[];
     const liveByCode={};
-    liveRows.forEach(r=>{liveByCode[(r.station_code||r.code||'').toUpperCase()]=r});
-    const curCode=live.status==='fulfilled'?String(live.value.curStn||'').toUpperCase():'';
+    liveRows.forEach(r=>{liveByCode[r.code]=r});
+    const showLive=!!(lv&&lv.running);
     const name=s.train_name||'Train '+num;
     $('detailTitle').textContent=`${s.train_number||num} - ${name} (${s.from_stn||''}-${s.to_stn||''})`;
     detailState.name=name;detailState.from=s.from_stn;detailState.to=s.to_stn;
     detailState.rake=s.rake||rakeByTrain[num]||'';
+    detailState.live=lv;
     addHistory(num,name,(s.from_stn&&s.to_stn)?s.from_stn+' - '+s.to_stn:'');
-    let curIdx=stops.findIndex(st=>String(st.code).toUpperCase()===curCode);
-    if(curIdx<0&&liveRows.length){
-      let last=-1;
-      stops.forEach((st,i)=>{const r=liveByCode[String(st.code).toUpperCase()];if(r&&r.departed)last=i});
-      curIdx=last;
+    let curIdx=-1;
+    if(showLive){
+      curIdx=stops.findIndex(st=>String(st.code).toUpperCase()===lv.curCode);
+      if(curIdx<0){
+        let last=-1;
+        stops.forEach((st,i)=>{const r=liveByCode[String(st.code).toUpperCase()];if(r&&(r.departed||r.arrived))last=i});
+        curIdx=last;
+      }
     }
+    const curStop=curIdx>=0?stops[curIdx]:null;
+    const curRow=curStop?liveByCode[String(curStop.code).toUpperCase()]:null;
+    const curName=curStop?(curStop.name||curStop.code):(lv?lv.curName:'');
+    const curDeparted=!!(lv&&(lv.departed||(curRow&&curRow.departed)));
+    const statusWord=curDeparted?'Departed':'Arrived';
     let lastDay=null,html='';
     stops.forEach((st,i)=>{
       const day=st.day??1;
       if(lastDay!==null&&day!==lastDay){
         const dd=new Date();dd.setDate(dd.getDate()+offset+(day-1));
-        html+=`<div class="day-sep">Day ${day-1} - ${dd.toLocaleDateString('en-IN',{month:'short',day:'numeric'})}, ${dd.toLocaleDateString('en-IN',{weekday:'short'})}</div>`;
+        html+=`<div class="day-sep">Day ${day} - ${dd.toLocaleDateString('en-IN',{month:'short',day:'numeric'})}, ${dd.toLocaleDateString('en-IN',{weekday:'short'})}</div>`;
       }
       lastDay=day;
       const r=liveByCode[String(st.code).toUpperCase()];
       const schArr=st.arr_time||'',schDep=st.dep_time||'';
-      const expArr=r?(r.actual_arrival_time||''):'';
-      const expDep=r?(r.actual_departure_time||''):'';
-      const dArr=r?(r.delay_in_arrival??0):0,dDep=r?(r.delay_in_departure??0):0;
-      const pf=(r&&r.platform&&r.platform!=='0')?r.platform:(st.platform&&st.platform!=='0'?String(st.platform).split(';')[0]:'');
-      const cls=(i===0?' first':(i===stops.length-1?' last':''))+(curIdx>=0&&i<curIdx?' passed':(i===curIdx?' current':''));
+      const expArr=(showLive&&r)?(r.expArr||addMins(schArr,r.dArr)):'';
+      const expDep=(showLive&&r)?(r.expDep||addMins(schDep,r.dDep)):'';
+      const dArr=r?(r.dArr??0):0,dDep=r?(r.dDep??0):0;
+      const pf=(r&&r.platform&&String(r.platform)!=='0')?r.platform:(st.platform&&st.platform!=='0'?String(st.platform).split(';')[0]:'');
+      const isFirst=i===0,isLast=i===stops.length-1;
+      const cls=(isFirst?' first':(isLast?' last':''))+(curIdx>=0&&i<curIdx?' passed':(i===curIdx?' current':''));
       const marker=i===curIdx?`<span class="train-marker">${TRAIN_SVG}</span>`:'';
+      const tip=i===curIdx?`<div class="marker-tip" id="markerTip">${esc(statusWord)} ${esc(curName)}<br>(<span class="rel-upd">${esc(relUpdated(lv.updatedTs))}</span>)</div>`:'';
+      const arrHtml=isFirst
+        ?'<div class="term">Start</div><div class="term-sub">---</div>'
+        :`<div class="sch">${esc(fmt12(schArr))}</div>${expArr&&schArr?`<div class="exp ${dArr>0?'late':'ok'}">${esc(fmt12(expArr))}</div>`:''}`;
+      const depHtml=isLast
+        ?'<div class="term">End</div><div class="term-sub">---</div>'
+        :`<div class="sch">${esc(fmt12(schDep))}</div>${expDep&&schDep?`<div class="exp ${dDep>0?'late':'ok'}">${esc(fmt12(expDep))}</div>`:''}`;
+      let extra='';
+      if(isFirst){
+        const dest=(st.lat&&st.lng)?(st.lat+','+st.lng):encodeURIComponent((st.name||st.code)+' railway station');
+        extra=`<div class="find-way">Find your way to the station</div><a class="directions" href="https://www.google.com/maps/dir/?api=1&destination=${dest}" target="_blank" rel="noopener">${PIN_SVG}Get directions</a>`;
+      }
       html+=`<div class="stop${cls}" ${i===curIdx?'id="curStop"':''}>
-        <div class="arr"><div class="sch">${esc(fmt12(schArr))}</div>${expArr&&schArr?`<div class="exp ${dArr>0?'late':'ok'}">${esc(fmt12(expArr))}</div>`:''}</div>
+        <div class="arr">${arrHtml}</div>
         <div class="rail"><span class="dot"></span>${marker}</div>
         <div><div class="st-name">${esc(st.name||st.code)}</div>
-        <div class="st-sub"><span>${esc(st.distance_km??'—')} km</span>${pf?`<span>Platform</span><span class="pf-chip">${esc(pf)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 5l5 5L8 21H3v-5z"/></svg></span>`:''}</div></div>
-        <div class="dep"><div class="sch">${esc(fmt12(schDep))}</div>${expDep&&schDep?`<div class="exp ${dDep>0?'late':'ok'}">${esc(fmt12(expDep))}</div>`:''}</div>
+        <div class="st-sub"><span>${esc(st.distance_km??'—')} km</span>${pf?`<span>Platform</span><span class="pf-chip">${esc(pf)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 5l5 5L8 21H3v-5z"/></svg></span>`:''}</div>${extra}</div>
+        <div class="dep">${depHtml}</div>${tip}
       </div>`;
     });
     $('detailBody').innerHTML=html||'<div class="msg">Schedule not available.</div>';
     /* status bar */
     const title=$('statusTitle'),sub=$('statusSub');
-    if(live.status==='fulfilled'&&liveRows.length){
-      const delay=live.value.delay??0;
-      const next=stops[curIdx+1];
-      if(delay>0){title.textContent=delay+' min late'+(next?' · next '+next.name:'');title.className='st-title late'}
-      else{title.textContent='On time'+(next?' · next '+next.name:'');title.className='st-title ok'}
-      sub.textContent='Updated '+(live.value.lastUpdated||'just now');
-      detailState.live=live.value;
+    if(showLive&&curName){
+      title.textContent=statusWord+' '+curName;
+      title.className='st-title late';
+      sub.innerHTML='<span class="rel-upd">'+esc(relUpdated(lv.updatedTs))+'</span>';
+      detailTick=setInterval(()=>{
+        document.querySelectorAll('.rel-upd').forEach(el=>{el.textContent=relUpdated(lv.updatedTs)});
+      },30000);
+    }else if(lv&&!lv.running){
+      title.textContent=offset>0?'Not started yet':'Live status not available';title.className='st-title';
+      sub.textContent='Showing scheduled timetable';
     }else{
       title.textContent='Live status not available';title.className='st-title';
       sub.textContent='Showing scheduled timetable';
-      detailState.live=null;
     }
     const cur=$('curStop');
     if(cur)setTimeout(()=>cur.scrollIntoView({behavior:'smooth',block:'center'}),80);
@@ -795,9 +906,11 @@ $('alarmBtn').addEventListener('click',async()=>{
   if(!detailState||!detailState.live){toast('Live status needed for alarm');return}
   const minsBefore=parseInt(prompt('Alarm how many minutes before reaching destination?','15')||'',10);
   if(!minsBefore||minsBefore<1)return;
-  const rows=detailState.live.days_schedule||[];
+  const rows=detailState.live.rows||[];
   const last=rows[rows.length-1];
-  const eta=last&&last.actual_arrival_tm?last.actual_arrival_tm*1000:null;
+  let eta=null;
+  if(last&&last.expArrTm)eta=last.expArrTm*1000;
+  else if(last&&last.expArr)eta=parseLiveTime((last.expArrDate||'')+' '+last.expArr);
   if(!eta){toast('Destination time not available');return}
   const fireAt=eta-minsBefore*60000,wait=fireAt-Date.now();
   if(wait<0){toast('Destination is closer than '+minsBefore+' min');return}
@@ -957,6 +1070,10 @@ $('pnrBtn').addEventListener('click',async()=>{
 $('pnrQ').addEventListener('keydown',e=>{if(e.key==='Enter')$('pnrBtn').click()});
 
 syncAllChips();syncTrainChip();
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').classList.remove('hidden')});
+$('installBtn').addEventListener('click',async()=>{closeDrawer();if(!deferredInstall){toast('Use browser menu: Add to Home screen');return}deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').classList.add('hidden')});
+window.addEventListener('appinstalled',()=>{deferredInstall=null;$('installBtn').classList.add('hidden');toast('RailTrack installed')});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>

@@ -119,6 +119,7 @@ footer b{color:var(--blue)}
 .cls-chip{appearance:none;border:1px solid #b9d2ea;background:#eef5fc;color:var(--blue-d);border-radius:999px;padding:5px 11px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 .cls-chip.sel{background:var(--blue);border-color:var(--blue);color:#fff}
 .result-row.grey .cls-chip{opacity:.65}
+.fare-note{font-size:12.5px;color:#777;margin-top:7px;line-height:1.45}.fare-note b{color:#444}.cls-chip .cf{opacity:.85;font-weight:500}
 .fare-link{margin-left:auto;color:var(--blue);font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap;padding:5px 0 5px 8px}
 .detail-classes{background:#fff;border-bottom:1px solid var(--line);padding:11px 14px 12px}
 .detail-classes .cls-label{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.4px;text-transform:uppercase}
@@ -668,18 +669,117 @@ function classesOfTrain(t){
 }
 function cacheTrainClasses(t){
   if(!t||!t.number)return;
+  const fc=fareCtx(t);if(fc)fareCtxByTrain[t.number]={...fc,name:t.name,type:t.type};
   if(t.rake)rakeByTrain[t.number]=t.rake;
   const cs=classesOfTrain(t);
   if(cs.length)classesByTrain[t.number]=cs;
 }
 const IRCTC_URL='https://www.irctc.co.in/nget/train-search';
-function fareLinkHtml(){
-  const label=selectedClass?classLabel(selectedClass)+' fare':'Fare';
-  return `<a class="fare-link" href="${IRCTC_URL}" target="_blank" rel="noopener">${esc(label)} on IRCTC ›</a>`;
+/* ---- Real fare calculator: Railway Board fare tables ----
+   Basic fares: Mail/Express table w.e.f. 01.07.2025 (Trains at a Glance, rb.indianrailways.gov.in)
+   + 2 paise/km Mail/Express & AC increase, Commercial Circular 24 of 2025 w.e.f. 26.12.2025.
+   Anchors below are official basic fares at those distances; slabs between are interpolated,
+   so totals are approx (usually exact after rounding to next ₹5). Verified JID-GHY 57km:
+   SL ₹150, 3A ₹520, 2A ₹725, 1A ₹1,190, GS ₹35. Premium trains: official multipliers
+   (Amrit Bharat/Humsafar/Rajdhani 1.15x, Garib Rath ~0.72x), catering/flexi/Tatkal excluded. */
+const FARE_D=[50,100,150,200,300,400,500,600,750,1000,1250,1500,1750,2000,2500,3000,3500,4000,5000];
+const FARE_BASIC={
+ GS:[30,50,65,78,110,138,165,191,229,283,329,375,423,470,533,598,666,731,861],
+ SL:[56,80,102,126,186,229,276,325,386,469,541,611,682,752,849,945,1040,1136,1327],
+ FC:[233,233,333,410,553,688,822,962,1137,1381,1581,1778,1978,2176,2494,2908,3312,3724,4535],
+ CC:[214,214,214,290,388,482,575,681,805,976,1123,1266,1410,1553,1744,1931,2120,2308,2778],
+ '3E':[446,446,446,446,446,548,661,778,923,1122,1293,1461,1629,1797,2028,2256,2482,2711,3165],
+ '3A':[446,446,446,446,446,604,718,854,1005,1216,1388,1562,1735,1908,2125,2342,2559,2777,3313],
+ '2A':[631,631,631,631,631,860,1026,1217,1436,1743,2000,2255,2509,2764,3095,3427,3759,4089,4753],
+ '1A':[1065,1065,1065,1065,1065,1455,1741,2049,2423,2955,3394,3833,4272,4712,5283,5853,6425,6996,8136]};
+FARE_BASIC['2S']=FARE_BASIC.GS;
+FARE_BASIC.EC=FARE_BASIC.CC.map(v=>Math.round(v*2.5)); /* Shatabdi EC approx */
+FARE_BASIC.EV=FARE_BASIC.EC.map(v=>Math.round(v*1.1)); /* Vistadome 1.1x EC */
+const ORD_D=[50,100,200,300,500,750,1000,1500,2000,3000,5000];
+const ORD_GS=[14,24,43,59,91,131,162,216,271,352,480];
+const ORD_SL=[33,51,79,114,170,244,297,391,483,618,850];
+const FARE_RULE={GS:{min:50,res:0,sf:15,gst:0},'2S':{min:50,res:15,sf:15,gst:0},
+ SL:{min:200,res:20,sf:30,gst:0},CC:{min:150,res:40,sf:45,gst:.05},
+ '3E':{min:300,res:40,sf:45,gst:.05},'3A':{min:300,res:40,sf:45,gst:.05},
+ FC:{min:100,res:50,sf:45,gst:.05},'2A':{min:300,res:50,sf:45,gst:.05},
+ '1A':{min:300,res:60,sf:75,gst:.05},EC:{min:150,res:60,sf:75,gst:.05},
+ EV:{min:150,res:60,sf:75,gst:.05}};
+function interpFare(ds,vs,km){
+  if(km<=ds[0])return vs[0];
+  for(let i=1;i<ds.length;i++)if(km<=ds[i]){
+    const t=(km-ds[i-1])/(ds[i]-ds[i-1]);return vs[i-1]+t*(vs[i]-vs[i-1]);}
+  const n=ds.length,slope=(vs[n-1]-vs[n-2])/(ds[n-1]-ds[n-2]);
+  return vs[n-1]+(km-ds[n-1])*slope;
 }
-function classChipsHtml(classes){
+function trainKind(t){
+  const name=String((t&&t.name)||'').toLowerCase(),num=String((t&&t.number)||'');
+  if(/amrit bharat/.test(name))return{mult:1.15,sf:true,label:'Amrit Bharat'};
+  if(/humsafar/.test(name))return{mult:1.15,sf:true,label:'Humsafar'};
+  if(/garib ?rath/.test(name))return{mult:0.72,sf:true,label:'Garib Rath'};
+  if(/rajdhani/.test(name))return{mult:/tejas/.test(name)?1.21:1.15,sf:true,label:'Rajdhani',flexi:true};
+  if(/duronto/.test(name))return{mult:1.15,sf:true,label:'Duronto',flexi:true};
+  if(/vande bharat/.test(name))return{mult:1.62,ecMult:1.3,sf:true,label:'Vande Bharat'};
+  if(/gatimaan/.test(name))return{mult:1.7,ecMult:1.45,sf:true,label:'Gatimaan'};
+  if(/tejas/.test(name))return{mult:1.4,ecMult:1.2,sf:true,label:'Tejas'};
+  if(/jan ?shatabdi/.test(name))return{mult:1.15,sf:false,label:'Jan Shatabdi'};
+  if(/shatabdi/.test(name))return{mult:1.17,ecMult:1,sf:true,label:'Shatabdi',flexi:true};
+  if(/antyodaya/.test(name))return{mult:1.15,sf:/^(12|20|22)/.test(num),label:'Antyodaya'};
+  if(/mahamana/.test(name))return{mult:1.15,sf:/^(12|20|22)/.test(num),label:'Mahamana'};
+  const ordinary=(t&&(t.type===11||t.type===13))||/passenger|demu|memu|\blocal\b/.test(name)||/^[57]\d{4}$/.test(num);
+  if(ordinary)return{ordinary:true,sf:false,label:'Ordinary'};
+  return{mult:1,sf:/^(12|20|22)/.test(num)||/superfast|\bsf\b/.test(name),label:'Mail/Express'};
+}
+function calcFare(t,cls,distKm){
+  const rule=FARE_RULE[cls];if(!rule||!distKm||distKm<=0)return null;
+  const kind=trainKind(t||{});
+  const charged=Math.max(Math.round(distKm),rule.min);
+  let basic;
+  if(kind.ordinary&&(cls==='GS'||cls==='2S'||cls==='SL')){
+    basic=interpFare(ORD_D,cls==='SL'?ORD_SL:ORD_GS,charged);
+    if(cls==='SL')basic+=0.01*charged; /* CC24: ordinary SL +1p/km */
+    else basic+=charged<=215?0:charged<=750?5:charged<=1250?10:charged<=1750?15:20;
+  }else{
+    let mult=kind.mult||1;
+    if((cls==='EC'||cls==='EV')&&kind.ecMult!==undefined)mult=kind.ecMult;
+    basic=(interpFare(FARE_D,FARE_BASIC[cls],charged)+0.02*charged)*mult;
+  }
+  const res=rule.res,sf=kind.sf?rule.sf:0;
+  const sub=basic+res+sf,gst=sub*rule.gst;
+  const total=Math.ceil((sub+gst)/5)*5;
+  return{total,basic:Math.round(basic),res,sf,gst:Math.round(gst),charged,kind:kind.label,flexi:!!kind.flexi};
+}
+const fareCtxByTrain={};
+function fareCtx(t){
+  if(!t)return null;
+  const dist=t.distance_km||((t.from_stop&&t.to_stop&&t.to_stop.km!=null&&t.from_stop.km!=null)?Math.abs(t.to_stop.km-t.from_stop.km):null);
+  return dist?{dist,from:(t.from_stop&&t.from_stop.stn_code)||'',to:(t.to_stop&&t.to_stop.stn_code)||''}:null;
+}
+function fareFor(t,cls){
+  const ctx=fareCtx(t)||fareCtxByTrain[String(t&&t.number)]||null;
+  return ctx?calcFare(t,cls,ctx.dist):null;
+}
+function defaultFareClass(classes){
+  if(selectedClass&&classes.includes(selectedClass))return selectedClass;
+  return ['SL','GS','3A','2S','CC'].find(c=>classes.includes(c))||classes[0]||'';
+}
+function fareLinkHtml(){
+  return `<a class="fare-link" href="${IRCTC_URL}" target="_blank" rel="noopener">IRCTC ›</a>`;
+}
+function fareNoteHtml(t,classes){
+  const cls=defaultFareClass(classes);if(!cls)return '';
+  const f=fareFor(t,cls);if(!f)return '';
+  const parts=[`Basic ₹${f.basic}`];
+  if(f.res)parts.push(`Reservation ₹${f.res}`);
+  if(f.sf)parts.push(`Superfast ₹${f.sf}`);
+  if(f.gst)parts.push(`GST ₹${f.gst}`);
+  return `<div class="fare-note"><b>${esc(classLabel(cls))} ₹${f.total.toLocaleString('en-IN')}</b> approx · ${parts.join(' + ')} · charged ${f.charged} km${f.flexi?' · lowest flexi fare':''} · catering/Tatkal extra</div>`;
+}
+function classChipsHtml(classes,t){
   if(!classes||!classes.length)return '';
-  return classes.map(c=>`<button type="button" class="cls-chip${c===selectedClass?' sel':''}" data-cls="${c}" aria-pressed="${c===selectedClass}">${esc(classLabel(c))}</button>`).join('');
+  return classes.map(c=>{
+    const f=t?fareFor(t,c):null;
+    return `<button type="button" class="cls-chip${c===selectedClass?' sel':''}" data-cls="${c}" aria-pressed="${c===selectedClass}">${esc(classLabel(c))}${f?` <span class="cf">₹${f.total.toLocaleString('en-IN')}</span>`:''}</button>`;
+  }).join('');
 }
 function runsOnDate(t,dateStr){
   const bits=t.departure_days;
@@ -719,14 +819,17 @@ function renderRouteResults(){
     :(mins(a.dep_time)??9999)-(mins(b.dep_time)??9999));
   const row=t=>{
     const grey=!t._runs;
-    const price=t.fare||t.price;
     const classes=classesOfTrain(t);
+    const fareCls=defaultFareClass(classes);
+    const fareObj=fareCls?fareFor(t,fareCls):null;
+    const price=t.fare||t.price||(fareObj?fareObj.total:null);
     return `<div class="result-row${grey?' grey':''}" data-train="${esc(t.number)}">
       <div class="rr-top"><span class="code-chip${grey?' grey':''}">${esc(t.number)}</span>
       <span class="rr-times"><b>${esc(fmt12(t.dep_time))}</b> <span class="dur">— ${esc(fmtDur(t.duration))} —</span> <b>${esc(fmt12(t.arr_time))}</b></span>
       ${price?`<span class="rr-price">₹${esc(price)}</span>`:''}</div>
       <div class="rr-bottom"><span class="rr-name">${esc(t.name)}</span>${daysHtml(t)}</div>
-      <div class="cls-row">${classChipsHtml(classes)}${fareLinkHtml()}</div>
+      <div class="cls-row">${classChipsHtml(classes,t)}${fareLinkHtml()}</div>
+      ${fareNoteHtml(t,classes)}
       ${grey?`<div class="rr-note">Not running ${date===today()?'today':'on '+esc(date)}</div>`:''}
     </div>`;
   };
@@ -772,11 +875,14 @@ $('routeBtn').addEventListener('click',async()=>{
 function renderDetailClasses(){
   const box=$('detailClasses');if(!box)return;
   const classes=(detailState&&detailState.classes)||[];
-  const fareLabel=selectedClass?classLabel(selectedClass)+' fare':'Fare';
-  box.innerHTML='<div class="cls-label">Classes</div>'
-    +(classes.length?'<div class="cls-row">'+classChipsHtml(classes)+'</div>'
+  const t=detailState?{number:detailState.num,name:detailState.name||'',type:detailState.type}:null;
+  const ctx=detailState?fareCtxByTrain[detailState.num]:null;
+  const ctxLabel=ctx?` · ${esc(ctx.from)} → ${esc(ctx.to)} (${ctx.dist} km)`:(detailState&&detailState.fullDist?` · full route ${detailState.fullDist} km`:'');
+  box.innerHTML='<div class="cls-label">Classes &amp; fare'+ctxLabel+'</div>'
+    +(classes.length?'<div class="cls-row">'+classChipsHtml(classes,t)+'</div>'
       :'<div class="fare-line">Class list not available from live data for this train.</div>')
-    +`<div class="fare-line">${esc(fareLabel)}: <a href="${IRCTC_URL}" target="_blank" rel="noopener">Check on IRCTC ›</a></div>`;
+    +(t?fareNoteHtml(t,classes):'')
+    +`<div class="fare-line">Approx fare from Railway Board fare table. Final fare: <a href="${IRCTC_URL}" target="_blank" rel="noopener">Check on IRCTC ›</a></div>`;
 }
 $('detailClasses').addEventListener('click',e=>{
   const chip=e.target.closest('[data-cls]');if(!chip)return;
@@ -885,6 +991,11 @@ async function openTrain(num,dayOffset){
     const name=s.train_name||'Train '+num;
     $('detailTitle').textContent=`${s.train_number||num} - ${name} (${s.from_stn||''}-${s.to_stn||''})`;
     detailState.name=name;detailState.from=s.from_stn;detailState.to=s.to_stn;
+    detailState.type=s.type;
+    const kms=stops.map(st=>st.distance_km).filter(v=>typeof v==='number');
+    detailState.fullDist=kms.length?Math.max(...kms)-Math.min(...kms):null;
+    if(!fareCtxByTrain[String(num)]&&detailState.fullDist)
+      fareCtxByTrain[String(num)]={dist:detailState.fullDist,from:s.from_stn||'',to:s.to_stn||'',name,type:s.type};
     detailState.rake=s.rake||rakeByTrain[num]||'';
     if(!detailState.classes.length&&s.classes_offered)detailState.classes=classesOfTrain(s);
     renderDetailClasses();

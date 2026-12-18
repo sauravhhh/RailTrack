@@ -184,26 +184,6 @@ select.pill{appearance:none;background:#fff;color:var(--blue-d);border-color:#ff
 .explore-card .ex-big{font-size:32px;font-weight:700;margin-top:4px}
 .explore-card .ex-art{margin-left:auto;flex:0 0 128px}
 .explore-card .ex-art svg{width:128px;height:92px;display:block}
-/* inside train card */
-.inside-wrap{position:fixed;left:0;right:0;bottom:96px;z-index:59;max-width:430px;margin:0 auto;padding:0 12px;display:flex;align-items:flex-end;gap:10px;pointer-events:none}
-.inside-wrap>*{pointer-events:auto}
-.map-col{display:flex;flex-direction:column;align-items:flex-start;gap:8px;flex:0 0 58px;position:relative}
-.map-bubble{position:absolute;bottom:70px;left:0;background:#eef3fb;color:#222;font-size:14.5px;padding:10px 14px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.18);white-space:nowrap}
-.map-bubble::after{content:"";position:absolute;left:26px;bottom:-7px;border:5px solid transparent;border-top:8px solid #eef3fb;border-bottom:0}
-.map-btn{width:58px;height:58px;border-radius:14px;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.22);display:grid;place-items:center}
-.map-btn svg{width:34px;height:34px}
-.inside-card{flex:1;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(0,0,0,.25);padding:14px 13px;min-width:0}
-.inside-top{display:flex;align-items:center;gap:7px}
-.inside-top .q{font-size:16.5px;white-space:nowrap;font-weight:500;flex:1;min-width:0}
-.inside-top .chev{color:#555;font-size:22px}
-.inside-sub{color:#333;font-size:13.5px;white-space:nowrap;margin-top:8px}
-.switch{position:relative;width:52px;height:32px;flex:0 0 52px}
-.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
-.switch .track{position:absolute;inset:0;background:#5a5a5a;border-radius:999px;transition:background .2s}
-.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 4px rgba(0,0,0,.3)}
-.switch input:checked + .track{background:var(--green)}
-.switch input:checked + .track::after{left:23px}
-.switch-label{font-size:15px}
 /* status sheet */
 .statusbar{flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 16px;border-radius:18px 18px 0 0}
 .sheet-handle{width:52px;height:5px;border-radius:3px;background:#9db8d2;margin:2px auto 10px;cursor:pointer}
@@ -398,14 +378,6 @@ h3.sec{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:upperca
 <div id="coachPanel" class="coach-panel hidden"></div>
 <div class="blackbar"><span>Arrival</span><span class="c" id="detailDayLabel"></span><span class="r">Departure</span></div>
 <div id="detailBody" class="timeline"></div>
-<div class="inside-wrap hidden" id="insideWrap">
-<div class="map-col"><div class="map-bubble" id="mapBubble">View your journey in Map</div>
-<button class="map-btn" id="mapBtn" aria-label="View journey in map"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44S10 30.5 10 19a14 14 0 1 1 28 0c0 11.5-14 25-14 25z" fill="#ea4335"/><path d="M24 44S10 30.5 10 19a14 14 0 0 1 9-13.2V44z" fill="#fbbc04" opacity=".85"/><circle cx="24" cy="19" r="6" fill="#fff"/><circle cx="24" cy="19" r="3.4" fill="#4285f4"/></svg></button></div>
-<div class="inside-card"><div class="inside-top"><span class="q">Inside this train?</span>
-<label class="switch"><input type="checkbox" id="insideToggle" aria-label="Inside this train"><span class="track"></span></label>
-<span class="switch-label" id="insideLabel">No</span><span class="chev">›</span></div>
-<div class="inside-sub">Receive faster train updates</div></div>
-</div>
 <div class="statusbar" id="statusBar">
 <div class="sheet-handle" id="sheetHandle"></div>
 <div class="sheet-head" id="sheetHead">
@@ -1002,7 +974,7 @@ async function fetchLive(num,liveDate){
 async function openTrain(num,dayOffset,seg){
   const offset=dayOffset!==undefined?dayOffset:parseInt($('detailDay').value||'0',10);
   detailState={num:String(num),offset,seg:seg||(detailState&&detailState.num===String(num)?detailState.seg:null),classes:classesByTrain[String(num)]||[]};
-  $('statusBar').classList.remove('open');$('insideWrap').classList.add('hidden');
+  $('statusBar').classList.remove('open');
   renderDetailClasses();
   clearInterval(detailTick);
   showView('detail');
@@ -1132,13 +1104,11 @@ async function openTrain(num,dayOffset,seg){
         <div class="sheet-actions"><button id="feedbackBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Feedback</button>
         <button id="sheetShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.8 6.8-4M8.4 13.2l6.8 4"/></svg>Share</button></div>`;
       detailState.sheet={origin,dest};
-      $('insideWrap').classList.remove('hidden');
       const fb=$('feedbackBtn'),sh=$('sheetShare');
       if(fb)fb.addEventListener('click',()=>{const m=prompt('Feedback for this train status');if(m)toast('Thanks, feedback noted')});
       if(sh)sh.addEventListener('click',()=>shareText('RailTrack train',`${detailState.num} ${detailState.name||''} live status`));
     }else{
       $('sheetBody').innerHTML='';
-      $('insideWrap').classList.add('hidden');
     }
     /* status bar */
     const title=$('statusTitle'),sub=$('statusSub');
@@ -1177,26 +1147,6 @@ $('sheetHead').addEventListener('click',e=>{
 });
 $('sheetHandle').addEventListener('click',()=>{
   if($('sheetBody').innerHTML)$('statusBar').classList.toggle('open');
-});
-let insideTimer=null;
-try{$('insideToggle').checked=localStorage.getItem('rt-inside')==='1'}catch(e){}
-$('insideLabel').textContent=$('insideToggle').checked?'Yes':'No';
-$('insideToggle').addEventListener('change',()=>{
-  const on=$('insideToggle').checked;
-  $('insideLabel').textContent=on?'Yes':'No';
-  try{localStorage.setItem('rt-inside',on?'1':'0')}catch(e){}
-  clearInterval(insideTimer);
-  if(on){toast('Faster updates on, refreshing every minute');
-    insideTimer=setInterval(()=>{if(detailState&&currentView==='detail')openTrain(detailState.num,detailState.offset)},60000);}
-  else toast('Faster updates off');
-});
-$('mapBtn').addEventListener('click',()=>{
-  $('mapBubble').classList.add('hidden');
-  const o=detailState&&detailState.sheet&&detailState.sheet.origin;
-  const d=detailState&&detailState.sheet&&detailState.sheet.dest;
-  const dest=d?encodeURIComponent((d.name||d.code)+' railway station'):'';
-  const orig=o?encodeURIComponent((o.name||o.code)+' railway station'):'';
-  window.open('https://www.google.com/maps/dir/?api=1&origin='+orig+'&destination='+dest+'&travelmode=transit','_blank','noopener');
 });
 $('exploreCard').addEventListener('click',()=>{
   $('stationQ').value='Guwahati';$('stationQ').dataset.code='GHY';$('stationQ').dataset.name='Guwahati';

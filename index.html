@@ -231,6 +231,14 @@ h3.sec{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:upperca
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:100;background:#222;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.35);max-width:min(400px,90vw);text-align:center}
 @media(max-width:420px){.stop{grid-template-columns:74px 30px 1fr 74px}.stop .sch,.stop .exp{font-size:14px}.rr-times{font-size:16px}.route-strip{font-size:15px;gap:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.rc-box{border-top:1px solid var(--line);padding:14px 20px}
+.rc-title{font-weight:700;color:var(--blue);margin-bottom:6px}
+.rc-note{font-size:12.5px;color:#5b6b7a;line-height:1.45;margin-bottom:10px}
+.rc-note a{display:inline;padding:0;font-size:12.5px;color:var(--blue)}
+.rc-box input{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.rc-btns{display:flex;gap:8px;margin-top:8px}
+.rc-btns button{flex:1;width:auto;text-align:center;background:#eef4fa;border-radius:8px;padding:9px 4px;font-size:14px}
+.rc-status{font-size:12.5px;margin-top:8px;color:#2e7d32;min-height:16px}
 </style>
 </head>
 <body>
@@ -365,6 +373,13 @@ h3.sec{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:upperca
 <button data-nav="pnr">PNR status</button>
 <a href="https://www.irctc.co.in/" target="_blank" rel="noopener">Tickets (IRCTC)</a>
 <button id="installBtn" class="hidden">Install app</button>
+<div class="rc-box">
+<div class="rc-title">RailCore real fare</div>
+<div class="rc-note">Optional. Paste your own RailCore key to get real fares instead of approx. Stored only on this phone, never in the app code. Free plan 500 requests/month. <a href="https://railcore.tech/dashboard?view=developer&section=keys" target="_blank" rel="noopener">Get key</a></div>
+<input id="rcKey" type="password" placeholder="RailCore API key" autocomplete="off">
+<div class="rc-btns"><button id="rcSave" type="button">Save key</button><button id="rcTest" type="button">Test</button><button id="rcRemove" type="button">Remove</button></div>
+<div id="rcStatus" class="rc-status"></div>
+</div>
 </div></div>
 <div id="toast" class="toast hidden"></div>
 </div>
@@ -397,6 +412,81 @@ async function api(path,opts={}){
   }finally{clearTimeout(t)}
 }
 const post=(path,body)=>api(path,{method:'POST',body:JSON.stringify(body)});
+/* RailCore: optional user key, stored only on this device. No key in code. */
+const RC_BASE='https://ir.railcore.tech/v1';
+const rcFares={}; /* trainNum -> {from,to,fares:{CLS:fare}} */
+const rcKeyGet=()=>{try{return localStorage.getItem('rt-railcore-key')||''}catch(e){return ''}};
+async function rcFetch(path){
+  const key=rcKeyGet();if(!key)throw new Error('no-key');
+  const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),20000);
+  try{
+    const res=await fetch(RC_BASE+path,{signal:ctrl.signal,headers:{'X-RailCore-Key':key,'Accept':'application/json'}});
+    const credits=res.headers.get('x-railcore-credits-remaining');
+    let body=null;try{body=await res.json()}catch(e){}
+    if(!res.ok||!body||body.success!==true){
+      const code=(body&&body.error&&body.error.code)||('HTTP '+res.status);
+      throw new Error(code);
+    }
+    return {data:body.data,credits};
+  }finally{clearTimeout(t)}
+}
+function rcStatus(msg){const el=$('rcStatus');if(el)el.textContent=msg}
+function rcInit(){
+  const k=rcKeyGet();
+  if(k){$('rcKey').value='';$('rcKey').placeholder='Key saved on this phone';rcStatus('RailCore on. Real fares will load.')}
+  else rcStatus('RailCore off. Approx fare shown.');
+}
+$('rcSave').addEventListener('click',()=>{
+  const v=$('rcKey').value.trim();
+  if(!v){toast('Paste RailCore key first');return}
+  try{localStorage.setItem('rt-railcore-key',v)}catch(e){}
+  $('rcKey').value='';rcInit();toast('RailCore key saved on this phone');
+});
+$('rcRemove').addEventListener('click',()=>{
+  try{localStorage.removeItem('rt-railcore-key')}catch(e){}
+  Object.keys(rcFares).forEach(k=>delete rcFares[k]);
+  rcInit();toast('RailCore key removed');
+  if(routeState)renderRouteResults();renderDetailClasses();
+});
+$('rcTest').addEventListener('click',async()=>{
+  const typed=$('rcKey').value.trim();
+  if(typed){try{localStorage.setItem('rt-railcore-key',typed)}catch(e){}$('rcKey').value=''}
+  if(!rcKeyGet()){toast('Paste RailCore key first');return}
+  rcStatus('Testing...');
+  try{
+    const r=await rcFetch('/stations/search?q=GHY&limit=1');
+    rcStatus('Key works. Credits left: '+(r.credits??'—'));
+    toast('RailCore key works');
+  }catch(e){
+    rcStatus('Key failed: '+e.message+'. Check key and scopes.');
+    toast('RailCore key failed');
+  }
+});
+async function rcLoadRouteFares(from,to,date){
+  if(!rcKeyGet())return;
+  try{
+    const r=await rcFetch('/fares/search?from='+encodeURIComponent(from)+'&to='+encodeURIComponent(to)+'&date='+encodeURIComponent(date));
+    (r.data.trains||[]).forEach(tr=>{
+      const fares={};(tr.fares||[]).forEach(f=>{fares[f.class_code]=f.fare});
+      if(Object.keys(fares).length)rcFares[String(tr.train_number)]={from,to,fares};
+    });
+    if(routeState&&routeState.from.code===from&&routeState.to.code===to)renderRouteResults();
+  }catch(e){/* keep approx fare */}
+}
+async function rcLoadTrainFare(num,from,to){
+  if(!rcKeyGet()||!from||!to)return;
+  const cur=rcFares[String(num)];
+  if(cur&&cur.from===from&&cur.to===to)return;
+  try{
+    const r=await rcFetch('/fares/estimate?train_number='+encodeURIComponent(num)+'&from='+encodeURIComponent(from)+'&to='+encodeURIComponent(to));
+    const fares={};(r.data.fares||[]).forEach(f=>{fares[f.class_code]=f.fare});
+    if(Object.keys(fares).length){
+      rcFares[String(num)]={from,to,fares};
+      if(detailState&&detailState.num===String(num))renderDetailClasses();
+    }
+  }catch(e){/* keep approx fare */}
+}
+
 const loading=el=>{el.innerHTML='<div class="msg"><span class="spin"></span>Loading…</div>'};
 const fail=(el,msg)=>{el.innerHTML='<div class="msg err">'+esc(msg)+'</div>'};
 const debounce=(fn,ms=450)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}};
@@ -755,6 +845,8 @@ function fareCtx(t){
   return dist?{dist,from:(t.from_stop&&t.from_stop.stn_code)||'',to:(t.to_stop&&t.to_stop.stn_code)||''}:null;
 }
 function fareFor(t,cls){
+  const rc=t&&rcFares[String(t.number)];
+  if(rc&&rc.fares[cls])return{total:rc.fares[cls],real:true,from:rc.from,to:rc.to};
   const ctx=fareCtx(t)||fareCtxByTrain[String(t&&t.number)]||null;
   return ctx?calcFare(t,cls,ctx.dist):null;
 }
@@ -768,6 +860,7 @@ function fareLinkHtml(){
 function fareNoteHtml(t,classes){
   const cls=defaultFareClass(classes);if(!cls)return '';
   const f=fareFor(t,cls);if(!f)return '';
+  if(f.real)return `<div class="fare-note"><b>${esc(classLabel(cls))} ₹${f.total.toLocaleString('en-IN')}</b> RailCore real fare · ${esc(f.from)} → ${esc(f.to)} · catering/Tatkal extra</div>`;
   const parts=[`Basic ₹${f.basic}`];
   if(f.res)parts.push(`Reservation ₹${f.res}`);
   if(f.sf)parts.push(`Superfast ₹${f.sf}`);
@@ -867,6 +960,7 @@ $('routeBtn').addEventListener('click',async()=>{
     const alt=all.filter(x=>stopCode(x.to_stop)===t.code&&stopCode(x.from_stop)&&stopCode(x.from_stop)!==f.code);
     routeState={from:f,to:t,date,exact,alt};
     renderRouteResults();
+    rcLoadRouteFares(f.code,t.code,date);
   }catch(e){fail($('routeResults'),'Route search failed. Check stations/date and your connection, then try again.')}
 });
 ['fromQ','toQ'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')$('routeBtn').click()}));
@@ -999,6 +1093,7 @@ async function openTrain(num,dayOffset){
     detailState.rake=s.rake||rakeByTrain[num]||'';
     if(!detailState.classes.length&&s.classes_offered)detailState.classes=classesOfTrain(s);
     renderDetailClasses();
+    {const ctx=fareCtxByTrain[String(num)];if(ctx)rcLoadTrainFare(num,ctx.from,ctx.to);}
     if(!detailState.classes.length&&s.from_stn&&s.to_stn){
       post('/api/v1/search/route',{from:s.from_stn,to:s.to_stn,date:liveDate}).then(data=>{
         (data.trains||[]).forEach(cacheTrainClasses);
@@ -1282,6 +1377,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredIns
 $('installBtn').addEventListener('click',async()=>{closeDrawer();if(!deferredInstall){toast('Use browser menu: Add to Home screen');return}deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').classList.add('hidden')});
 window.addEventListener('appinstalled',()=>{deferredInstall=null;$('installBtn').classList.add('hidden');toast('RailTrack installed')});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+rcInit();
 </script>
 </body>
 </html>

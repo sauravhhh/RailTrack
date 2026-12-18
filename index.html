@@ -107,7 +107,6 @@ footer b{color:var(--blue)}
 .rr-times b{font-weight:700}
 .rr-times .dur{color:#555;font-size:15px}
 .result-row.grey .rr-times .dur{color:#8a8a8a}
-.rr-price{margin-left:auto;font-size:17px;color:#333;white-space:nowrap}
 .rr-bottom{display:flex;align-items:baseline;gap:14px;margin-top:9px}
 .rr-name{font-size:17px;flex:1;min-width:0}
 .rr-days{color:var(--blue);font-size:15.5px;white-space:nowrap}
@@ -119,13 +118,10 @@ footer b{color:var(--blue)}
 .cls-chip{appearance:none;border:1px solid #b9d2ea;background:#eef5fc;color:var(--blue-d);border-radius:999px;padding:5px 11px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 .cls-chip.sel{background:var(--blue);border-color:var(--blue);color:#fff}
 .result-row.grey .cls-chip{opacity:.65}
-.fare-note{font-size:12.5px;color:#777;margin-top:7px;line-height:1.45}.fare-note b{color:#444}.cls-chip .cf{opacity:.85;font-weight:500}
-.fare-link{margin-left:auto;color:var(--blue);font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap;padding:5px 0 5px 8px}
 .detail-classes{background:#fff;border-bottom:1px solid var(--line);padding:11px 14px 12px}
 .detail-classes .cls-label{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.4px;text-transform:uppercase}
 .detail-classes .cls-row{margin-top:7px}
-.detail-classes .fare-line{margin-top:9px;font-size:14.5px;color:#333}
-.detail-classes .fare-line a{color:var(--blue);font-weight:600;text-decoration:none}
+.detail-classes .cls-note{margin-top:9px;font-size:14.5px;color:#333}
 .seatbar{position:sticky;bottom:0;background:#dcecfb;color:#333;display:flex;align-items:center;justify-content:space-between;padding:18px 16px;font-size:18px;text-decoration:none;box-shadow:0 -1px 5px rgba(0,0,0,.12)}
 .seatbar span:last-child{font-size:24px;color:#333}
 /* ---------- detail view ---------- */
@@ -231,14 +227,6 @@ h3.sec{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:upperca
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:100;background:#222;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.35);max-width:min(400px,90vw);text-align:center}
 @media(max-width:420px){.stop{grid-template-columns:74px 30px 1fr 74px}.stop .sch,.stop .exp{font-size:14px}.rr-times{font-size:16px}.route-strip{font-size:15px;gap:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-.rc-box{border-top:1px solid var(--line);padding:14px 20px}
-.rc-title{font-weight:700;color:var(--blue);margin-bottom:6px}
-.rc-note{font-size:12.5px;color:#5b6b7a;line-height:1.45;margin-bottom:10px}
-.rc-note a{display:inline;padding:0;font-size:12.5px;color:var(--blue)}
-.rc-box input{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:14px}
-.rc-btns{display:flex;gap:8px;margin-top:8px}
-.rc-btns button{flex:1;width:auto;text-align:center;background:#eef4fa;border-radius:8px;padding:9px 4px;font-size:14px}
-.rc-status{font-size:12.5px;margin-top:8px;color:#2e7d32;min-height:16px}
 </style>
 </head>
 <body>
@@ -309,7 +297,7 @@ h3.sec{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:upperca
 </div>
 <div class="route-strip" id="routeStrip"></div>
 <div id="routeResults"></div>
-<a class="seatbar" href="https://www.irctc.co.in/" target="_blank" rel="noopener"><span>Check seat availability &amp; fare</span><span>›</span></a>
+<a class="seatbar" href="https://www.irctc.co.in/" target="_blank" rel="noopener"><span>Check seat availability</span><span>›</span></a>
 </section>
 
 <!-- ================= DETAIL ================= -->
@@ -373,13 +361,6 @@ h3.sec{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:upperca
 <button data-nav="pnr">PNR status</button>
 <a href="https://www.irctc.co.in/" target="_blank" rel="noopener">Tickets (IRCTC)</a>
 <button id="installBtn" class="hidden">Install app</button>
-<div class="rc-box">
-<div class="rc-title">RailCore real fare</div>
-<div class="rc-note">Optional. Paste your own RailCore key to get real fares instead of approx. Stored only on this phone, never in the app code. Free plan 500 requests/month. <a href="https://railcore.tech/dashboard?view=developer&section=keys" target="_blank" rel="noopener">Get key</a></div>
-<input id="rcKey" type="password" placeholder="RailCore API key" autocomplete="off">
-<div class="rc-btns"><button id="rcSave" type="button">Save key</button><button id="rcTest" type="button">Test</button><button id="rcRemove" type="button">Remove</button></div>
-<div id="rcStatus" class="rc-status"></div>
-</div>
 </div></div>
 <div id="toast" class="toast hidden"></div>
 </div>
@@ -388,6 +369,7 @@ h3.sec{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:upperca
 const API='https://lokox.devh.in';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cleanTrainName=n=>String(n??'').replace(/\s*[-\u2013\u2014]?\s*\bvia\b.*$/i,'').replace(/[\s\-\u2013\u2014,]+$/,'').trim();
 const today=()=>new Date().toLocaleDateString('en-CA');
 const datePlus=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};
 $('routeDate').value=today();
@@ -412,81 +394,6 @@ async function api(path,opts={}){
   }finally{clearTimeout(t)}
 }
 const post=(path,body)=>api(path,{method:'POST',body:JSON.stringify(body)});
-/* RailCore: optional user key, stored only on this device. No key in code. */
-const RC_BASE='https://ir.railcore.tech/v1';
-const rcFares={}; /* trainNum -> {from,to,fares:{CLS:fare}} */
-const rcKeyGet=()=>{try{return localStorage.getItem('rt-railcore-key')||''}catch(e){return ''}};
-async function rcFetch(path){
-  const key=rcKeyGet();if(!key)throw new Error('no-key');
-  const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),20000);
-  try{
-    const res=await fetch(RC_BASE+path,{signal:ctrl.signal,headers:{'X-RailCore-Key':key,'Accept':'application/json'}});
-    const credits=res.headers.get('x-railcore-credits-remaining');
-    let body=null;try{body=await res.json()}catch(e){}
-    if(!res.ok||!body||body.success!==true){
-      const code=(body&&body.error&&body.error.code)||('HTTP '+res.status);
-      throw new Error(code);
-    }
-    return {data:body.data,credits};
-  }finally{clearTimeout(t)}
-}
-function rcStatus(msg){const el=$('rcStatus');if(el)el.textContent=msg}
-function rcInit(){
-  const k=rcKeyGet();
-  if(k){$('rcKey').value='';$('rcKey').placeholder='Key saved on this phone';rcStatus('RailCore on. Real fares will load.')}
-  else rcStatus('RailCore off. Approx fare shown.');
-}
-$('rcSave').addEventListener('click',()=>{
-  const v=$('rcKey').value.trim();
-  if(!v){toast('Paste RailCore key first');return}
-  try{localStorage.setItem('rt-railcore-key',v)}catch(e){}
-  $('rcKey').value='';rcInit();toast('RailCore key saved on this phone');
-});
-$('rcRemove').addEventListener('click',()=>{
-  try{localStorage.removeItem('rt-railcore-key')}catch(e){}
-  Object.keys(rcFares).forEach(k=>delete rcFares[k]);
-  rcInit();toast('RailCore key removed');
-  if(routeState)renderRouteResults();renderDetailClasses();
-});
-$('rcTest').addEventListener('click',async()=>{
-  const typed=$('rcKey').value.trim();
-  if(typed){try{localStorage.setItem('rt-railcore-key',typed)}catch(e){}$('rcKey').value=''}
-  if(!rcKeyGet()){toast('Paste RailCore key first');return}
-  rcStatus('Testing...');
-  try{
-    const r=await rcFetch('/stations/search?q=GHY&limit=1');
-    rcStatus('Key works. Credits left: '+(r.credits??'—'));
-    toast('RailCore key works');
-  }catch(e){
-    rcStatus('Key failed: '+e.message+'. Check key and scopes.');
-    toast('RailCore key failed');
-  }
-});
-async function rcLoadRouteFares(from,to,date){
-  if(!rcKeyGet())return;
-  try{
-    const r=await rcFetch('/fares/search?from='+encodeURIComponent(from)+'&to='+encodeURIComponent(to)+'&date='+encodeURIComponent(date));
-    (r.data.trains||[]).forEach(tr=>{
-      const fares={};(tr.fares||[]).forEach(f=>{fares[f.class_code]=f.fare});
-      if(Object.keys(fares).length)rcFares[String(tr.train_number)]={from,to,fares};
-    });
-    if(routeState&&routeState.from.code===from&&routeState.to.code===to)renderRouteResults();
-  }catch(e){/* keep approx fare */}
-}
-async function rcLoadTrainFare(num,from,to){
-  if(!rcKeyGet()||!from||!to)return;
-  const cur=rcFares[String(num)];
-  if(cur&&cur.from===from&&cur.to===to)return;
-  try{
-    const r=await rcFetch('/fares/estimate?train_number='+encodeURIComponent(num)+'&from='+encodeURIComponent(from)+'&to='+encodeURIComponent(to));
-    const fares={};(r.data.fares||[]).forEach(f=>{fares[f.class_code]=f.fare});
-    if(Object.keys(fares).length){
-      rcFares[String(num)]={from,to,fares};
-      if(detailState&&detailState.num===String(num))renderDetailClasses();
-    }
-  }catch(e){/* keep approx fare */}
-}
-
 const loading=el=>{el.innerHTML='<div class="msg"><span class="spin"></span>Loading…</div>'};
 const fail=(el,msg)=>{el.innerHTML='<div class="msg err">'+esc(msg)+'</div>'};
 const debounce=(fn,ms=450)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}};
@@ -579,10 +486,10 @@ let historyList;
 try{historyList=JSON.parse(localStorage.getItem('rt-history')||'null')||HIST_SEED}catch(e){historyList=HIST_SEED}
 function renderHistory(){
   $('historyList').innerHTML=historyList.slice(0,8).map(h=>
-    `<div class="hist-row" data-train="${esc(h.num)}"><span class="hist-num">${esc(h.num)}</span><span class="hist-name">${esc(h.name)}</span><span class="hist-route">${esc(h.route||'')}</span><span class="hist-chev">›</span></div>`).join('');
+    `<div class="hist-row" data-train="${esc(h.num)}"><span class="hist-num">${esc(h.num)}</span><span class="hist-name">${esc(cleanTrainName(h.name))}</span><span class="hist-route">${esc(h.route||'')}</span><span class="hist-chev">›</span></div>`).join('');
 }
 function addHistory(num,name,route){
-  historyList=[{num:String(num),name,route},...historyList.filter(h=>h.num!==String(num))].slice(0,12);
+  historyList=[{num:String(num),name:cleanTrainName(name),route},...historyList.filter(h=>h.num!==String(num))].slice(0,12);
   try{localStorage.setItem('rt-history',JSON.stringify(historyList))}catch(e){}
   renderHistory();
 }
@@ -592,7 +499,7 @@ $('historyList').addEventListener('click',e=>{const it=e.target.closest('[data-t
 /* ---------- train search ---------- */
 function trainItems(list){
   return list.map(t=>{
-    const num=t.number||Object.keys(t)[0],name=t.name||t[num];
+    const num=t.number||Object.keys(t)[0],name=cleanTrainName(t.name||t[num]);
     return `<div class="item" data-train="${esc(num)}"><span class="code-chip">${esc(num)}</span><div style="flex:1;min-width:0"><div class="name">${esc(name)}</div><div class="small">Tap for live status &amp; schedule</div></div><span class="hist-chev">›</span></div>`;
   }).join('');
 }
@@ -724,7 +631,7 @@ $('swapBtn').addEventListener('click',()=>{
 let routeState=null;
 const rakeByTrain={};
 const classesByTrain={};
-/* Loko classes_offered bitmask (verified vs rake): 1=2S 2=SL 4=CC 8=EC 16=3A 32=FC 64=2A 128=1A 256=3E 512=GS 2048=EV. No fare field in any Loko payload. */
+/* Loko classes_offered bitmask (verified vs rake): 1=2S 2=SL 4=CC 8=EC 16=3A 32=FC 64=2A 128=1A 256=3E 512=GS 2048=EV. */
 const CLASS_DEFS=[['GS','General',512],['SL','Sleeper',2],['3A','3AC',16],['2A','2AC',64],['1A','1AC',128],['CC','CC',4],['EC','EC',8],['3E','3E',256],['2S','2S',1],['FC','FC',32],['EV','Vistadome',2048]];
 const classLabel=c=>(CLASS_DEFS.find(d=>d[0]===c)||[c,c])[1];
 let selectedClass='';
@@ -759,120 +666,13 @@ function classesOfTrain(t){
 }
 function cacheTrainClasses(t){
   if(!t||!t.number)return;
-  const fc=fareCtx(t);if(fc)fareCtxByTrain[t.number]={...fc,name:t.name,type:t.type};
   if(t.rake)rakeByTrain[t.number]=t.rake;
   const cs=classesOfTrain(t);
   if(cs.length)classesByTrain[t.number]=cs;
 }
-const IRCTC_URL='https://www.irctc.co.in/nget/train-search';
-/* ---- Real fare calculator: Railway Board fare tables ----
-   Basic fares: Mail/Express table w.e.f. 01.07.2025 (Trains at a Glance, rb.indianrailways.gov.in)
-   + 2 paise/km Mail/Express & AC increase, Commercial Circular 24 of 2025 w.e.f. 26.12.2025.
-   Anchors below are official basic fares at those distances; slabs between are interpolated,
-   so totals are approx (usually exact after rounding to next ₹5). Verified JID-GHY 57km:
-   SL ₹150, 3A ₹520, 2A ₹725, 1A ₹1,190, GS ₹35. Premium trains: official multipliers
-   (Amrit Bharat/Humsafar/Rajdhani 1.15x, Garib Rath ~0.72x), catering/flexi/Tatkal excluded. */
-const FARE_D=[50,100,150,200,300,400,500,600,750,1000,1250,1500,1750,2000,2500,3000,3500,4000,5000];
-const FARE_BASIC={
- GS:[30,50,65,78,110,138,165,191,229,283,329,375,423,470,533,598,666,731,861],
- SL:[56,80,102,126,186,229,276,325,386,469,541,611,682,752,849,945,1040,1136,1327],
- FC:[233,233,333,410,553,688,822,962,1137,1381,1581,1778,1978,2176,2494,2908,3312,3724,4535],
- CC:[214,214,214,290,388,482,575,681,805,976,1123,1266,1410,1553,1744,1931,2120,2308,2778],
- '3E':[446,446,446,446,446,548,661,778,923,1122,1293,1461,1629,1797,2028,2256,2482,2711,3165],
- '3A':[446,446,446,446,446,604,718,854,1005,1216,1388,1562,1735,1908,2125,2342,2559,2777,3313],
- '2A':[631,631,631,631,631,860,1026,1217,1436,1743,2000,2255,2509,2764,3095,3427,3759,4089,4753],
- '1A':[1065,1065,1065,1065,1065,1455,1741,2049,2423,2955,3394,3833,4272,4712,5283,5853,6425,6996,8136]};
-FARE_BASIC['2S']=FARE_BASIC.GS;
-FARE_BASIC.EC=FARE_BASIC.CC.map(v=>Math.round(v*2.5)); /* Shatabdi EC approx */
-FARE_BASIC.EV=FARE_BASIC.EC.map(v=>Math.round(v*1.1)); /* Vistadome 1.1x EC */
-const ORD_D=[50,100,200,300,500,750,1000,1500,2000,3000,5000];
-const ORD_GS=[14,24,43,59,91,131,162,216,271,352,480];
-const ORD_SL=[33,51,79,114,170,244,297,391,483,618,850];
-const FARE_RULE={GS:{min:50,res:0,sf:15,gst:0},'2S':{min:50,res:15,sf:15,gst:0},
- SL:{min:200,res:20,sf:30,gst:0},CC:{min:150,res:40,sf:45,gst:.05},
- '3E':{min:300,res:40,sf:45,gst:.05},'3A':{min:300,res:40,sf:45,gst:.05},
- FC:{min:100,res:50,sf:45,gst:.05},'2A':{min:300,res:50,sf:45,gst:.05},
- '1A':{min:300,res:60,sf:75,gst:.05},EC:{min:150,res:60,sf:75,gst:.05},
- EV:{min:150,res:60,sf:75,gst:.05}};
-function interpFare(ds,vs,km){
-  if(km<=ds[0])return vs[0];
-  for(let i=1;i<ds.length;i++)if(km<=ds[i]){
-    const t=(km-ds[i-1])/(ds[i]-ds[i-1]);return vs[i-1]+t*(vs[i]-vs[i-1]);}
-  const n=ds.length,slope=(vs[n-1]-vs[n-2])/(ds[n-1]-ds[n-2]);
-  return vs[n-1]+(km-ds[n-1])*slope;
-}
-function trainKind(t){
-  const name=String((t&&t.name)||'').toLowerCase(),num=String((t&&t.number)||'');
-  if(/amrit bharat/.test(name))return{mult:1.15,sf:true,label:'Amrit Bharat'};
-  if(/humsafar/.test(name))return{mult:1.15,sf:true,label:'Humsafar'};
-  if(/garib ?rath/.test(name))return{mult:0.72,sf:true,label:'Garib Rath'};
-  if(/rajdhani/.test(name))return{mult:/tejas/.test(name)?1.21:1.15,sf:true,label:'Rajdhani',flexi:true};
-  if(/duronto/.test(name))return{mult:1.15,sf:true,label:'Duronto',flexi:true};
-  if(/vande bharat/.test(name))return{mult:1.62,ecMult:1.3,sf:true,label:'Vande Bharat'};
-  if(/gatimaan/.test(name))return{mult:1.7,ecMult:1.45,sf:true,label:'Gatimaan'};
-  if(/tejas/.test(name))return{mult:1.4,ecMult:1.2,sf:true,label:'Tejas'};
-  if(/jan ?shatabdi/.test(name))return{mult:1.15,sf:false,label:'Jan Shatabdi'};
-  if(/shatabdi/.test(name))return{mult:1.17,ecMult:1,sf:true,label:'Shatabdi',flexi:true};
-  if(/antyodaya/.test(name))return{mult:1.15,sf:/^(12|20|22)/.test(num),label:'Antyodaya'};
-  if(/mahamana/.test(name))return{mult:1.15,sf:/^(12|20|22)/.test(num),label:'Mahamana'};
-  const ordinary=(t&&(t.type===11||t.type===13))||/passenger|demu|memu|\blocal\b/.test(name)||/^[57]\d{4}$/.test(num);
-  if(ordinary)return{ordinary:true,sf:false,label:'Ordinary'};
-  return{mult:1,sf:/^(12|20|22)/.test(num)||/superfast|\bsf\b/.test(name),label:'Mail/Express'};
-}
-function calcFare(t,cls,distKm){
-  const rule=FARE_RULE[cls];if(!rule||!distKm||distKm<=0)return null;
-  const kind=trainKind(t||{});
-  const charged=Math.max(Math.round(distKm),rule.min);
-  let basic;
-  if(kind.ordinary&&(cls==='GS'||cls==='2S'||cls==='SL')){
-    basic=interpFare(ORD_D,cls==='SL'?ORD_SL:ORD_GS,charged);
-    if(cls==='SL')basic+=0.01*charged; /* CC24: ordinary SL +1p/km */
-    else basic+=charged<=215?0:charged<=750?5:charged<=1250?10:charged<=1750?15:20;
-  }else{
-    let mult=kind.mult||1;
-    if((cls==='EC'||cls==='EV')&&kind.ecMult!==undefined)mult=kind.ecMult;
-    basic=(interpFare(FARE_D,FARE_BASIC[cls],charged)+0.02*charged)*mult;
-  }
-  const res=rule.res,sf=kind.sf?rule.sf:0;
-  const sub=basic+res+sf,gst=sub*rule.gst;
-  const total=Math.ceil((sub+gst)/5)*5;
-  return{total,basic:Math.round(basic),res,sf,gst:Math.round(gst),charged,kind:kind.label,flexi:!!kind.flexi};
-}
-const fareCtxByTrain={};
-function fareCtx(t){
-  if(!t)return null;
-  const dist=t.distance_km||((t.from_stop&&t.to_stop&&t.to_stop.km!=null&&t.from_stop.km!=null)?Math.abs(t.to_stop.km-t.from_stop.km):null);
-  return dist?{dist,from:(t.from_stop&&t.from_stop.stn_code)||'',to:(t.to_stop&&t.to_stop.stn_code)||''}:null;
-}
-function fareFor(t,cls){
-  const rc=t&&rcFares[String(t.number)];
-  if(rc&&rc.fares[cls])return{total:rc.fares[cls],real:true,from:rc.from,to:rc.to};
-  const ctx=fareCtx(t)||fareCtxByTrain[String(t&&t.number)]||null;
-  return ctx?calcFare(t,cls,ctx.dist):null;
-}
-function defaultFareClass(classes){
-  if(selectedClass&&classes.includes(selectedClass))return selectedClass;
-  return ['SL','GS','3A','2S','CC'].find(c=>classes.includes(c))||classes[0]||'';
-}
-function fareLinkHtml(){
-  return `<a class="fare-link" href="${IRCTC_URL}" target="_blank" rel="noopener">IRCTC ›</a>`;
-}
-function fareNoteHtml(t,classes){
-  const cls=defaultFareClass(classes);if(!cls)return '';
-  const f=fareFor(t,cls);if(!f)return '';
-  if(f.real)return `<div class="fare-note"><b>${esc(classLabel(cls))} ₹${f.total.toLocaleString('en-IN')}</b> RailCore real fare · ${esc(f.from)} → ${esc(f.to)} · catering/Tatkal extra</div>`;
-  const parts=[`Basic ₹${f.basic}`];
-  if(f.res)parts.push(`Reservation ₹${f.res}`);
-  if(f.sf)parts.push(`Superfast ₹${f.sf}`);
-  if(f.gst)parts.push(`GST ₹${f.gst}`);
-  return `<div class="fare-note"><b>${esc(classLabel(cls))} ₹${f.total.toLocaleString('en-IN')}</b> approx · ${parts.join(' + ')} · charged ${f.charged} km${f.flexi?' · lowest flexi fare':''} · catering/Tatkal extra</div>`;
-}
-function classChipsHtml(classes,t){
+function classChipsHtml(classes){
   if(!classes||!classes.length)return '';
-  return classes.map(c=>{
-    const f=t?fareFor(t,c):null;
-    return `<button type="button" class="cls-chip${c===selectedClass?' sel':''}" data-cls="${c}" aria-pressed="${c===selectedClass}">${esc(classLabel(c))}${f?` <span class="cf">₹${f.total.toLocaleString('en-IN')}</span>`:''}</button>`;
-  }).join('');
+  return classes.map(c=>`<button type="button" class="cls-chip${c===selectedClass?' sel':''}" data-cls="${c}" aria-pressed="${c===selectedClass}">${esc(classLabel(c))}</button>`).join('');
 }
 function runsOnDate(t,dateStr){
   const bits=t.departure_days;
@@ -913,16 +713,11 @@ function renderRouteResults(){
   const row=t=>{
     const grey=!t._runs;
     const classes=classesOfTrain(t);
-    const fareCls=defaultFareClass(classes);
-    const fareObj=fareCls?fareFor(t,fareCls):null;
-    const price=t.fare||t.price||(fareObj?fareObj.total:null);
     return `<div class="result-row${grey?' grey':''}" data-train="${esc(t.number)}">
       <div class="rr-top"><span class="code-chip${grey?' grey':''}">${esc(t.number)}</span>
-      <span class="rr-times"><b>${esc(fmt12(t.dep_time))}</b> <span class="dur">— ${esc(fmtDur(t.duration))} —</span> <b>${esc(fmt12(t.arr_time))}</b></span>
-      ${price?`<span class="rr-price">₹${esc(price)}</span>`:''}</div>
-      <div class="rr-bottom"><span class="rr-name">${esc(t.name)}</span>${daysHtml(t)}</div>
-      <div class="cls-row">${classChipsHtml(classes,t)}${fareLinkHtml()}</div>
-      ${fareNoteHtml(t,classes)}
+      <span class="rr-times"><b>${esc(fmt12(t.dep_time))}</b> <span class="dur">— ${esc(fmtDur(t.duration))} —</span> <b>${esc(fmt12(t.arr_time))}</b></span></div>
+      <div class="rr-bottom"><span class="rr-name">${esc(cleanTrainName(t.name))}</span>${daysHtml(t)}</div>
+      ${classes.length?`<div class="cls-row">${classChipsHtml(classes)}</div>`:''}
       ${grey?`<div class="rr-note">Not running ${date===today()?'today':'on '+esc(date)}</div>`:''}
     </div>`;
   };
@@ -960,7 +755,6 @@ $('routeBtn').addEventListener('click',async()=>{
     const alt=all.filter(x=>stopCode(x.to_stop)===t.code&&stopCode(x.from_stop)&&stopCode(x.from_stop)!==f.code);
     routeState={from:f,to:t,date,exact,alt};
     renderRouteResults();
-    rcLoadRouteFares(f.code,t.code,date);
   }catch(e){fail($('routeResults'),'Route search failed. Check stations/date and your connection, then try again.')}
 });
 ['fromQ','toQ'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')$('routeBtn').click()}));
@@ -969,14 +763,9 @@ $('routeBtn').addEventListener('click',async()=>{
 function renderDetailClasses(){
   const box=$('detailClasses');if(!box)return;
   const classes=(detailState&&detailState.classes)||[];
-  const t=detailState?{number:detailState.num,name:detailState.name||'',type:detailState.type}:null;
-  const ctx=detailState?fareCtxByTrain[detailState.num]:null;
-  const ctxLabel=ctx?` · ${esc(ctx.from)} → ${esc(ctx.to)} (${ctx.dist} km)`:(detailState&&detailState.fullDist?` · full route ${detailState.fullDist} km`:'');
-  box.innerHTML='<div class="cls-label">Classes &amp; fare'+ctxLabel+'</div>'
-    +(classes.length?'<div class="cls-row">'+classChipsHtml(classes,t)+'</div>'
-      :'<div class="fare-line">Class list not available from live data for this train.</div>')
-    +(t?fareNoteHtml(t,classes):'')
-    +`<div class="fare-line">Approx fare from Railway Board fare table. Final fare: <a href="${IRCTC_URL}" target="_blank" rel="noopener">Check on IRCTC ›</a></div>`;
+  box.innerHTML='<div class="cls-label">Classes</div>'
+    +(classes.length?'<div class="cls-row">'+classChipsHtml(classes)+'</div>'
+      :'<div class="cls-note">Class list not available from live data for this train.</div>');
 }
 $('detailClasses').addEventListener('click',e=>{
   const chip=e.target.closest('[data-cls]');if(!chip)return;
@@ -1082,18 +871,13 @@ async function openTrain(num,dayOffset){
     const liveByCode={};
     liveRows.forEach(r=>{liveByCode[r.code]=r});
     const showLive=!!(lv&&lv.running);
-    const name=s.train_name||'Train '+num;
+    const name=cleanTrainName(s.train_name)||'Train '+num;
     $('detailTitle').textContent=`${s.train_number||num} - ${name} (${s.from_stn||''}-${s.to_stn||''})`;
     detailState.name=name;detailState.from=s.from_stn;detailState.to=s.to_stn;
     detailState.type=s.type;
-    const kms=stops.map(st=>st.distance_km).filter(v=>typeof v==='number');
-    detailState.fullDist=kms.length?Math.max(...kms)-Math.min(...kms):null;
-    if(!fareCtxByTrain[String(num)]&&detailState.fullDist)
-      fareCtxByTrain[String(num)]={dist:detailState.fullDist,from:s.from_stn||'',to:s.to_stn||'',name,type:s.type};
     detailState.rake=s.rake||rakeByTrain[num]||'';
     if(!detailState.classes.length&&s.classes_offered)detailState.classes=classesOfTrain(s);
     renderDetailClasses();
-    {const ctx=fareCtxByTrain[String(num)];if(ctx)rcLoadTrainFare(num,ctx.from,ctx.to);}
     if(!detailState.classes.length&&s.from_stn&&s.to_stn){
       post('/api/v1/search/route',{from:s.from_stn,to:s.to_stn,date:liveDate}).then(data=>{
         (data.trains||[]).forEach(cacheTrainClasses);
@@ -1307,7 +1091,7 @@ function renderStationBoard(){
     <div class="stn-row" data-train="${esc(t.number)}">
       <div class="stn-top"><span class="code-chip">${esc(t.number)}</span>
       <span class="stn-times"><span class="sch">${esc(fmt12(sch))}</span><span class="exp ${delay===null?'':delay>0?'late':'ok'}">${exp===null?'—':esc(fmt12(exp))}</span></span></div>
-      <div class="stn-mid"><span class="stn-name">${esc(t.name)}</span>${delay!==null?`<span class="stn-status ${delay>0?'late':'ok'}">${esc(delayText(delay))}</span>`:''}</div>
+      <div class="stn-mid"><span class="stn-name">${esc(cleanTrainName(t.name))}</span>${delay!==null?`<span class="stn-status ${delay>0?'late':'ok'}">${esc(delayText(delay))}</span>`:''}</div>
       <div class="stn-route"><div class="legs">
         <div class="leg"><i class="g"></i><span>${esc(t.from_name||t.from_code||'')}</span></div>
         <div class="leg"><i class="r"></i><span>${esc(t.to_name||t.to_code||'')}</span></div>
@@ -1352,7 +1136,7 @@ $('pnrBtn').addEventListener('click',async()=>{
     if(!d.train_number){box.innerHTML='<div class="msg">No details found for this PNR. It may be invalid, flushed, or not yet generated.</div>';return}
     box.innerHTML=`<div class="detail-head">
       <span class="code-chip">${esc(d.train_number)}</span>
-      <h2>${esc(d.train_name||'')}</h2>
+      <h2>${esc(cleanTrainName(d.train_name||''))}</h2>
       <div class="route-line"><span class="dot"></span><span>${esc(d.boarding_station?.name||'')} (${esc(d.boarding_station?.code||'')})</span><span class="dash"></span><span>${esc(d.destination_station?.name||'')} (${esc(d.destination_station?.code||'')})</span><span class="dot end"></span></div>
       </div>
       <div class="grid2">
@@ -1377,7 +1161,6 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredIns
 $('installBtn').addEventListener('click',async()=>{closeDrawer();if(!deferredInstall){toast('Use browser menu: Add to Home screen');return}deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').classList.add('hidden')});
 window.addEventListener('appinstalled',()=>{deferredInstall=null;$('installBtn').classList.add('hidden');toast('RailTrack installed')});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-rcInit();
 </script>
 </body>
 </html>

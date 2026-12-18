@@ -24,7 +24,7 @@ button{font:inherit;cursor:pointer}
 input{font:inherit;outline:none;color:var(--ink)}
 /* ---------- headers ---------- */
 .appbar{position:sticky;top:0;z-index:60;background:var(--blue);color:#fff;display:flex;align-items:center;gap:6px;padding:0 8px;min-height:60px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
-.appbar h1{font-size:22px;font-weight:500;letter-spacing:.2px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:8px}
+.appbar h1{font-size:20px;font-weight:500;letter-spacing:.2px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:8px}
 .iconbtn{appearance:none;border:0;background:none;color:#fff;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;flex:0 0 42px}
 .iconbtn:active{background:rgba(255,255,255,.18)}
 .iconbtn svg{width:24px;height:24px}
@@ -44,7 +44,7 @@ input{font:inherit;outline:none;color:var(--ink)}
 .route-divider{border-top:1px solid #cfd2d0;margin:8px 0 8px 30px;position:relative}
 .swap{position:absolute;right:34px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid #c9ccca;background:#fff;color:var(--green-d);display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.12);z-index:2}
 .swap svg{width:22px;height:22px}
-.date-row{display:flex;align-items:center;gap:8px;margin:12px 2px 0;color:var(--muted);font-size:13.5px}
+.date-row{display:none;align-items:center;gap:8px;margin:12px 2px 0;color:var(--muted);font-size:13.5px}
 .date-row input{border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:14px;margin-left:auto;background:#fff}
 .findbtn{width:100%;background:var(--green);color:#fff;border:0;border-radius:6px;padding:15px;font-size:19px;font-weight:500;margin-top:14px}
 .findbtn:active{background:var(--green-d)}
@@ -65,7 +65,7 @@ input{font:inherit;outline:none;color:var(--ink)}
 .bottombar button,.bottombar a{appearance:none;border:0;background:none;color:var(--blue-d);text-decoration:none;display:flex;align-items:center;justify-content:center;gap:9px;padding:17px 6px;font-size:16px;font-weight:600;letter-spacing:1.2px}
 .bottombar button{border-right:1px solid #b9d2ea}
 .bottombar svg{width:22px;height:22px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:2px 0 4px}
+footer{display:none;text-align:center;color:var(--muted);font-size:12px;padding:2px 0 4px}
 footer b{color:var(--blue)}
 /* drawer */
 .drawer{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);z-index:90;background:rgba(0,0,0,.45)}
@@ -95,7 +95,7 @@ footer b{color:var(--blue)}
 .results-box:empty{display:none}
 /* ---------- results view ---------- */
 .filterbar{background:var(--blue);display:flex;gap:10px;padding:2px 14px 14px}
-.filterbar select{flex:1;min-width:0;appearance:none;border:0;background:var(--blue-dd);color:#fff;font:inherit;font-size:15px;font-weight:500;padding:12px 30px 12px 16px;border-radius:999px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px;cursor:pointer}
+.filterbar select{flex:1;min-width:0;appearance:none;border:0;background:var(--blue-dd);color:#fff;font:inherit;font-size:14.5px;font-weight:500;padding:12px 28px 12px 16px;border-radius:999px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px;cursor:pointer}
 .route-strip{background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;gap:22px;padding:13px 14px;font-size:17px;box-shadow:0 2px 5px rgba(0,0,0,.22);position:relative;z-index:2;text-align:center}
 .route-strip b{font-weight:700}
 .route-strip .arrow{font-size:20px}
@@ -118,7 +118,7 @@ footer b{color:var(--blue)}
 .cls-chip{appearance:none;border:1px solid #b9d2ea;background:#eef5fc;color:var(--blue-d);border-radius:999px;padding:5px 11px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 .cls-chip.sel{background:var(--blue);border-color:var(--blue);color:#fff}
 .result-row.grey .cls-chip{opacity:.65}
-.detail-classes{background:#fff;border-bottom:1px solid var(--line);padding:11px 14px 12px}
+.detail-classes{display:none;background:#fff;border-bottom:1px solid var(--line);padding:11px 14px 12px}
 .detail-classes .cls-label{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.4px;text-transform:uppercase}
 .detail-classes .cls-row{margin-top:7px}
 .detail-classes .cls-note{margin-top:9px;font-size:14.5px;color:#333}
@@ -135,7 +135,7 @@ select.pill{appearance:none;background:#fff;color:var(--blue-d);border-color:#ff
 .coach-panel{background:#fff;border-bottom:1px solid var(--line);padding:14px 16px;font-size:14.5px}
 .coach-panel .coaches{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .coach-panel .coaches span{border:1px solid #b9d2ea;color:var(--blue-d);border-radius:5px;padding:4px 8px;font-weight:600;font-size:13px}
-.timeline{background:#f4f4f2;padding-bottom:96px}
+.timeline{background:#f4f4f2;padding-bottom:230px}
 .day-sep{background:#222;color:#fff;text-align:center;padding:9px 16px;font-size:14.5px;font-weight:600}
 .stop{display:grid;grid-template-columns:78px 30px 1fr 78px;column-gap:6px;padding:16px 14px 16px 10px;position:relative;min-height:88px}
 .stop .arr{text-align:left}
@@ -159,8 +159,8 @@ select.pill{appearance:none;background:#fff;color:var(--blue-d);border-color:#ff
 .stop.passed .st-name,.stop.passed .sch{color:#777}
 .stop .term{font-size:15.5px;color:#222}
 .stop .term-sub{font-size:15px;color:#555;margin-top:5px;letter-spacing:1px}
-.marker-tip{position:absolute;left:132px;top:34px;z-index:5;background:#178a3c;color:#fff;font-size:15.5px;line-height:1.3;padding:9px 13px;border-radius:3px;max-width:min(260px,calc(100% - 146px));box-shadow:0 2px 7px rgba(0,0,0,.28);pointer-events:none}
-.marker-tip::before{content:"";position:absolute;left:-8px;top:16px;border:5px solid transparent;border-right:9px solid #178a3c;border-left:0}
+.marker-tip{position:absolute;left:142px;top:34px;z-index:5;background:#e2f2e4;color:#1c1e21;font-size:15.5px;line-height:1.3;padding:9px 13px;border-radius:3px;max-width:min(260px,calc(100% - 146px));box-shadow:0 2px 7px rgba(0,0,0,.28);pointer-events:none}
+.marker-tip::before{content:"";position:absolute;left:-8px;top:16px;border:5px solid transparent;border-right:9px solid #e2f2e4;border-left:0}
 .find-way{font-size:14.5px;color:#333;margin-top:10px;white-space:nowrap}
 .stop.first.current{padding-bottom:88px}
 .stop.first.current .marker-tip{top:auto;bottom:16px}
@@ -177,6 +177,79 @@ select.pill{appearance:none;background:#fff;color:var(--blue-d);border-color:#ff
 .refreshbtn{appearance:none;border:0;background:var(--blue);color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;flex:0 0 58px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
 .refreshbtn svg{width:27px;height:27px}
 .refreshbtn.spinning svg{animation:sp .7s linear infinite}
+
+/* explore card */
+.explore-card{background:#fdeef4;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.16);padding:20px 18px;display:flex;align-items:center;gap:10px;cursor:pointer;overflow:hidden;min-height:118px}
+.explore-card .ex-small{font-size:16px;color:#333}
+.explore-card .ex-big{font-size:32px;font-weight:700;margin-top:4px}
+.explore-card .ex-art{margin-left:auto;flex:0 0 128px}
+.explore-card .ex-art svg{width:128px;height:92px;display:block}
+/* inside train card */
+.inside-wrap{position:fixed;left:0;right:0;bottom:96px;z-index:59;max-width:430px;margin:0 auto;padding:0 12px;display:flex;align-items:flex-end;gap:10px;pointer-events:none}
+.inside-wrap>*{pointer-events:auto}
+.map-col{display:flex;flex-direction:column;align-items:flex-start;gap:8px;flex:0 0 58px;position:relative}
+.map-bubble{position:absolute;bottom:70px;left:0;background:#eef3fb;color:#222;font-size:14.5px;padding:10px 14px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.18);white-space:nowrap}
+.map-bubble::after{content:"";position:absolute;left:26px;bottom:-7px;border:5px solid transparent;border-top:8px solid #eef3fb;border-bottom:0}
+.map-btn{width:58px;height:58px;border-radius:14px;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.22);display:grid;place-items:center}
+.map-btn svg{width:34px;height:34px}
+.inside-card{flex:1;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(0,0,0,.25);padding:14px 13px;min-width:0}
+.inside-top{display:flex;align-items:center;gap:7px}
+.inside-top .q{font-size:16.5px;white-space:nowrap;font-weight:500;flex:1;min-width:0}
+.inside-top .chev{color:#555;font-size:22px}
+.inside-sub{color:#333;font-size:13.5px;white-space:nowrap;margin-top:8px}
+.switch{position:relative;width:52px;height:32px;flex:0 0 52px}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.switch .track{position:absolute;inset:0;background:#5a5a5a;border-radius:999px;transition:background .2s}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.switch input:checked + .track{background:var(--green)}
+.switch input:checked + .track::after{left:23px}
+.switch-label{font-size:15px}
+/* status sheet */
+.statusbar{flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 16px;border-radius:18px 18px 0 0}
+.sheet-handle{width:52px;height:5px;border-radius:3px;background:#9db8d2;margin:2px auto 10px;cursor:pointer}
+.sheet-head{display:flex;align-items:center;gap:14px;cursor:pointer}
+.sheet-body{display:none;margin-top:14px}
+.statusbar.open .sheet-body{display:block}
+.sheet-card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.prog{padding:16px 18px 14px;border-bottom:1px solid var(--line)}
+.prog-names{display:flex;justify-content:space-between;gap:14px;font-size:17px}
+.prog-names span:last-child{text-align:right}
+.prog-bar{position:relative;height:5px;background:#d9d9d9;border-radius:3px;margin:16px 4px 4px}
+.prog-fill{position:absolute;left:0;top:0;bottom:0;background:#2e9e4f;border-radius:3px}
+.prog-dot{position:absolute;top:50%;width:15px;height:15px;border-radius:50%;background:#2e9e4f;transform:translate(-50%,-50%)}
+.prog-dot.end{background:#cfcfcf}
+.prog-dot.cur{background:#fff;border:4px solid #2e9e4f;width:17px;height:17px}
+.sheet-cols{display:grid;grid-template-columns:1fr 1fr;text-align:center}
+.sheet-cols>div{padding:16px 10px 18px}
+.sheet-cols>div:first-child{border-right:1px solid var(--line)}
+.sheet-cols .k{font-size:16.5px}
+.sheet-cols .v{font-size:18px;margin-top:14px}
+.sheet-cols .t{font-size:17px;margin-top:12px}
+.delay-bar{background:#b71c1c;color:#fff;text-align:center;font-size:16.5px;padding:17px 14px}
+.delay-bar.ok{background:#1e7d32}
+.sheet-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.sheet-actions button{appearance:none;border:0;background:var(--blue);color:#fff;border-radius:999px;padding:16px 10px;font-size:17px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:9px}
+.sheet-actions svg{width:20px;height:20px}
+
+
+/* chooser dialogs */
+.filterbar button{flex:1;font-size:14.5px;min-width:0;appearance:none;border:0;background:var(--blue-dd);color:#fff;font:inherit;font-size:15px;font-weight:500;padding:12px 30px 12px 16px;border-radius:999px;position:relative;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.filterbar button::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2.2px solid #fff;border-bottom:2.2px solid #fff;transform:translateY(-70%) rotate(45deg)}
+#dateBtn{flex:1}#classBtn{flex:1.45}#sortBtn{flex:.95}
+.dialog-overlay{position:fixed;inset:0;z-index:120;background:rgba(4,32,54,.55);display:flex;align-items:center;justify-content:center;padding:22px 26px}
+.dialog-card{background:#f7f7f7;width:min(378px,100%);max-height:92dvh;display:flex;flex-direction:column;border-radius:8px;overflow:hidden;box-shadow:0 10px 34px rgba(0,0,0,.4)}
+.dialog-head{background:var(--blue);color:#fff;text-align:center;font-size:17.5px;padding:19px 22px;line-height:1.45}
+.dialog-body{overflow:auto;padding:8px 0}
+.dialog-opt{display:flex;align-items:center;gap:20px;width:100%;appearance:none;border:0;background:none;text-align:left;padding:15px 26px;font-size:17.5px;color:#1c1e21;cursor:pointer}
+.dialog-opt:active{background:#eaf2fa}
+.radio{width:26px;height:26px;flex:0 0 26px;border:2.4px solid #777;border-radius:50%;display:grid;place-items:center}
+.dialog-opt.sel .radio{border-color:#0277bd}
+.dialog-opt.sel .radio::after{content:"";width:14px;height:14px;border-radius:50%;background:#0277bd}
+.dialog-cal{padding:4px 26px 18px 72px;display:flex;gap:10px;align-items:center}
+.dialog-cal input{flex:1;min-width:0;border:1px solid #c9cfcb;border-radius:8px;padding:11px;font-size:16px;background:#fff}
+.dialog-cal button{appearance:none;border:0;background:var(--blue);color:#fff;border-radius:8px;padding:12px 18px;font-size:15.5px;font-weight:600}
+.dialog-cancel{appearance:none;border:0;border-top:1px solid #d5d8d6;background:#f7f7f7;padding:19px;font-size:17px;color:#1c1e21;cursor:pointer}
+
 /* ---------- station view ---------- */
 .station-pill{flex:1;display:flex;align-items:center;background:var(--blue-dd);border-radius:999px;padding:0 8px 0 20px;min-width:0;position:relative}
 .station-pill input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font-size:19px;padding:13px 4px}
@@ -270,6 +343,11 @@ h3.sec{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:upperca
 <button class="green-search" id="stationBtn" aria-label="Show station board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></button></div>
 </div>
 
+
+<div class="explore-card" id="exploreCard" role="button" tabindex="0" aria-label="Explore Assam stations">
+<div><div class="ex-small">Explore</div><div class="ex-big">Assam</div></div>
+<div class="ex-art"><svg viewBox="0 0 128 92" aria-hidden="true"><path d="M8 78 L52 40 L86 58 L122 26 L122 84 L8 84 Z" fill="#f8c8dc"/><path d="M8 78 L52 40 L86 58 L122 26" fill="none" stroke="#e58bb4" stroke-width="3" stroke-dasharray="6 5"/><path d="M17 84c0-20 5-38 13-38s13 18 13 38z" fill="#e84a6f"/><circle cx="30" cy="38" r="11" fill="#f2b28c"/><path d="M19 38a11 11 0 0 1 22 0l-4-1a8 8 0 0 0-14 0z" fill="#222"/><path d="M24 84h13l3 0H21z" fill="#222"/><path d="M92 8c8 0 14 6 14 14 0 10-14 24-14 24S78 32 78 22c0-8 6-14 14-14z" fill="#e53935"/><circle cx="92" cy="22" r="5.5" fill="#fff"/><circle cx="112" cy="52" r="7" fill="#2e9e4f"/><rect x="110" y="56" width="4" height="10" fill="#7a4a3a"/><rect x="58" y="66" width="30" height="12" rx="4" fill="#1565c0"/><rect x="64" y="58" width="17" height="10" rx="3" fill="#42a5f5"/><circle cx="66" cy="79" r="4" fill="#222"/><circle cx="81" cy="79" r="4" fill="#222"/></svg></div>
+</div>
 <div class="card history-card">
 <h2>SEARCH HISTORY</h2>
 <div id="historyList"></div>
@@ -291,9 +369,12 @@ h3.sec{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:upperca
 <button class="iconbtn" data-menu aria-label="More options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
 </header>
 <div class="filterbar">
-<select id="filterDates" aria-label="Dates filter"><option value="all">All Dates</option><option value="running">Running on date</option></select>
-<select id="filterClass" aria-label="Class filter"><option value="">All Classes</option><option value="GS">General</option><option value="SL">SL - Sleeper</option><option value="3A">3AC</option><option value="2A">2AC</option><option value="1A">1AC</option><option value="CC">CC - Chair Car</option><option value="EC">EC - Exec Chair</option><option value="3E">3E - AC 3 Economy</option><option value="2S">2S - Second Sitting</option><option value="FC">FC - First Class</option><option value="EV">EV - Vistadome</option></select>
-<select id="filterSort" aria-label="Sort by"><option value="dep">Sort by</option><option value="dep">Departure time</option><option value="arr">Arrival time</option><option value="dur">Duration</option></select>
+<button type="button" id="dateBtn">All Dates</button>
+<button type="button" id="classBtn">All Classes</button>
+<button type="button" id="sortBtn">Sort by</button>
+<select id="filterDates" class="hidden" aria-hidden="true" tabindex="-1"><option value="all">All Dates</option><option value="running">Running on date</option></select>
+<select id="filterClass" class="hidden" aria-hidden="true" tabindex="-1"><option value="">All Classes</option><option value="GS">GN - Unreserved</option><option value="SL">SL - Sleeper</option><option value="3A">3A - AC 3-Tier</option><option value="3E">3E - AC 3-Tier Economy</option><option value="2A">2A - AC 2-Tier</option><option value="1A">1A - First Class AC</option><option value="CC">CC - AC Chair Car</option><option value="EC">EC - Executive Chair Car</option><option value="EA">EA - Executive Anubhuti</option><option value="VS">VS - Vistadome (Non-AC)</option><option value="EV">EV - Vistadome</option><option value="2S">2S - Second Sitting</option><option value="FC">FC - First Class</option></select>
+<select id="filterSort" class="hidden" aria-hidden="true" tabindex="-1"><option value="dep">Departure time</option><option value="arr">Arrival time</option><option value="dur">Duration</option><option value="num">Train number</option><option value="name">Train name</option></select>
 </div>
 <div class="route-strip" id="routeStrip"></div>
 <div id="routeResults"></div>
@@ -317,9 +398,21 @@ h3.sec{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:upperca
 <div id="coachPanel" class="coach-panel hidden"></div>
 <div class="blackbar"><span>Arrival</span><span class="c" id="detailDayLabel"></span><span class="r">Departure</span></div>
 <div id="detailBody" class="timeline"></div>
-<div class="statusbar">
+<div class="inside-wrap hidden" id="insideWrap">
+<div class="map-col"><div class="map-bubble" id="mapBubble">View your journey in Map</div>
+<button class="map-btn" id="mapBtn" aria-label="View journey in map"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44S10 30.5 10 19a14 14 0 1 1 28 0c0 11.5-14 25-14 25z" fill="#ea4335"/><path d="M24 44S10 30.5 10 19a14 14 0 0 1 9-13.2V44z" fill="#fbbc04" opacity=".85"/><circle cx="24" cy="19" r="6" fill="#fff"/><circle cx="24" cy="19" r="3.4" fill="#4285f4"/></svg></button></div>
+<div class="inside-card"><div class="inside-top"><span class="q">Inside this train?</span>
+<label class="switch"><input type="checkbox" id="insideToggle" aria-label="Inside this train"><span class="track"></span></label>
+<span class="switch-label" id="insideLabel">No</span><span class="chev">›</span></div>
+<div class="inside-sub">Receive faster train updates</div></div>
+</div>
+<div class="statusbar" id="statusBar">
+<div class="sheet-handle" id="sheetHandle"></div>
+<div class="sheet-head" id="sheetHead">
 <div class="st-main"><div class="st-title" id="statusTitle">Loading live status…</div><div class="st-sub" id="statusSub"></div></div>
 <button class="refreshbtn" id="refreshBtn" aria-label="Refresh live status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg></button>
+</div>
+<div class="sheet-body" id="sheetBody"></div>
 </div>
 </section>
 
@@ -352,6 +445,7 @@ h3.sec{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:upperca
 </div></main>
 </section>
 
+<div id="dialogOverlay" class="dialog-overlay hidden" role="dialog" aria-modal="true"><div class="dialog-card"><div class="dialog-head" id="dialogTitle"></div><div class="dialog-body" id="dialogBody"></div><button class="dialog-cancel" id="dialogCancel">Cancel</button></div></div>
 <div id="drawer" class="drawer hidden"><div class="drawer-panel">
 <h2>RailTrack</h2>
 <button data-nav="home">Home</button>
@@ -478,9 +572,10 @@ document.querySelectorAll('[data-clear]').forEach(b=>b.addEventListener('click',
 /* ---------- search history ---------- */
 const HIST_SEED=[
   {num:'55604',name:'Mairabari - Guwahati Kolongpar Passenger',route:'JID - GHY'},
-  {num:'15612',name:'Silchar - Rangiya Express',route:'JID - GHY'},
+  {num:'15610',name:'Guwahati Express',route:'JID - GHY'},
   {num:'75730',name:'Silghat Town - Guwahati DEMU',route:'JID - GHY'},
-  {num:'15669',name:'Nagaland Express',route:'GHY - JID'}
+  {num:'55606',name:'Shokhuvi - Guwahati Passenger',route:'JID - GHY'},
+  {num:'15612',name:'Silchar - Rangiya Express',route:'JID - GHY'}
 ];
 let historyList;
 try{historyList=JSON.parse(localStorage.getItem('rt-history')||'null')||HIST_SEED}catch(e){historyList=HIST_SEED}
@@ -494,7 +589,7 @@ function addHistory(num,name,route){
   renderHistory();
 }
 renderHistory();
-$('historyList').addEventListener('click',e=>{const it=e.target.closest('[data-train]');if(it)openTrain(it.dataset.train)});
+$('historyList').addEventListener('click',e=>{const it=e.target.closest('[data-train]');if(!it)return;const h=historyList.find(x=>x.num===it.dataset.train);const m=h&&String(h.route||'').match(/([A-Z]{2,5})\s*-\s*([A-Z]{2,5})/);openTrain(it.dataset.train,undefined,m?{from:m[1],to:m[2]}:null)});
 
 /* ---------- train search ---------- */
 function trainItems(list){
@@ -637,10 +732,12 @@ const classLabel=c=>(CLASS_DEFS.find(d=>d[0]===c)||[c,c])[1];
 let selectedClass='';
 try{selectedClass=localStorage.getItem('rt-class')||''}catch(e){}
 if(!CLASS_DEFS.some(d=>d[0]===selectedClass))selectedClass='';
+const CLASS_CHOICES=[['','All Classes'],['GS','GN - Unreserved'],['SL','SL - Sleeper'],['3A','3A - AC 3-Tier'],['3E','3E - AC 3-Tier Economy'],['2A','2A - AC 2-Tier'],['1A','1A - First Class AC'],['CC','CC - AC Chair Car'],['EC','EC - Executive Chair Car'],['EA','EA - Executive Anubhuti'],['VS','VS - Vistadome (Non-AC)'],['EV','EV - Vistadome'],['2S','2S - Second Sitting'],['FC','FC - First Class']];
 function setSelectedClass(c){
   selectedClass=c||'';
   try{localStorage.setItem('rt-class',selectedClass)}catch(e){}
   const f=$('filterClass');if(f)f.value=selectedClass;
+  const b=$('classBtn');if(b)b.textContent=(CLASS_CHOICES.find(x=>x[0]===selectedClass)||CLASS_CHOICES[0])[1];
 }
 function classesOfTrain(t){
   if(!t)return [];
@@ -709,6 +806,8 @@ function renderRouteResults(){
   const durMin=t=>{const m=String(t.duration||'').match(/(?:(\d+)h)?\s*(?:(\d+)m)?/);return m?((+m[1]||0)*60+(+m[2]||0)):9999};
   list.sort((a,b)=>sort==='arr'?(mins(a.arr_time)??9999)-(mins(b.arr_time)??9999)
     :sort==='dur'?durMin(a)-durMin(b)
+    :sort==='num'?String(a.number).localeCompare(String(b.number),undefined,{numeric:true})
+    :sort==='name'?cleanTrainName(a.name).localeCompare(cleanTrainName(b.name))
     :(mins(a.dep_time)??9999)-(mins(b.dep_time)??9999));
   const row=t=>{
     const grey=!t._runs;
@@ -717,7 +816,6 @@ function renderRouteResults(){
       <div class="rr-top"><span class="code-chip${grey?' grey':''}">${esc(t.number)}</span>
       <span class="rr-times"><b>${esc(fmt12(t.dep_time))}</b> <span class="dur">— ${esc(fmtDur(t.duration))} —</span> <b>${esc(fmt12(t.arr_time))}</b></span></div>
       <div class="rr-bottom"><span class="rr-name">${esc(cleanTrainName(t.name))}</span>${daysHtml(t)}</div>
-      ${classes.length?`<div class="cls-row">${classChipsHtml(classes)}</div>`:''}
       ${grey?`<div class="rr-note">Not running ${date===today()?'today':'on '+esc(date)}</div>`:''}
     </div>`;
   };
@@ -729,11 +827,68 @@ function renderRouteResults(){
 ['filterDates','filterSort'].forEach(id=>$(id).addEventListener('change',renderRouteResults));
 $('filterClass').value=selectedClass;
 $('filterClass').addEventListener('change',()=>{setSelectedClass($('filterClass').value);renderRouteResults()});
+/* chooser dialogs */
+let dateChoice='all';
+function openDialog(title,options,current,onPick,extraHtml){
+  $('dialogTitle').textContent=title;
+  $('dialogBody').innerHTML=options.map(([v,label])=>
+    `<button type="button" class="dialog-opt${v===current?' sel':''}" data-val="${esc(v)}"><span class="radio"></span><span>${esc(label)}</span></button>`).join('')
+    +(extraHtml||'');
+  $('dialogOverlay').classList.remove('hidden');
+  $('dialogBody').querySelectorAll('.dialog-opt').forEach(b=>b.addEventListener('click',()=>{
+    if(onPick(b.dataset.val)!==false)closeDialog();
+  }));
+}
+function closeDialog(){$('dialogOverlay').classList.add('hidden')}
+$('dialogCancel').addEventListener('click',closeDialog);
+$('dialogOverlay').addEventListener('click',e=>{if(e.target.id==='dialogOverlay')closeDialog()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDialog()});
+setSelectedClass(selectedClass);
+$('classBtn').addEventListener('click',()=>{
+  openDialog('Choose class',CLASS_CHOICES,selectedClass,v=>{
+    setSelectedClass(v);renderRouteResults();
+  });
+});
+const SORT_CHOICES=[['dep','Departure time'],['arr','Arrival time'],['dur','Duration'],['num','Train number'],['name','Train name']];
+$('sortBtn').addEventListener('click',()=>{
+  openDialog('Sort by',SORT_CHOICES,$('filterSort').value,v=>{
+    $('filterSort').value=v;renderRouteResults();
+  });
+});
+function applyDateChoice(choice,dateStr,label){
+  dateChoice=choice;
+  $('dateBtn').textContent=label;
+  $('routeDate').value=dateStr;
+  $('filterDates').value=choice==='all'?'all':'running';
+  $('routeBtn').click();
+}
+$('dateBtn').addEventListener('click',()=>{
+  const fromName=(routeState&&routeState.from.name)||$('fromQ').value||'station';
+  openDialog('Choose the date when the train starts from '+fromName,
+    [['all','All Dates'],['today','Today'],['tomorrow','Tomorrow'],['calendar','Choose from Calendar']],
+    dateChoice,v=>{
+      if(v==='all')applyDateChoice('all',today(),'All Dates');
+      else if(v==='today')applyDateChoice('today',today(),'Today');
+      else if(v==='tomorrow')applyDateChoice('tomorrow',datePlus(1),'Tomorrow');
+      else{
+        document.querySelectorAll('.dialog-opt').forEach(b=>b.classList.toggle('sel',b.dataset.val==='calendar'));
+        const cal=$('dialogCal');if(cal){cal.classList.remove('hidden');$('dialogCalInput').focus()}
+        return false;
+      }
+    },
+    `<div class="dialog-cal hidden" id="dialogCal"><input type="date" id="dialogCalInput" value="${esc($('routeDate').value||today())}" aria-label="Choose date"><button type="button" id="dialogCalOk">OK</button></div>`);
+  const ok=$('dialogCalOk');
+  if(ok)ok.addEventListener('click',()=>{
+    const val=$('dialogCalInput').value;if(!val)return;
+    const label=new Date(val+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+    closeDialog();applyDateChoice('calendar',val,label);
+  });
+});
 $('routeResults').addEventListener('click',e=>{
   if(e.target.closest('a'))return;
   const chip=e.target.closest('[data-cls]');
   if(chip){setSelectedClass(chip.dataset.cls===selectedClass?'':chip.dataset.cls);renderRouteResults();return}
-  const it=e.target.closest('[data-train]');if(it)openTrain(it.dataset.train)
+  const it=e.target.closest('[data-train]');if(it)openTrain(it.dataset.train,undefined,routeState?{from:routeState.from.code,to:routeState.to.code}:null)
 });
 $('resultsShare').addEventListener('click',()=>{
   if(routeState)shareText('RailTrack trains',`Trains ${routeState.from.code} to ${routeState.to.code} on ${routeState.date}`);
@@ -844,16 +999,17 @@ async function fetchLive(num,liveDate){
     return normalizeLive(await post('/api/v1/train/live/status',{train_number:String(num),date:liveDate,provider:'wimt'}));
   }catch(e){return null}
 }
-async function openTrain(num,dayOffset){
+async function openTrain(num,dayOffset,seg){
   const offset=dayOffset!==undefined?dayOffset:parseInt($('detailDay').value||'0',10);
-  detailState={num:String(num),offset,classes:classesByTrain[String(num)]||[]};
+  detailState={num:String(num),offset,seg:seg||(detailState&&detailState.num===String(num)?detailState.seg:null),classes:classesByTrain[String(num)]||[]};
+  $('statusBar').classList.remove('open');$('insideWrap').classList.add('hidden');
   renderDetailClasses();
   clearInterval(detailTick);
   showView('detail');
   $('detailTitle').textContent=String(num);
   $('coachPanel').classList.add('hidden');
   const d=new Date();d.setDate(d.getDate()+offset);
-  $('detailDayLabel').textContent='Day 1 - '+d.toLocaleDateString('en-IN',{month:'short',day:'numeric'})+', '+d.toLocaleDateString('en-IN',{weekday:'short'});
+  $('detailDayLabel').textContent='Day 1 - '+d.toLocaleDateString('en-US',{month:'short'})+' '+d.getDate()+', '+d.toLocaleDateString('en-US',{weekday:'short'});
   $('statusTitle').textContent='Loading live status…';$('statusTitle').className='st-title';
   $('statusSub').textContent='';
   loading($('detailBody'));
@@ -872,7 +1028,8 @@ async function openTrain(num,dayOffset){
     liveRows.forEach(r=>{liveByCode[r.code]=r});
     const showLive=!!(lv&&lv.running);
     const name=cleanTrainName(s.train_name)||'Train '+num;
-    $('detailTitle').textContent=`${s.train_number||num} - ${name} (${s.from_stn||''}-${s.to_stn||''})`;
+    const segCodes=(detailState.seg&&detailState.seg.from&&detailState.seg.to)?detailState.seg:{from:s.from_stn,to:s.to_stn};
+    $('detailTitle').textContent=`${s.train_number||num} - ${name} (${segCodes.from||''}-${segCodes.to||''})`;
     detailState.name=name;detailState.from=s.from_stn;detailState.to=s.to_stn;
     detailState.type=s.type;
     detailState.rake=s.rake||rakeByTrain[num]||'';
@@ -903,13 +1060,13 @@ async function openTrain(num,dayOffset){
     const curRow=curStop?liveByCode[String(curStop.code).toUpperCase()]:null;
     const curName=curStop?(curStop.name||curStop.code):(lv?lv.curName:'');
     const curDeparted=!!(lv&&(lv.departed||(curRow&&curRow.departed)));
-    const statusWord=curDeparted?'Departed':'Arrived';
+    const statusWord=curDeparted?'Departed':'At';
     let lastDay=null,html='';
     stops.forEach((st,i)=>{
       const day=st.day??1;
       if(lastDay!==null&&day!==lastDay){
         const dd=new Date();dd.setDate(dd.getDate()+offset+(day-1));
-        html+=`<div class="day-sep">Day ${day} - ${dd.toLocaleDateString('en-IN',{month:'short',day:'numeric'})}, ${dd.toLocaleDateString('en-IN',{weekday:'short'})}</div>`;
+        html+=`<div class="day-sep">Day ${day} - ${dd.toLocaleDateString('en-US',{month:'short'})} ${dd.getDate()}, ${dd.toLocaleDateString('en-US',{weekday:'short'})}</div>`;
       }
       lastDay=day;
       const r=liveByCode[String(st.code).toUpperCase()];
@@ -942,10 +1099,51 @@ async function openTrain(num,dayOffset){
       </div>`;
     });
     $('detailBody').innerHTML=html||'<div class="msg">Schedule not available.</div>';
+
+    /* bottom sheet + inside card */
+    detailState.sheet=null;
+    if(showLive&&curStop){
+      const origin=stops[0],dest=stops[stops.length-1];
+      const totalKm=Number(dest.distance_km)||0,curKm=Number(curStop.distance_km)||0;
+      const pct=totalKm>0?Math.min(100,Math.max(0,curKm/totalKm*100)):0;
+      const nextStop=stops[curIdx+1]||null;
+      const segTo=(detailState.seg&&detailState.seg.to)||'';
+      let reachStop=null;
+      if(segTo){for(let i=curIdx;i<stops.length;i++){if(String(stops[i].code).toUpperCase()===segTo){reachStop=stops[i];break}}}
+      if(!reachStop)reachStop=dest;
+      const stopInfo=st=>{
+        if(!st)return{v:'—',t:''};
+        const r=liveByCode[String(st.code).toUpperCase()];
+        const exp=(r&&(r.expArr||addMins(st.arr_time,r.dArr)))||st.arr_time||'';
+        const km=Math.max(0,Math.round((Number(st.distance_km)||0)-curKm));
+        return{v:st.name||st.code,t:km+'km - '+fmt12(exp)};
+      };
+      const ns=stopInfo(nextStop),rs=stopInfo(reachStop);
+      const delay=(curRow?(curRow.dDep??curRow.dArr):null)??lv.delay??0;
+      const delayBar=delay>0
+        ?`<div class="delay-bar">Delayed by ${Math.floor(delay/60)?Math.floor(delay/60)+(Math.floor(delay/60)===1?' hour ':' hours '):''}${delay%60?delay%60+(delay%60===1?' minute':' minutes'):''} at ${esc(curName)}</div>`
+        :`<div class="delay-bar ok">On time at ${esc(curName)}</div>`;
+      $('sheetBody').innerHTML=`<div class="sheet-card">
+        <div class="prog"><div class="prog-names"><span>${esc(origin.name||origin.code)}</span><span>${esc(dest.name||dest.code)}</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div><span class="prog-dot" style="left:0"></span><span class="prog-dot cur" style="left:${pct}%"></span><span class="prog-dot end" style="left:100%"></span></div></div>
+        <div class="sheet-cols"><div><div class="k">Next Stop</div><div class="v">${esc(ns.v)}</div><div class="t">${esc(ns.t)}</div></div>
+        <div><div class="k">To Reach</div><div class="v">${esc(rs.v)}</div><div class="t">${esc(rs.t)}</div></div></div>
+        ${delayBar}</div>
+        <div class="sheet-actions"><button id="feedbackBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Feedback</button>
+        <button id="sheetShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.8 6.8-4M8.4 13.2l6.8 4"/></svg>Share</button></div>`;
+      detailState.sheet={origin,dest};
+      $('insideWrap').classList.remove('hidden');
+      const fb=$('feedbackBtn'),sh=$('sheetShare');
+      if(fb)fb.addEventListener('click',()=>{const m=prompt('Feedback for this train status');if(m)toast('Thanks, feedback noted')});
+      if(sh)sh.addEventListener('click',()=>shareText('RailTrack train',`${detailState.num} ${detailState.name||''} live status`));
+    }else{
+      $('sheetBody').innerHTML='';
+      $('insideWrap').classList.add('hidden');
+    }
     /* status bar */
     const title=$('statusTitle'),sub=$('statusSub');
     if(showLive&&curName){
-      title.textContent=statusWord+' '+curName;
+      title.textContent=(curDeparted?'Departed ':'At ')+curName;
       title.className='st-title late';
       sub.innerHTML='<span class="rel-upd">'+esc(relUpdated(lv.updatedTs))+'</span>';
       detailTick=setInterval(()=>{
@@ -971,6 +1169,38 @@ $('refreshBtn').addEventListener('click',async()=>{
   $('refreshBtn').classList.add('spinning');
   await openTrain(detailState.num,detailState.offset);
   $('refreshBtn').classList.remove('spinning');
+});
+
+$('sheetHead').addEventListener('click',e=>{
+  if(e.target.closest('#refreshBtn'))return;
+  if($('sheetBody').innerHTML)$('statusBar').classList.toggle('open');
+});
+$('sheetHandle').addEventListener('click',()=>{
+  if($('sheetBody').innerHTML)$('statusBar').classList.toggle('open');
+});
+let insideTimer=null;
+try{$('insideToggle').checked=localStorage.getItem('rt-inside')==='1'}catch(e){}
+$('insideLabel').textContent=$('insideToggle').checked?'Yes':'No';
+$('insideToggle').addEventListener('change',()=>{
+  const on=$('insideToggle').checked;
+  $('insideLabel').textContent=on?'Yes':'No';
+  try{localStorage.setItem('rt-inside',on?'1':'0')}catch(e){}
+  clearInterval(insideTimer);
+  if(on){toast('Faster updates on, refreshing every minute');
+    insideTimer=setInterval(()=>{if(detailState&&currentView==='detail')openTrain(detailState.num,detailState.offset)},60000);}
+  else toast('Faster updates off');
+});
+$('mapBtn').addEventListener('click',()=>{
+  $('mapBubble').classList.add('hidden');
+  const o=detailState&&detailState.sheet&&detailState.sheet.origin;
+  const d=detailState&&detailState.sheet&&detailState.sheet.dest;
+  const dest=d?encodeURIComponent((d.name||d.code)+' railway station'):'';
+  const orig=o?encodeURIComponent((o.name||o.code)+' railway station'):'';
+  window.open('https://www.google.com/maps/dir/?api=1&origin='+orig+'&destination='+dest+'&travelmode=transit','_blank','noopener');
+});
+$('exploreCard').addEventListener('click',()=>{
+  $('stationQ').value='Guwahati';$('stationQ').dataset.code='GHY';$('stationQ').dataset.name='Guwahati';
+  syncAllChips();$('stationBtn').click();
 });
 $('detailShare').addEventListener('click',()=>{
   if(detailState)shareText('RailTrack train',`${detailState.num} ${detailState.name||''} live status`);

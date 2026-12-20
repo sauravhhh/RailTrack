@@ -279,6 +279,25 @@ h3.sec{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:upperca
 .pill-status{font-weight:700;font-size:13px}.pill-status.ok{color:var(--green-d)}.pill-status.amber{color:#e65100}.pill-status.late{color:var(--red)}
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:100;background:#222;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.35);max-width:min(400px,90vw);text-align:center}
 @media(max-width:420px){.stop{grid-template-columns:74px 30px 1fr 74px}.stop .sch,.stop .exp{font-size:14px}.rr-times{font-size:16px}.route-strip{font-size:15px;gap:12px}}
+/* fine-tune polish */
+.card,.explore-card{box-shadow:0 1px 3px rgba(16,42,67,.13),0 4px 14px rgba(16,42,67,.06)}
+.findbtn{min-height:52px;letter-spacing:.2px;box-shadow:0 2px 6px rgba(15,110,47,.25)}
+.findbtn:active{transform:translateY(1px)}
+.clearbtn{width:40px;height:40px;flex-basis:40px;border-radius:50%}
+.clearbtn:active{background:#eef2f5}
+.iconbtn{min-width:44px;min-height:44px}
+.station-row input,.search-row input{min-height:44px}
+.hist-row,.item{min-height:56px}
+.cls-chip{min-height:32px;padding:6px 12px}
+.pill{min-height:42px}
+.msg{line-height:1.5;padding:24px 18px}
+.ac-item{min-height:48px}
+.bottombar{padding-bottom:env(safe-area-inset-bottom)}
+.statusbar{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.rr-name,.stn-name,.hist-name{overflow-wrap:anywhere}
+.explore-card .ex-big{letter-spacing:-.5px;line-height:1.05}
+@media(max-width:380px){.home-main{padding:12px 12px 84px;gap:12px}.card{padding:14px}.station-row input,.search-row input{font-size:17px}.code-chip{min-width:40px;padding:3px 6px}.explore-card{padding:16px 14px;min-height:104px}.explore-card .ex-big{font-size:27px}.explore-card .ex-art{flex-basis:104px}.explore-card .ex-art svg{width:104px;height:75px}.hist-num{flex-basis:48px}.hist-route{font-size:14px}.stn-times{gap:16px;font-size:16px}.blackbar.station-bar{gap:18px}.filterbar{gap:7px;padding-left:10px;padding-right:10px}.filterbar button{padding-left:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -435,7 +454,7 @@ h3.sec{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:upperca
 const API='https://lokox.devh.in';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const cleanTrainName=n=>String(n??'').replace(/\s*[-\u2013\u2014]?\s*\bvia\b.*$/i,'').replace(/[\s\-\u2013\u2014,]+$/,'').trim();
+const cleanTrainName=n=>String(n??'').replace(/\s*[(\\[{\-\u2013\u2014]?\s*\bvia\b.*$/i,'').replace(/[\s\-\u2013\u2014,(\[{]+$/,'').trim();
 const today=()=>new Date().toLocaleDateString('en-CA');
 const datePlus=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};
 $('routeDate').value=today();
@@ -576,11 +595,14 @@ const searchTrains=debounce(async q=>{
   loading(box);
   try{
     const data=await api('/api/v1/search/train?q='+encodeURIComponent(q.trim()));
-    const list=Array.isArray(data)?data:(data.trains||data.results||[]);
+    let list=Array.isArray(data)?data:(data.trains||data.results||[]);
+    const numQ=(q.trim().match(/\d{4,5}/)||[])[0];
+    if(numQ)list=list.filter(t=>String(t.number||Object.keys(t)[0])===numQ);
     box.innerHTML=list.length?trainItems(list.slice(0,15)):'<div class="msg">No trains found for “'+esc(q)+'”. Check the number or spelling.</div>';
   }catch(e){
     const ql=q.trim().toLowerCase();
-    const list=OFF_TRAINS.filter(([n,name])=>n.includes(ql)||name.toLowerCase().includes(ql)).map(([number,name])=>({number,name}));
+    const numQ=(ql.match(/\d{4,5}/)||[])[0];
+    const list=OFF_TRAINS.filter(([n,name])=>numQ?n===numQ:name.toLowerCase().includes(ql)).map(([number,name])=>({number,name}));
     box.innerHTML=(list.length?'<div class="msg plain">Offline results (live search unreachable)</div>'+trainItems(list):'<div class="msg err">Live search unreachable and no offline match. Check your connection and try again.</div>');
   }
 });

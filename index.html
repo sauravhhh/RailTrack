@@ -602,11 +602,13 @@ function localTrainMatches(q){
   return NE_TRAINS.map(t=>[rank(t),t]).filter(([r])=>r<9).sort((a,b)=>a[0]-b[0]||a[1][0].localeCompare(b[1][0])).slice(0,15).map(([, [number,name]])=>({number,name}));
 }
 const searchTrains=debounce(async q=>{
-  const box=$('trainResults');
+  const box=$('trainResults'),input=$('trainQ');
   if(q.trim().length<2){box.innerHTML='<div class="msg">Type at least 2 characters.</div>';return}
+  const selected=input.dataset.num&&input.dataset.name&&cleanTrainName(q).toLowerCase()===cleanTrainName(input.dataset.name).toLowerCase()&&$('trainChip').textContent.trim()===input.dataset.num;
+  if(selected){box.innerHTML=trainItems([{number:input.dataset.num,name:cleanTrainName(input.dataset.name)}]);return}
   const local=localTrainMatches(q);
-  if(local.length)box.innerHTML=trainItems(local);
-  else loading(box);
+  if(local.length){box.innerHTML=trainItems(local);return}
+  loading(box);
   try{
     const data=await api('/api/v1/search/train?q='+encodeURIComponent(q.trim()),{timeoutMs:8000});
     let list=Array.isArray(data)?data:(data.trains||data.results||[]);

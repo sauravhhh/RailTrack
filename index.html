@@ -464,21 +464,22 @@ function toast(msg){const t=$('toast');t.textContent=msg;t.classList.remove('hid
 /* Assam stations embedded for instant autocomplete (name+code, works offline) */
 const ASSAM_STATIONS="GHY|Guwahati;KYQ|Kamakhya Jn;NGC|New Guwahati;AZA|Azara;AGT|Agthori;CGS|Changsari;AMJ|Amin Gaon;NNGE|Narangi;PHI|Panikhaiti;TKC|Thakurkuchi;DGU|Digaru;TTLA|Tetelia;KKET|Kamrup Khetri;JID|Jagi Road;AJRE|Aujari;DML|Dharamtul;CPK|Chaparmukh Jn;RAHA|Raha;NGAN|Nagaon;HBN|Haibargaon;PUQ|Puranigudam;SMGR|Samaguri;AONI|Amoni;SCE|Senchoa Jn;DIU|Dhing;DBZ|Dhing Bazar;MBO|Mairabari;BEE|Bebejia;BTDR|Batadrowa Road;JKB|Jakhalabandha;SLON|Salona;SHTT|Silghat Town;KWM|Kampur;PUY|Phulaguri;HJI|Hojai;JMK|Jamunamukh;JGJN|Jugijan;LKA|Lanka;HWX|Habaipur;LMG|Lumding Jn;LCT|Langcholiet;DHRY|Dhalpukhuri;BRLF|Bar Langfer;MUPA|Mupa;NLN|Nailalung;DPU|Diphu;KHKT|Khotkhoti;BXJ|Bokajan;NJN|Naojan;CJA|Chongajan;SZR|Sarupathar;BRHU|Barahu;BXP|Barpathar;FKG|Furkating Jn;GLGT|Golaghat;KXL|Kamarbandha Ali;KUTI|Khumtai;NMGY|Numaligarh;MXN|Mariani Jn;NCH|Nakachari;TTB|Titabar;KQY|Kharikatia;CMA|Cinnamara;JTTN|Jorhat Town;RWH|Rowriah;BLPR|Badulipar;CFG|Chakiting;LH|Lahing;AGI|Amguri;SLX|Seleng Hat;MZA|Mezenga;SLGR|Simaluguri Jn;SRTN|Sibsagar Town;NZR|Nazira;BOJ|Bhojo;SPK|Sapekhati;BFD|Borhat;LXA|Lakwa;NHK|Naharkatiya;NAM|Namrup;MRHT|Moranhat;DKM|Dikom;DBRG|Dibrugarh;DBRT|Dibrugarh Town;LHL|Lahoal;CHB|Chabua;DJG|Duliajan;BDT|Bordubi Road;NTSK|New Tinsukia Jn;TSK|Tinsukia Jn;MJN|Makum Jn;DBY|Digboi;MRG|Margherita;LEDO|Ledo;BGLI|Bargolai;PNT|Panitola;TII|Tingrai;DMC|Dhemaji;NLP|North Lakhimpur;SPTR|Silapathar;MZS|Murkongselek;HMY|Harmuti;BIZ|Bihpuria;VNE|Viswanath Charali;TZTB|Tezpur;DKGN|Dekargaon;RPAN|Rangapara North Jn;BTZ|Balimara;CGF|Charali;ULG|Udalguri;TNL|Tangla;RNY|Rangiya Jn;NLV|Nalbari;PBL|Pathsala;BPRD|Barpeta Road;SBE|Sorbhog Jn;BNGN|Bongaigaon;NBQ|New Bongaigaon Jn;BJF|Bijni;BSGN|Basugaon;KOJ|Kokrajhar;FKM|Fakiragram;GOGH|Gossaigaon Hat;AYU|Abhayapuri;JPZ|Jogighopa;GLPT|Goalpara Town;DDNI|Dudhnoi;KRNI|Krishnai;DPRA|Dhup Dhara;RGJI|Rangjuli;MRZA|Mirza;BOKO|Boko;CGON|Chaygaon;DBB|Dhubri;GUP|Gauripur;GKJ|Golakganj;AGMN|Agomani;BDYR|Bidyadabri;SPX|Sapatgram;PNVT|Pancharatna;PNB|Panbari;MONJ|Monglajhora;MTJR|Moterjhar;SCL|Silchar;ARCL|Arunachal Jn;SCA|Salchapra;KTX|Katakhal Jn;BPB|Badarpur Jn;BPG|Badarpur Ghat;PNGM|Panchgram;SQF|Sukritipur;HLX|Hilara;BHZ|Bihara;CNE|Chandranathpur;BXK|Bandarkhal;DTC|Ditokcherra;HJO|Harangajao;JTG|Jatinga;HFG|Haflong Hill;LFG|Lower Haflong;MXR|Mahur;MBG|Maibang;LGT|Langting;MGX|Mailongdisa;MYD|Manderdisa;DKE|Dihakho;LKG|Lamsakhang;MGE|Migrendisa;WDA|Wadrengdisa;HTL|Hatikhali;KQI|Kalachand;DCA|Damchara;DJA|Daotuhaja;ELL|Eraligu;BRGM|Baraigram Jn;KNBR|Kanaibazar;KTGM|Kayasthagram;APU|Anipur;DLCR|Dullabcherra;CGX|Chargola;RTBR|Ratabari;CHBN|Chandkhira Bagan;KXJ|Karimganj Jn;NLBR|Nilambazar;PTKD|Patharkandi;BXG|Bhanga;LLBR|Lalabazar;ALGP|Algapur;HKD|Hailakandi;KLCR|Katlicherra;KKGT|Kalkalighat;PKGM|Phakhoagram;RPB|Rupasibari;TRBE|Tarabari;TPK|Tipkai;MZQ|Majgaon;MUGN|Mahutgaon;JRX|Juriagaon;BBGN|Barua Bamungaon;BRNR|Baruanagar;BSI|Basbari;BF|Bagetar;BKS|Balikotia;BHGN|Bhilgaon;CKW|Chalkhoa;DGX|Dagaon;DLDE|Daldali;DMGN|Dhamalgaon;JMRA|Jamira;JMI|Jamguri;LPN|Laopani;LPTA|Longpatia;MOAR|Manipur Bagan;MOBD|Moabund;NMT|Namtiali;OTN|Oating;PKB|Patharkhola;RNGG|Rangaliting;RUP|Rupahigaon;SFR|Safrai;TGE|Thekeraguri".split(';').map(x=>x.split('|'));
 const OFF_STATIONS=[...ASSAM_STATIONS,['APDJ','Alipur Duar Jn'],['NJP','New Jalpaiguri'],['HWH','Howrah Jn'],['SDAH','Sealdah'],['NDLS','New Delhi'],['ANVT','Anand Vihar Terminal'],['DLI','Delhi Jn'],['MMCT','Mumbai Ctrl'],['CSMT','Mumbai CSMT'],['MAS','Chennai Central'],['SBC','KSR Bengaluru'],['HYB','Hyderabad Deccan'],['PNBE','Patna Jn'],['LKO','Lucknow Jn'],['CNB','Kanpur Central'],['JP','Jaipur Jn'],['ADI','Ahmedabad Jn'],['PUNE','Pune Jn'],['BBS','Bhubaneswar'],['DMV','Dimapur'],['AGTL','Agartala']];
-const OFF_TRAINS=[['12505','North East Express'],['12506','North East Express'],['15621','Kamakhya - Anand Vihar Terminal Weekly Express'],['12345','Saraighat Express'],['12346','Saraighat Express'],['15959','Kamrup Express'],['15960','Kamrup Express'],['12951','Mumbai Ctrl - New Delhi Tejas Rajdhani Express'],['12301','Howrah - New Delhi Rajdhani Express'],['12423','Dibrugarh - New Delhi Rajdhani Express'],['20504','Dibrugarh - New Delhi Rajdhani Express'],['15904','Dibrugarh - Chandigarh Express'],['15669','Nagaland Express'],['15769','Alipur Duar - Mariani InterCity Express']];
+const NE_TRAINS="04127|Guwahati CNB GHY SPL;04128|Agra Cantt. Special Fare Special;05639|Agartala - Dharmanagar Special;05640|Dharmanagar - Agartala Special;05643|Agartala - Sabroom Special;05644|Sabroom - Agartala Special;05831|Mariani - Rangiya Special;05832|Rangiya - Mariani Special;05931|Dibrugarh Special Fare Special;05932|Kolkata Special Fare Special;07046|Naharlagun Special Fare AC Special;07047|Secunderabad Special Fare AC Special;07641|Lumding - Mariani Special;07642|Mariani - Lumding Special;07643|Lumding - Mariani Special;07644|Mariani - Lumding Special;08047|Naharlagun Special Fare Special;08048|Santragachi Special Fare Special;11665|Agartala Weekly Express;11666|Rani Kamalapati Weekly Express;12047|Guwahati - North Lakhimpur Janshatabdi Express;12048|North Lakhimpur - Guwahati Jan Shatabdi Express;12067|Guwahati - Jorhat Town Jan Shatabdi Express;12068|Jorhat Town - Guwahati Jan Shatabdi Express;12087|Naharlagun - Guwahati Shatabdi Express;12088|Guwahati - Naharlagun Shatabdi Express;12345|Saraighat Express;12346|Saraighat Express;12423|Dibrugarh - New Delhi Rajdhani Express;12424|New Delhi - Dibrugarh Rajdhani Express;12501|Kolkata - Agartala Garib Rath Express;12502|Agartala - Kolkata Garib Rath Express;12503|SMVT Bengaluru - Agartala Humsafar Express;12504|Agartala - SMVT Bengaluru Humsafar Express;12505|North East Express;12506|North East Express;12509|SMVT Bengaluru - Guwahati SF Express;12510|Guwahati - SMVT Bengaluru SF Express;12517|Kolkata - Guwahati Garib Rath Express;12518|Guwahati - Kolkata Garib Rath Express;12551|SMVT Bengaluru - Kamakhya AC SF Express;12552|Kamakhya - SMVT Bengaluru AC SF Express;13125|Kolkata - Sairang Express;13126|Sairang - Kolkata Express;13173|Sealdah - Sabroom Kanchanjungha Express;13174|Sabroom - Sealdah Kanchanjungha Express;13175|Sealdah - Silchar Kanchanjungha Express;13176|Silchar - Sealdah Kanchanjungha Express;13181|Kaziranga Express;13182|Kaziranga Express;13247|Kamakhya - Ara Capital Express;13248|Ara - Kamakhya Capital Express;13281|Dibrugarh - Rajendra Nagar Terminal Express;13282|Rajendra Nagar Terminal - Dibrugarh Express;14037|Silchar - New Delhi Poorvottar Sampark Kranti Express;14038|Silchar Poorvottar Sampark Kranti Express;14619|Tripura Sundari Express;14620|Tripura Sundari Express;15077|Gomti Nagar Express;15078|Kamakhya Express;15417|Alipurduar Jn - Silghat Town Rajya Rani Express;15418|Silghat Town - Alipurduar Jn. Rajya Rani Express;15601|Dhubri - Guwahati Express;15602|Guwahati - Dhubri Express;15603|Guwahati - Ledo Intercity Express;15604|Ledo - Guwahati Intercity Express;15607|Aronai Express;15608|Aronai Express;15609|Guwahati - Sairang Express;15610|Sairang - Guwahati Express;15611|Rangiya - Silchar Express;15612|Silchar - Rangiya Express;15613|Silapathar LACHIT EXPRESS;15614|Guwahati LACHIT EXPRESS;15615|Guwahati - Silchar Express;15616|Silchar - Guwahati Express;15617|Guwahati - Dullabcherra Express;15618|Dullabcherra - Guwahati Express;15619|Gaya - Kamakhya Express;15620|Kamakhya - Gaya Express;15621|Kamakhya - Anand Vihar Terminal Weekly Express;15622|Anand Vihar Terminal - Kamakhya Weekly Express;15623|Bhagat ki Kothi - Kamakhya Express;15624|Kamakhya - Bhagat ki Kothi Express;15625|Deoghar - Agartala Weekly Express;15626|Agartala - Deoghar Weekly Express;15627|Coimbatore - Silchar Express;15628|Silchar - Coimbatore Express;15629|Nagaon Express;15630|Nagaon Express;15631|Barmer - Guwahati Express;15632|Guwahati - Barmer Express;15633|Bikaner - Guwahati Express;15634|Guwahati - Bikaner Express;15635|Okha - Guwahati Dwarka Express;15636|Guwahati - Okha Dwarka Express;15637|Agartala - Khongsang Express;15638|Khongsang - Agartala Express;15639|Puri - Kamakhya Express;15640|Kamakhya - Puri Express;15641|Barak Brahmaputra Express;15642|Barak Brahmaputra Express;15643|Puri - Kamakhya Express;15644|Kamakhya - Puri Express;15645|Charlapalli - Silchar Express;15646|Silchar - Charlapalli Express;15647|Mumbai LTT - Guwahati Express;15648|Guwahati - Mumbai LTT Express;15649|Agartala - Narangi Express;15650|Narangi - Agartala Express;15651|Lohit Express;15652|Lohit Express;15653|Guwahati - Jammu Tawi Amarnath Express;15654|Jammu Tawi - Guwahati Amarnath Express;15655|Kamakhya - Shri Mata Vaishno Devi Katra Weekly Express;15656|Shri Mata Vaishno Devi Katra - Kamakhya Weekly Express;15657|Brahmaputra Mail;15658|Brahmaputra Mail;15659|Agartala AC Express;15660|Agartala - Mumbai LTT AC Express;15661|Ranchi - Kamakhya Express;15662|Kamakhya - Ranchi Express;15663|Agartala - Silchar Express;15664|Silchar - Agartala Express;15665|BG Express;15666|BG Express;15667|Gandhidham - Kamakhya Express;15668|Kamakhya - Gandhidham Express;15669|Nagaland Express;15670|Nagaland Express;15671|Kamakhya - Rohtak Amrit Bharat Express;15672|Rohtak - Kamakhya Amrit Bharat Express;15673|Charlapalli - Kamakhya Amrit Bharat Express;15674|Kamakhya - Charlapalli Amrit Bharat Express;15675|New Jalpaiguri - Guwahati Intercity Express;15676|Guwahati - New Jalpaiguri Intercity Express;15703|New Jalpaiguri - Bongaigaon Intercity Express;15704|Bongaigaon - New Jalpaiguri Intercity Express;15753|Sifhung Express;15754|Sifhung Express;15769|Mariani InterCity Express;15770|Alipur Duar Jn. InterCity Express;15813|SPTR EXPRESS;15814|DKGN EXPRESS;15815|Guwahati - Dekargaon Intercity Express;15816|Dekargaon - Guwahati Intercity Express;15817|Donyi Polo Express;15818|Donyi Polo Express;15895|Silapathar RNY MZS EXPRESS;15896|Rangiya Jn. MZS RNY EXPRESS;15903|Dibrugarh - Chandigarh Express;15904|Chandigarh - Dibrugarh Express;15907|Tinsukia - Naharlagun Express;15908|Naharlagun - Tinsukia Express;15909|Avadh Assam Express;15910|Avadh Assam Express;15911|Tinsukia - Naharlagun Express;15912|Naharlagun - Tinsukia Express;15925|Deoghar - Dibrugarh Express;15926|Dibrugarh - Deoghar Express;15927|Rangiya - New Tinsukia Express;15928|New Tinsukia - Rangiya Express;15929|Tambaram - New Tinsukia Express;15930|New Tinsukia - Tambaram Express;15933|New Tinsukia - Amritsar Express;15934|Amritsar - New Tinsukia Express;15945|Mumbai LTT - Dibrugarh Express;15946|Dibrugarh - Mumbai LTT Express;15949|Dibrugarh - Gomti Nagar Amrit Bharat Express;15950|Gomti Nagar - Dibrugarh Amrit Bharat Express;15959|Kamrup Express;15960|Kamrup Express;15961|Kamrup Express;15962|Kamrup Express;15967|Rangiya - Ledo Express;15968|Ledo - Rangiya Express;17031|Agartala Express;17032|Charlapalli Express;19305|Dr. Ambedkar Nagar - Kamakhya Weekly Express;19306|Kamakhya - Dr. Ambedkar Nagar Weekly Express;19615|Udaipur City - Kamakhya Kavi Guru Express;19616|Kamakhya - Udaipur City Kavi Guru Express;20501|Agartala - Anand Vihar Terminal Tejas Rajdhani Express;20502|Anand Vihar Terminal - Agartala Tejas Rajdhani Express;20503|Dibrugarh - New Delhi Rajdhani Express;20504|New Delhi - Dibrugarh Rajdhani Express;20505|Dibrugarh - New Delhi Rajdhani Express;20506|New Delhi - Dibrugarh Rajdhani Express;20507|Sairang - Anand Vihar Terminal Rajdhani Express;20508|Anand Vihar Terminal - Sairang Rajdhani Express;22501|SMVT Bengaluru - New Tinsukia SF Express;22502|New Tinsukia - SMVT Bengaluru SF Express;22503|Kanniyakumari - Dibrugarh Vivek SF Express;22504|Dibrugarh - Kanniyakumari Vivek SF Express;27575|Howrah - Kamakhya Vande Bharat Sleeper Express;27576|Kamakhya - Howrah Vande Bharat Sleeper Express;55601|Guwahati - Lumding Passenger;55602|Lumding - Guwahati Passenger;55603|Guwahati - Mairabari Kolongpar Passenger;55604|Mairabari - Guwahati Kolongpar Passenger;55605|Guwahati - Shokhuvi Passenger;55606|Shokhuvi - Guwahati Passenger;55607|Mendipathar - Guwahati Passenger;55608|Guwahati - Mendipathar Passenger;55619|Mendipathar - Guwahati Passenger;55620|Guwahati - Mendipathar Passenger;55661|Maishashan - Silchar Passenger;55662|Silchar - Maishashan Passenger;55667|Silchar - Bairabi Passenger;55668|Bairabi - Silchar Passenger;55669|Silchar - Sairang Passenger;55670|Sairang - Silchar Passenger;55675|Agartala - Dharmanagar Passenger;55676|Dharmanagar - Agartala Passenger;55677|Silchar - Dharmanagar Passenger;55678|Dharmanagar - Silchar Passenger;55685|Maishashan - Silchar Passenger;55686|Silchar - Maishashan Passenger;55687|Dullabcherra - Silchar Passenger;55688|Silchar - Dullabcherra Passenger;55689|Dullabcherra - Badarpur Passenger;55690|Badarpur - Dullabcherra Passenger;55801|Tambaram MANAS RHINO PASSENGER;55802|Manas Rhino Passenger;55803|New Bongaigaon - Guwahati Passenger;55804|Guwahati - New Bongaigaon Passenger;55809|New Bongaigaon - Guwahati Passenger;55810|Guwahati - New Bongaigaon Passenger;55817|New Bongaigaon - Guwahati Passenger;55818|Guwahati - New Bongaigaon Passenger;55819|Dekargaon - Bhalukpong Passenger;55820|Bhalukpong - Dekargaon Passenger;55821|Rangiya - Dekargaon Passenger;55822|Dekargaon - Rangiya Passenger;55823|Rangapara North - Dekargaon Passenger;55824|Dekargaon - Rangapara North Passenger;55861|Rangiya - Dekargaon Passenger;55862|Dekargaon - Rangiya Passenger;55893|Rangiya - Rangapara North Passenger;55894|Rangapara North - Rangiya Passenger;55909|Simaluguri - Dibrugarh Passenger;55910|Dibrugarh - Simaluguri Passenger;55913|Jorhat Town - Tinsukia Passenger;55914|Tinsukia - Jorhat Town Passenger;75601|Tinsukia DEMU Express;75602|Lumding DEMU Express;75679|Agartala - Karimganj DEMU;75680|Karimganj - Agartala DEMU;75681|Sabroom - Agartala DEMU;75682|Agartala - Sabroom DEMU;75683|Sabroom - Agartala DEMU;75684|Agartala - Sabroom DEMU;75687|Sabroom - Agartala DEMU;75688|Agartala - Sabroom DEMU;75689|Sabroom - Agartala DEMU;75690|Agartala - Sabroom DEMU;75723|New Bongaigaon - Guwahati DEMU;75724|Guwahati - New Bongaigaon DEMU;75725|Siliguri Jn. - New Bongaigaon DEMU;75726|New Bongaigaon - Siliguri Jn. DEMU;75727|Guwahati - Haibargaon DEMU;75728|Haibargaon - Guwahati DEMU;75729|Guwahati - Silghat Town DEMU;75730|Silghat Town - Guwahati DEMU;75741|Siliguri - Dhubri DEMU InterCity Express;75742|Dhubri - Siliguri DEMU InterCity Express;75902|New Sisiborgaon LEDO-NSBG DMU;75903|Ledo NSBG-LEDO DMU;75904|Makum - Dangari DEMU;75905|Dangari - Makum DEMU".split(';').map(x=>x.split('|'));
+const OFF_TRAINS=NE_TRAINS;
 
 let lastCall=0;
 async function api(path,opts={}){
   const wait=Math.max(0,260-(Date.now()-lastCall));
   if(wait)await new Promise(r=>setTimeout(r,wait));
   lastCall=Date.now();
-  const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),20000);
+  const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),opts.timeoutMs||12000);
   try{
     const res=await fetch(API+path,{...opts,signal:ctrl.signal,headers:{'Content-Type':'application/json',...(opts.headers||{})}});
     if(!res.ok)throw new Error('Server returned '+res.status);
     return await res.json();
   }finally{clearTimeout(t)}
 }
-const post=(path,body)=>api(path,{method:'POST',body:JSON.stringify(body)});
+const post=(path,body,opts={})=>api(path,{method:'POST',body:JSON.stringify(body),...opts});
 const loading=el=>{el.innerHTML='<div class="msg"><span class="spin"></span>Loading…</div>'};
 const fail=(el,msg)=>{el.innerHTML='<div class="msg err">'+esc(msg)+'</div>'};
 const debounce=(fn,ms=450)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}};
@@ -594,23 +595,32 @@ function trainItems(list){
     return `<div class="item" data-train="${esc(num)}"><span class="code-chip">${esc(num)}</span><div style="flex:1;min-width:0"><div class="name">${esc(name)}</div><div class="small">Tap for live status &amp; schedule</div></div><span class="hist-chev">›</span></div>`;
   }).join('');
 }
+function localTrainMatches(q){
+  const ql=q.trim().toLowerCase(),numQ=(ql.match(/\d{4,5}/)||[])[0];
+  if(numQ)return NE_TRAINS.filter(([n])=>n===numQ).map(([number,name])=>({number,name}));
+  const rank=([n,name])=>{const nl=name.toLowerCase();return nl.startsWith(ql)?0:(nl.includes(ql)?1:(n.startsWith(ql)?2:9))};
+  return NE_TRAINS.map(t=>[rank(t),t]).filter(([r])=>r<9).sort((a,b)=>a[0]-b[0]||a[1][0].localeCompare(b[1][0])).slice(0,15).map(([, [number,name]])=>({number,name}));
+}
 const searchTrains=debounce(async q=>{
   const box=$('trainResults');
   if(q.trim().length<2){box.innerHTML='<div class="msg">Type at least 2 characters.</div>';return}
-  loading(box);
+  const local=localTrainMatches(q);
+  if(local.length)box.innerHTML=trainItems(local);
+  else loading(box);
   try{
-    const data=await api('/api/v1/search/train?q='+encodeURIComponent(q.trim()));
+    const data=await api('/api/v1/search/train?q='+encodeURIComponent(q.trim()),{timeoutMs:8000});
     let list=Array.isArray(data)?data:(data.trains||data.results||[]);
+    list=list.map(t=>({number:String(t.number||Object.keys(t)[0]),name:cleanTrainName(t.name||t[Object.keys(t)[0]])}));
     const numQ=(q.trim().match(/\d{4,5}/)||[])[0];
-    if(numQ)list=list.filter(t=>String(t.number||Object.keys(t)[0])===numQ);
-    box.innerHTML=list.length?trainItems(list.slice(0,15)):'<div class="msg">No trains found for “'+esc(q)+'”. Check the number or spelling.</div>';
+    if(numQ)list=list.filter(t=>t.number===numQ);
+    const seen=new Set(),merged=[];
+    [...local,...list].forEach(t=>{if(t.number&&!seen.has(t.number)){seen.add(t.number);merged.push(t)}});
+    box.innerHTML=merged.length?trainItems(merged.slice(0,15)):'<div class="msg">No trains found for “'+esc(q)+'”. Check the number or spelling.</div>';
   }catch(e){
-    const ql=q.trim().toLowerCase();
-    const numQ=(ql.match(/\d{4,5}/)||[])[0];
-    const list=OFF_TRAINS.filter(([n,name])=>numQ?n===numQ:name.toLowerCase().includes(ql)).map(([number,name])=>({number,name}));
-    box.innerHTML=(list.length?'<div class="msg plain">Offline results (live search unreachable)</div>'+trainItems(list):'<div class="msg err">Live search unreachable and no offline match. Check your connection and try again.</div>');
+    if(local.length)return;
+    box.innerHTML='<div class="msg err">Live search unreachable and no offline match. Check your connection and try again.</div>';
   }
-});
+},180);
 $('trainQ').addEventListener('input',e=>{if(cleanTrainName(e.target.value).toLowerCase()!==cleanTrainName(e.target.dataset.name||'').toLowerCase()){delete e.target.dataset.num;delete e.target.dataset.name}syncTrainChip();searchTrains(e.target.value)});
 $('trainQ').addEventListener('keydown',e=>{if(e.key==='Enter')searchTrains($('trainQ').value)});
 $('trainSearchBtn').addEventListener('click',()=>searchTrains($('trainQ').value));
@@ -991,37 +1001,37 @@ function normalizeLive(raw){
 }
 async function fetchLive(num,liveDate){
   try{
-    const ix=normalizeLive(await post('/api/v1/train/live/status',{train_number:String(num),date:liveDate,provider:'ixigo'}));
+    const ix=normalizeLive(await post('/api/v1/train/live/status',{train_number:String(num),date:liveDate,provider:'ixigo'},{timeoutMs:10000}));
     if(ix)return ix;
   }catch(e){}
   try{
-    return normalizeLive(await post('/api/v1/train/live/status',{train_number:String(num),date:liveDate,provider:'wimt'}));
+    return normalizeLive(await post('/api/v1/train/live/status',{train_number:String(num),date:liveDate,provider:'wimt'},{timeoutMs:7000}));
   }catch(e){return null}
 }
-async function openTrain(num,dayOffset,seg){
-  const offset=dayOffset!==undefined?dayOffset:parseInt($('detailDay').value||'0',10);
-  detailState={num:String(num),offset,seg:seg||(detailState&&detailState.num===String(num)?detailState.seg:null),classes:classesByTrain[String(num)]||[]};
-  $('statusBar').classList.remove('open');
-  renderDetailClasses();
-  clearInterval(detailTick);
-  showView('detail');
-  $('detailTitle').textContent=String(num);
-  $('coachPanel').classList.add('hidden');
-  const d=new Date();d.setDate(d.getDate()+offset);
-  $('detailDayLabel').textContent='Day 1 - '+d.toLocaleDateString('en-US',{month:'short'})+' '+d.getDate()+', '+d.toLocaleDateString('en-US',{weekday:'short'});
-  $('statusTitle').textContent='Loading live status…';$('statusTitle').className='st-title';
-  $('statusSub').textContent='';
-  loading($('detailBody'));
-  const liveDate=datePlus(offset);
+
+let detailLoadSeq=0;
+const schedCache=new Map();
+function cachedSchedule(num){
+  if(schedCache.has(num))return schedCache.get(num);
+  try{const raw=localStorage.getItem('rt-sched-'+num);if(!raw)return null;const o=JSON.parse(raw);if(Date.now()-o.ts>7*86400000)return null;schedCache.set(num,o.data);return o.data}catch(e){return null}
+}
+function saveSchedule(num,data){
+  schedCache.set(num,data);
   try{
-    const [sch,live]=await Promise.allSettled([
-      post('/api/v1/train/schedule',{train:String(num)}),
-      fetchLive(num,liveDate)
-    ]);
-    if(sch.status!=='fulfilled')throw new Error('schedule failed');
-    const s=sch.value;
+    localStorage.setItem('rt-sched-'+num,JSON.stringify({ts:Date.now(),data}));
+    const keys=Object.keys(localStorage).filter(k=>k.startsWith('rt-sched-'));
+    if(keys.length>25)keys.slice(0,keys.length-25).forEach(k=>localStorage.removeItem(k));
+  }catch(e){}
+}
+async function fetchSchedule(num){
+  let err;
+  for(let i=0;i<2;i++){
+    try{const data=await post('/api/v1/train/schedule',{train:String(num)},{timeoutMs:8000});if(data&&Array.isArray(data.stations)&&data.stations.length){saveSchedule(String(num),data);return data}throw new Error('empty schedule')}catch(e){err=e}
+  }
+  throw err||new Error('schedule failed');
+}
+function renderDetail(num,offset,s,lv,livePending){
     const stops=(s.stations||[]).filter(st=>st.is_stop!==false);
-    const lv=(live.status==='fulfilled')?live.value:null;
     const liveRows=lv?lv.rows:[];
     const liveByCode={};
     liveRows.forEach(r=>{liveByCode[r.code]=r});
@@ -1035,7 +1045,7 @@ async function openTrain(num,dayOffset,seg){
     if(!detailState.classes.length&&s.classes_offered)detailState.classes=classesOfTrain(s);
     renderDetailClasses();
     if(!detailState.classes.length&&s.from_stn&&s.to_stn){
-      post('/api/v1/search/route',{from:s.from_stn,to:s.to_stn,date:liveDate}).then(data=>{
+      post('/api/v1/search/route',{from:s.from_stn,to:s.to_stn,date:datePlus(offset)},{timeoutMs:8000}).then(data=>{
         (data.trains||[]).forEach(cacheTrainClasses);
         if(detailState&&detailState.num===String(num)){
           detailState.classes=classesByTrain[String(num)]||[];
@@ -1146,6 +1156,9 @@ async function openTrain(num,dayOffset,seg){
       detailTick=setInterval(()=>{
         document.querySelectorAll('.rel-upd').forEach(el=>{el.textContent=relUpdated(lv.updatedTs)});
       },30000);
+    }else if(livePending){
+      title.textContent='Loading live status…';title.className='st-title';
+      sub.textContent='Showing scheduled timetable';
     }else if(lv&&!lv.running){
       title.textContent=offset>0?'Not started yet':'Live status not available';title.className='st-title';
       sub.textContent='Showing scheduled timetable';
@@ -1155,10 +1168,46 @@ async function openTrain(num,dayOffset,seg){
     }
     const cur=$('curStop');
     if(cur)setTimeout(()=>cur.scrollIntoView({behavior:'smooth',block:'center'}),80);
-  }catch(e){
-    fail($('detailBody'),'Could not load train '+num+'. Check your connection and try again.');
-    $('statusTitle').textContent='Could not load';$('statusSub').textContent='';
+}
+
+async function openTrain(num,dayOffset,seg){
+  const offset=dayOffset!==undefined?dayOffset:parseInt($('detailDay').value||'0',10);
+  const seq=++detailLoadSeq;
+  detailState={num:String(num),offset,seg:seg||(detailState&&detailState.num===String(num)?detailState.seg:null),classes:classesByTrain[String(num)]||[]};
+  $('statusBar').classList.remove('open');
+  renderDetailClasses();
+  clearInterval(detailTick);
+  showView('detail');
+  const localName=(NE_TRAINS.find(([n])=>n===String(num))||[])[1];
+  $('detailTitle').textContent=localName?String(num)+' - '+localName:String(num);
+  $('coachPanel').classList.add('hidden');
+  const d=new Date();d.setDate(d.getDate()+offset);
+  $('detailDayLabel').textContent='Day 1 - '+d.toLocaleDateString('en-US',{month:'short'})+' '+d.getDate()+', '+d.toLocaleDateString('en-US',{weekday:'short'});
+  $('statusTitle').textContent='Loading live status…';$('statusTitle').className='st-title';
+  $('statusSub').textContent='';
+  const liveDate=datePlus(offset);
+  const livePromise=fetchLive(num,liveDate).catch(()=>null);
+  let schedule=cachedSchedule(String(num));
+  if(schedule){
+    renderDetail(num,offset,schedule,null,true);
+    fetchSchedule(num).then(ns=>{if(seq===detailLoadSeq&&detailState&&detailState.num===String(num)){schedule=ns;renderDetail(num,offset,schedule,detailState.live||null,!detailState.live)}}).catch(()=>{});
+  }else{
+    loading($('detailBody'));
+    try{
+      schedule=await fetchSchedule(num);
+    }catch(e){
+      if(seq!==detailLoadSeq)return;
+      $('detailBody').innerHTML='<div class="msg err">Could not load train '+esc(num)+'. Check your connection.<br><button id="detailRetry" style="margin-top:12px;padding:10px 22px;border:0;border-radius:8px;background:var(--green);color:#fff;font-weight:600">Retry</button></div>';
+      $('statusTitle').textContent='Could not load';$('statusSub').textContent='Tap Retry';
+      const rb=$('detailRetry');if(rb)rb.addEventListener('click',()=>openTrain(num,offset,seg));
+      return;
+    }
+    if(seq!==detailLoadSeq)return;
+    renderDetail(num,offset,schedule,null,true);
   }
+  const lv=await livePromise;
+  if(seq!==detailLoadSeq||!detailState||detailState.num!==String(num))return;
+  renderDetail(num,offset,schedule,lv,false);
 }
 $('detailDay').addEventListener('change',()=>{if(detailState)openTrain(detailState.num,parseInt($('detailDay').value,10))});
 $('refreshBtn').addEventListener('click',async()=>{

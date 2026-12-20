@@ -212,8 +212,6 @@ select.pill{appearance:none;background:#fff;color:var(--blue-d);border-color:#ff
 .sheet-actions svg{width:20px;height:20px}
 .statusbar{transition:transform .25s ease}
 .statusbar.closed{display:none}
-.statusbar{padding-top:46px}
-.sheet-close{position:absolute;top:8px;right:12px;z-index:5;appearance:none;border:2px solid #fff;background:#263238;color:#fff;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:700;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer}
 .status-reopen{position:fixed;right:16px;bottom:18px;z-index:61;appearance:none;border:0;background:var(--blue);color:#fff;border-radius:999px;padding:12px 18px;font:inherit;font-weight:600;box-shadow:0 3px 10px rgba(0,0,0,.3);cursor:pointer}
 .status-reopen.hidden{display:none}
 .sheet-handle{touch-action:none;padding:8px 0;background-clip:content-box}
@@ -408,7 +406,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 <div class="sheet-handle" id="sheetHandle"></div>
 <div class="sheet-head" id="sheetHead">
 <div class="st-main"><div class="st-title" id="statusTitle">Loading live status…</div><div class="st-sub" id="statusSub"></div></div>
-<button class="sheet-close" id="sheetClose" aria-label="Close status banner">✕</button>
 <button class="refreshbtn" id="refreshBtn" aria-label="Refresh live status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg></button>
 </div>
 <div class="sheet-body" id="sheetBody"></div>
@@ -1230,7 +1227,6 @@ $('refreshBtn').addEventListener('click',async()=>{
 
 function closeStatusSheet(){$('statusBar').classList.remove('open');$('statusBar').classList.add('closed');$('statusBar').style.transform='';$('statusReopen').classList.remove('hidden')}
 function reopenStatusSheet(){$('statusBar').classList.remove('closed');$('statusBar').style.transform='';$('statusReopen').classList.add('hidden')}
-$('sheetClose').addEventListener('click',e=>{e.stopPropagation();closeStatusSheet()});
 $('statusReopen').addEventListener('click',reopenStatusSheet);
 document.addEventListener('click',e=>{
   const bar=$('statusBar');
@@ -1240,7 +1236,7 @@ document.addEventListener('click',e=>{
 });
 $('sheetHead').addEventListener('click',e=>{
   if(sheetDragged){sheetDragged=false;return}
-  if(e.target.closest('#refreshBtn,#sheetClose'))return;
+  if(e.target.closest('#refreshBtn'))return;
   if($('sheetBody').innerHTML)$('statusBar').classList.toggle('open');
 });
 let sheetDragY=null,sheetDragged=false;

@@ -210,6 +210,12 @@ select.pill{appearance:none;background:#fff;color:var(--blue-d);border-color:#ff
 .sheet-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
 .sheet-actions button{appearance:none;border:0;background:var(--blue);color:#fff;border-radius:999px;padding:16px 10px;font-size:17px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:9px}
 .sheet-actions svg{width:20px;height:20px}
+.statusbar{transition:transform .25s ease}
+.statusbar.closed{display:none}
+.sheet-close{appearance:none;border:0;background:#fff;color:#333;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:0 0 40px;font-size:22px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.18);cursor:pointer}
+.status-reopen{position:fixed;right:16px;bottom:18px;z-index:61;appearance:none;border:0;background:var(--blue);color:#fff;border-radius:999px;padding:12px 18px;font:inherit;font-weight:600;box-shadow:0 3px 10px rgba(0,0,0,.3);cursor:pointer}
+.status-reopen.hidden{display:none}
+.sheet-handle{touch-action:none;padding:8px 0;background-clip:content-box}
 
 
 /* chooser dialogs */
@@ -401,10 +407,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 <div class="sheet-handle" id="sheetHandle"></div>
 <div class="sheet-head" id="sheetHead">
 <div class="st-main"><div class="st-title" id="statusTitle">Loading live status…</div><div class="st-sub" id="statusSub"></div></div>
+<button class="sheet-close" id="sheetClose" aria-label="Close status banner">✕</button>
 <button class="refreshbtn" id="refreshBtn" aria-label="Refresh live status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg></button>
 </div>
 <div class="sheet-body" id="sheetBody"></div>
 </div>
+<button class="status-reopen hidden" id="statusReopen">Status</button>
 </section>
 
 <!-- ================= STATION ================= -->
@@ -1176,7 +1184,7 @@ async function openTrain(num,dayOffset,seg){
   const offset=dayOffset!==undefined?dayOffset:parseInt($('detailDay').value||'0',10);
   const seq=++detailLoadSeq;
   detailState={num:String(num),offset,seg:seg||(detailState&&detailState.num===String(num)?detailState.seg:null),classes:classesByTrain[String(num)]||[]};
-  $('statusBar').classList.remove('open');
+  $('statusBar').classList.remove('open','closed');$('statusBar').style.transform='';$('statusReopen').classList.add('hidden');
   renderDetailClasses();
   clearInterval(detailTick);
   showView('detail');
@@ -1219,13 +1227,23 @@ $('refreshBtn').addEventListener('click',async()=>{
   $('refreshBtn').classList.remove('spinning');
 });
 
+function closeStatusSheet(){$('statusBar').classList.remove('open');$('statusBar').classList.add('closed');$('statusBar').style.transform='';$('statusReopen').classList.remove('hidden')}
+function reopenStatusSheet(){$('statusBar').classList.remove('closed');$('statusBar').style.transform='';$('statusReopen').classList.add('hidden')}
+$('sheetClose').addEventListener('click',e=>{e.stopPropagation();closeStatusSheet()});
+$('statusReopen').addEventListener('click',reopenStatusSheet);
 $('sheetHead').addEventListener('click',e=>{
-  if(e.target.closest('#refreshBtn'))return;
+  if(sheetDragged){sheetDragged=false;return}
+  if(e.target.closest('#refreshBtn,#sheetClose'))return;
   if($('sheetBody').innerHTML)$('statusBar').classList.toggle('open');
 });
-$('sheetHandle').addEventListener('click',()=>{
-  if($('sheetBody').innerHTML)$('statusBar').classList.toggle('open');
-});
+let sheetDragY=null,sheetDragged=false;
+const sheetDragStart=e=>{if(e.target.closest('button'))return;sheetDragY=e.clientY;sheetDragged=false;$('statusBar').style.transition='none'};
+const sheetDragMove=e=>{if(sheetDragY===null)return;const dy=Math.max(0,e.clientY-sheetDragY);if(dy>4)sheetDragged=true;$('statusBar').style.transform='translateY('+dy+'px)'};
+const sheetDragEnd=e=>{if(sheetDragY===null)return;const dy=Math.max(0,e.clientY-sheetDragY);sheetDragY=null;$('statusBar').style.transition='';$('statusBar').style.transform='';
+  if(dy>55){if($('statusBar').classList.contains('open'))$('statusBar').classList.remove('open');else closeStatusSheet()}
+  else if(!sheetDragged&&e.currentTarget.id==='sheetHandle'&&$('sheetBody').innerHTML)$('statusBar').classList.toggle('open');
+};
+[$('sheetHandle'),$('sheetHead')].forEach(el=>{el.addEventListener('pointerdown',sheetDragStart);el.addEventListener('pointermove',sheetDragMove);el.addEventListener('pointerup',sheetDragEnd);el.addEventListener('pointercancel',sheetDragEnd)});
 $('exploreCard').addEventListener('click',()=>{
   $('stationQ').value='Guwahati';$('stationQ').dataset.code='GHY';$('stationQ').dataset.name='Guwahati';
   syncAllChips();$('stationBtn').click();

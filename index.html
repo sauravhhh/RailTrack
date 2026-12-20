@@ -454,7 +454,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 const API='https://lokox.devh.in';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const cleanTrainName=n=>String(n??'').replace(/\s*[(\\[{\-\u2013\u2014]?\s*\bvia\b.*$/i,'').replace(/[\s\-\u2013\u2014,(\[{]+$/,'').trim();
+const cleanTrainName=n=>String(n??'').replace(/\s*[(\\[{\-\u2013\u2014]?\s*\bvia\b.*$/i,'').replace(/\s*\(\s*\)\s*$/,'').replace(/\s*\([^)]*$/,'').replace(/[\s\-\u2013\u2014,(\[{]+$/,'').trim();
 const today=()=>new Date().toLocaleDateString('en-CA');
 const datePlus=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};
 $('routeDate').value=today();

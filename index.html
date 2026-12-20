@@ -212,7 +212,8 @@ select.pill{appearance:none;background:#fff;color:var(--blue-d);border-color:#ff
 .sheet-actions svg{width:20px;height:20px}
 .statusbar{transition:transform .25s ease}
 .statusbar.closed{display:none}
-.sheet-close{appearance:none;border:0;background:#fff;color:#333;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:0 0 40px;font-size:22px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.18);cursor:pointer}
+.statusbar{padding-top:46px}
+.sheet-close{position:absolute;top:8px;right:12px;z-index:5;appearance:none;border:2px solid #fff;background:#263238;color:#fff;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:700;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer}
 .status-reopen{position:fixed;right:16px;bottom:18px;z-index:61;appearance:none;border:0;background:var(--blue);color:#fff;border-radius:999px;padding:12px 18px;font:inherit;font-weight:600;box-shadow:0 3px 10px rgba(0,0,0,.3);cursor:pointer}
 .status-reopen.hidden{display:none}
 .sheet-handle{touch-action:none;padding:8px 0;background-clip:content-box}
@@ -1231,6 +1232,12 @@ function closeStatusSheet(){$('statusBar').classList.remove('open');$('statusBar
 function reopenStatusSheet(){$('statusBar').classList.remove('closed');$('statusBar').style.transform='';$('statusReopen').classList.add('hidden')}
 $('sheetClose').addEventListener('click',e=>{e.stopPropagation();closeStatusSheet()});
 $('statusReopen').addEventListener('click',reopenStatusSheet);
+document.addEventListener('click',e=>{
+  const bar=$('statusBar');
+  if(bar.classList.contains('closed')||$('view-detail').classList.contains('hidden'))return;
+  if(e.target.closest('#statusBar,#statusReopen'))return;
+  closeStatusSheet();
+});
 $('sheetHead').addEventListener('click',e=>{
   if(sheetDragged){sheetDragged=false;return}
   if(e.target.closest('#refreshBtn,#sheetClose'))return;
@@ -1240,10 +1247,10 @@ let sheetDragY=null,sheetDragged=false;
 const sheetDragStart=e=>{if(e.target.closest('button'))return;sheetDragY=e.clientY;sheetDragged=false;$('statusBar').style.transition='none'};
 const sheetDragMove=e=>{if(sheetDragY===null)return;const dy=Math.max(0,e.clientY-sheetDragY);if(dy>4)sheetDragged=true;$('statusBar').style.transform='translateY('+dy+'px)'};
 const sheetDragEnd=e=>{if(sheetDragY===null)return;const dy=Math.max(0,e.clientY-sheetDragY);sheetDragY=null;$('statusBar').style.transition='';$('statusBar').style.transform='';
-  if(dy>55){if($('statusBar').classList.contains('open'))$('statusBar').classList.remove('open');else closeStatusSheet()}
-  else if(!sheetDragged&&e.currentTarget.id==='sheetHandle'&&$('sheetBody').innerHTML)$('statusBar').classList.toggle('open');
+  if(dy>35)closeStatusSheet();
+  else if(!sheetDragged&&e.currentTarget.id==='sheetHandle')closeStatusSheet();
 };
-[$('sheetHandle'),$('sheetHead')].forEach(el=>{el.addEventListener('pointerdown',sheetDragStart);el.addEventListener('pointermove',sheetDragMove);el.addEventListener('pointerup',sheetDragEnd);el.addEventListener('pointercancel',sheetDragEnd)});
+[$('sheetHandle'),$('sheetHead'),$('statusBar')].forEach(el=>{el.addEventListener('pointerdown',sheetDragStart);el.addEventListener('pointermove',sheetDragMove);el.addEventListener('pointerup',sheetDragEnd);el.addEventListener('pointercancel',sheetDragEnd)});
 $('exploreCard').addEventListener('click',()=>{
   $('stationQ').value='Guwahati';$('stationQ').dataset.code='GHY';$('stationQ').dataset.name='Guwahati';
   syncAllChips();$('stationBtn').click();

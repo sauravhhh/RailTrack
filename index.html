@@ -329,7 +329,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 
 <div class="card">
 <div class="search-row"><span class="code-chip" id="trainChip">15960</span>
-<div class="rel"><input id="trainQ" value="Kamrup Express" data-num="15960" placeholder="Search train — number or name" autocomplete="off" aria-label="Search train"></div>
+<div class="rel"><input id="trainQ" value="Kamrup Express" data-num="15960" data-name="Kamrup Express" placeholder="Search train — number or name" autocomplete="off" aria-label="Search train"></div>
 <button class="clearbtn" data-clear="trainQ" aria-label="Clear train search">✕</button>
 <button class="green-search" id="trainSearchBtn" aria-label="Search train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></button></div>
 <div id="trainResults" class="results-box"></div>
@@ -535,7 +535,7 @@ $('micBtn').addEventListener('click',()=>{
   if(!SR){toast('Voice search not supported here');$('trainQ').focus();return}
   const r=new SR();r.lang='en-IN';r.interimResults=false;
   toast('Listening… speak train number or name');
-  r.onresult=e=>{const q=e.results[0][0].transcript;$('trainQ').value=q;syncTrainChip();searchTrains(q)};
+  r.onresult=e=>{const q=e.results[0][0].transcript;const i=$('trainQ');i.value=q;delete i.dataset.num;delete i.dataset.name;syncTrainChip();searchTrains(q)};
   r.onerror=()=>toast('Could not hear that, try typing');
   r.start();
 });
@@ -549,14 +549,19 @@ function syncChip(inputId,chipId){
 }
 const syncAllChips=()=>{syncChip('fromQ','fromChip');syncChip('toQ','toChip');syncChip('stationQ','stationChip')};
 function syncTrainChip(){
-  const q=$('trainQ').value.trim();
+  const input=$('trainQ'),q=input.value.trim();
   const chip=$('trainChip');
   const num=q.match(/\d{4,5}/);
-  chip.textContent=num?num[0]:($('trainQ').dataset.num||'Train');
+  const sel=input.dataset.num&&input.dataset.name&&cleanTrainName(q).toLowerCase()===cleanTrainName(input.dataset.name).toLowerCase()?input.dataset.num:'';
+  if(!q){delete input.dataset.num;delete input.dataset.name}
+  const show=num?num[0]:sel;
+  chip.textContent=show||'Train';
+  chip.classList.toggle('grey',!show);
 }
 document.querySelectorAll('[data-clear]').forEach(b=>b.addEventListener('click',()=>{
   const input=$(b.dataset.clear);
-  input.value='';delete input.dataset.code;delete input.dataset.name;
+  input.value='';delete input.dataset.code;delete input.dataset.name;delete input.dataset.num;
+  if(input.id==='trainQ')$('trainResults').innerHTML='';
   syncAllChips();syncTrainChip();input.focus();
 }));
 
@@ -606,10 +611,10 @@ const searchTrains=debounce(async q=>{
     box.innerHTML=(list.length?'<div class="msg plain">Offline results (live search unreachable)</div>'+trainItems(list):'<div class="msg err">Live search unreachable and no offline match. Check your connection and try again.</div>');
   }
 });
-$('trainQ').addEventListener('input',e=>{delete e.target.dataset.num;syncTrainChip();searchTrains(e.target.value)});
+$('trainQ').addEventListener('input',e=>{if(cleanTrainName(e.target.value).toLowerCase()!==cleanTrainName(e.target.dataset.name||'').toLowerCase()){delete e.target.dataset.num;delete e.target.dataset.name}syncTrainChip();searchTrains(e.target.value)});
 $('trainQ').addEventListener('keydown',e=>{if(e.key==='Enter')searchTrains($('trainQ').value)});
 $('trainSearchBtn').addEventListener('click',()=>searchTrains($('trainQ').value));
-$('trainResults').addEventListener('click',e=>{const it=e.target.closest('[data-train]');if(it)openTrain(it.dataset.train)});
+$('trainResults').addEventListener('click',e=>{const it=e.target.closest('[data-train]');if(!it)return;const nm=it.querySelector('.name');const i=$('trainQ');if(nm){i.value=cleanTrainName(nm.textContent);i.dataset.num=it.dataset.train;i.dataset.name=i.value;syncTrainChip()}openTrain(it.dataset.train)});
 
 /* ---------- station autocomplete ---------- */
 const normQ=q=>q.trim().toLowerCase().replace(/\s+/g,'');

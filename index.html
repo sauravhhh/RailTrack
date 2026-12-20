@@ -174,6 +174,9 @@ select.pill{appearance:none;background:#fff;color:var(--blue-d);border-color:#ff
 .statusbar .st-title.late{color:var(--red)}
 .statusbar .st-title.ok{color:var(--green-d)}
 .statusbar .st-sub{color:#555;font-size:13.5px;margin-top:2px}
+.refreshbtn{appearance:none;border:0;background:var(--blue);color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;flex:0 0 58px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.refreshbtn svg{width:27px;height:27px}
+.refreshbtn.spinning svg{animation:sp .7s linear infinite}
 
 /* explore card */
 .explore-card{background:#fdeef4;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.16);padding:20px 18px;display:flex;align-items:center;gap:10px;cursor:pointer;overflow:hidden;min-height:118px}
@@ -209,8 +212,6 @@ select.pill{appearance:none;background:#fff;color:var(--blue-d);border-color:#ff
 .sheet-actions svg{width:20px;height:20px}
 .statusbar{transition:transform .25s ease}
 .statusbar.closed{display:none}
-.status-reopen{position:fixed;right:16px;bottom:18px;z-index:61;appearance:none;border:0;background:var(--blue);color:#fff;border-radius:999px;padding:12px 18px;font:inherit;font-weight:600;box-shadow:0 3px 10px rgba(0,0,0,.3);cursor:pointer}
-.status-reopen.hidden{display:none}
 .sheet-handle{touch-action:none;padding:8px 0;background-clip:content-box}
 
 
@@ -403,10 +404,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 <div class="sheet-handle" id="sheetHandle"></div>
 <div class="sheet-head" id="sheetHead">
 <div class="st-main"><div class="st-title" id="statusTitle">Loading live status…</div><div class="st-sub" id="statusSub"></div></div>
+<button class="refreshbtn" id="refreshBtn" aria-label="Refresh live status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg></button>
 </div>
 <div class="sheet-body" id="sheetBody"></div>
 </div>
-<button class="status-reopen hidden" id="statusReopen">Status</button>
 </section>
 
 <!-- ================= STATION ================= -->
@@ -1178,7 +1179,7 @@ async function openTrain(num,dayOffset,seg){
   const offset=dayOffset!==undefined?dayOffset:parseInt($('detailDay').value||'0',10);
   const seq=++detailLoadSeq;
   detailState={num:String(num),offset,seg:seg||(detailState&&detailState.num===String(num)?detailState.seg:null),classes:classesByTrain[String(num)]||[]};
-  $('statusBar').classList.remove('open','closed');$('statusBar').style.transform='';$('statusReopen').classList.add('hidden');
+  $('statusBar').classList.remove('open','closed');$('statusBar').style.transform='';
   renderDetailClasses();
   clearInterval(detailTick);
   showView('detail');
@@ -1215,17 +1216,22 @@ async function openTrain(num,dayOffset,seg){
 }
 $('detailDay').addEventListener('change',()=>{if(detailState)openTrain(detailState.num,parseInt($('detailDay').value,10))});
 
-function closeStatusSheet(){$('statusBar').classList.remove('open');$('statusBar').classList.add('closed');$('statusBar').style.transform='';$('statusReopen').classList.remove('hidden')}
-function reopenStatusSheet(){$('statusBar').classList.remove('closed');$('statusBar').style.transform='';$('statusReopen').classList.add('hidden')}
-$('statusReopen').addEventListener('click',reopenStatusSheet);
+$('refreshBtn').addEventListener('click',async()=>{
+  if(!detailState)return;
+  $('refreshBtn').classList.add('spinning');
+  await openTrain(detailState.num,detailState.offset);
+  $('refreshBtn').classList.remove('spinning');
+});
+function closeStatusSheet(){$('statusBar').classList.remove('open');$('statusBar').classList.add('closed');$('statusBar').style.transform=''}
 document.addEventListener('click',e=>{
   const bar=$('statusBar');
   if(bar.classList.contains('closed')||$('view-detail').classList.contains('hidden'))return;
-  if(e.target.closest('#statusBar,#statusReopen'))return;
+  if(e.target.closest('#statusBar'))return;
   closeStatusSheet();
 });
 $('sheetHead').addEventListener('click',e=>{
   if(sheetDragged){sheetDragged=false;return}
+  if(e.target.closest('#refreshBtn'))return;
   if($('sheetBody').innerHTML)$('statusBar').classList.toggle('open');
 });
 let sheetDragY=null,sheetDragged=false;

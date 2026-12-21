@@ -213,6 +213,10 @@ select.pill{appearance:none;background:#fff;color:var(--blue-d);border-color:#ff
 .statusbar{transition:transform .25s ease}
 .statusbar.closed{display:none}
 .sheet-handle{touch-action:none;padding:8px 0;background-clip:content-box}
+.status-reopen{position:fixed;left:50%;bottom:0;z-index:61;transform:translateX(-50%);width:132px;height:30px;border:0;border-radius:16px 16px 0 0;background:#e3eefb;box-shadow:0 -1px 6px rgba(0,0,0,.18);display:grid;place-items:center;cursor:pointer;touch-action:none;padding:0 0 env(safe-area-inset-bottom)}
+.status-reopen span{width:52px;height:5px;border-radius:3px;background:#7fa6c9;display:block}
+.status-reopen.hidden{display:none}
+.statusbar,.status-reopen{user-select:none;-webkit-user-select:none}
 
 
 /* chooser dialogs */
@@ -408,6 +412,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 </div>
 <div class="sheet-body" id="sheetBody"></div>
 </div>
+<button class="status-reopen hidden" id="statusReopen" aria-label="Show live status"><span></span></button>
 </section>
 
 <!-- ================= STATION ================= -->
@@ -1179,7 +1184,7 @@ async function openTrain(num,dayOffset,seg){
   const offset=dayOffset!==undefined?dayOffset:parseInt($('detailDay').value||'0',10);
   const seq=++detailLoadSeq;
   detailState={num:String(num),offset,seg:seg||(detailState&&detailState.num===String(num)?detailState.seg:null),classes:classesByTrain[String(num)]||[]};
-  $('statusBar').classList.remove('open','closed');$('statusBar').style.transform='';
+  $('statusBar').classList.remove('open','closed');$('statusBar').style.transform='';$('statusReopen').classList.add('hidden');statusOpenedAt=Date.now();
   renderDetailClasses();
   clearInterval(detailTick);
   showView('detail');
@@ -1222,11 +1227,20 @@ $('refreshBtn').addEventListener('click',async()=>{
   await openTrain(detailState.num,detailState.offset);
   $('refreshBtn').classList.remove('spinning');
 });
-function closeStatusSheet(){$('statusBar').classList.remove('open');$('statusBar').classList.add('closed');$('statusBar').style.transform=''}
+let statusOpenedAt=0;
+function closeStatusSheet(){$('statusBar').classList.remove('open');$('statusBar').classList.add('closed');$('statusBar').style.transform='';$('statusReopen').classList.remove('hidden')}
+function openStatusSheet(){$('statusBar').classList.remove('closed');$('statusBar').style.transform='';$('statusReopen').classList.add('hidden');statusOpenedAt=Date.now()}
+let reopenDragY=null;
+$('statusReopen').addEventListener('click',e=>{e.stopPropagation();openStatusSheet()});
+$('statusReopen').addEventListener('pointerdown',e=>{reopenDragY=e.clientY;try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}});
+$('statusReopen').addEventListener('pointermove',e=>{if(reopenDragY!==null&&reopenDragY-e.clientY>18){reopenDragY=null;openStatusSheet()}});
+$('statusReopen').addEventListener('pointerup',()=>{reopenDragY=null});
+$('statusReopen').addEventListener('pointercancel',()=>{reopenDragY=null});
 document.addEventListener('click',e=>{
   const bar=$('statusBar');
   if(bar.classList.contains('closed')||$('view-detail').classList.contains('hidden'))return;
-  if(e.target.closest('#statusBar'))return;
+  if(e.target.closest('#statusBar')||e.target.closest('#statusReopen'))return;
+  if(Date.now()-statusOpenedAt<500)return;
   closeStatusSheet();
 });
 $('sheetHead').addEventListener('click',e=>{

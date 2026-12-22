@@ -19,7 +19,7 @@
 :root{--blue:#0b5fa5;--blue-d:#0a4a82;--blue-dd:#083d6d;--green:#178a3c;--green-d:#0f6e2f;--ink:#1c1e21;--muted:#6f7377;--line:#dcdedd;--red:#c62828;--bg:#eeeeec;--rail:#a8d8f5}
 html{scroll-behavior:smooth}
 body{font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;background:#d9dbd8;color:var(--ink);font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased}
-.wrap{overflow-x:hidden;max-width:430px;margin:0 auto;position:relative;background:var(--bg);min-height:100vh;min-height:100dvh;box-shadow:0 0 24px rgba(0,0,0,.28)}
+.wrap{max-width:430px;margin:0 auto;position:relative;background:var(--bg);min-height:100vh;min-height:100dvh;box-shadow:0 0 24px rgba(0,0,0,.28)}
 .hidden{display:none!important}
 button{font:inherit;cursor:pointer}
 input{font:inherit;outline:none;color:var(--ink)}
@@ -130,7 +130,7 @@ footer b{color:var(--blue)}
 .pill{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1.6px solid rgba(255,255,255,.9);color:#fff;background:transparent;border-radius:999px;padding:9px 10px;font-size:15px;font-weight:500;white-space:nowrap}
 .pill svg{width:17px;height:17px;flex:0 0 auto}
 select.pill{appearance:none;background:#fff;color:var(--blue-d);border-color:#fff;padding-right:28px;flex:1.15 1 auto;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a4a82' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:15px;cursor:pointer}
-.blackbar{background:#222;color:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:13px 16px;font-size:15.5px;position:sticky;top:0;z-index:30}
+.blackbar{background:#222;color:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:13px 16px;font-size:15.5px;position:sticky;top:60px;z-index:30}
 .blackbar .c{font-weight:600;text-align:center}
 .blackbar .r{text-align:right}
 .coach-panel{background:#fff;border-bottom:1px solid var(--line);padding:14px 16px;font-size:14.5px}
@@ -344,89 +344,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 .helper-sheet .helper-card{border:0;box-shadow:none;padding:2px 2px 4px}
 @media(max-width:380px){.helper-wrap{padding:10px 12px}.helper-card{padding:14px}.helper-call{font-size:15px}.helper-row{gap:12px}.helper-value{font-size:14.5px}}
 
-
-/* ---------- detail hero (image UI) ---------- */
-.detail-hero{background:linear-gradient(160deg,#0d6ab8 0%,#0a4f8f 55%,#083d6d 100%);color:#fff;padding:10px 16px 18px;position:relative;overflow:hidden}
-.detail-hero::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.08)}
-.hero-top{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
-.hero-top .iconbtn{margin-left:-10px}
-.hero-logo{width:42px;height:42px;border-radius:10px;background:#fff;padding:3px;object-fit:contain}
-.hero-brand{flex:1;min-width:0;line-height:1.15}
-.hero-brand b{font-size:23px;letter-spacing:.2px}
-.beta-pill{display:inline-block;vertical-align:3px;margin-left:7px;background:#ffb300;color:#3a2a00;font-size:10.5px;font-weight:800;letter-spacing:.8px;border-radius:999px;padding:2px 7px}
-.hero-brand span{display:block;font-size:12.5px;color:#cfe6f7}
-.hero-train{position:relative;z-index:2;margin-top:16px;min-height:104px;padding-right:118px}
-.hero-numrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.hero-num{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#083d6d;font-weight:800;font-size:17px;border-radius:9px;padding:6px 11px}
-.hero-num svg{width:18px;height:18px}
-.hero-name{font-size:27px;font-weight:800;line-height:1.12;overflow-wrap:anywhere}
-.hero-route{font-size:17px;color:#e6f2fb;margin-top:9px;overflow-wrap:anywhere}
-.hero-meta{font-size:13.5px;color:#cfe6f7;margin-top:5px;overflow-wrap:anywhere}
-.hero-art{position:absolute;right:-8px;top:34px;width:142px;opacity:.92;z-index:1}
-.hero-glass{position:relative;z-index:2;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:15px 16px 13px;backdrop-filter:blur(4px)}
-.hero-status{display:flex;align-items:center;gap:13px}
-.hero-check{width:42px;height:42px;flex:0 0 42px;border:3px solid #35d46a;border-radius:50%;display:grid;place-items:center;color:#35d46a;font-size:22px;font-weight:800}
-.hero-check.wait{border-color:#cfe6f7;color:#cfe6f7}
-.hero-status-main{flex:1;min-width:0}
-.hero-status-main small{display:block;font-size:13.5px;color:#d8ecfa}
-.hero-status-main b{display:block;font-size:23px;line-height:1.15;overflow-wrap:anywhere}
-.hero-status-main span{font-size:13px;color:#d8ecfa}
-.hero-next{text-align:right;border-left:1px solid rgba(255,255,255,.35);padding-left:13px;max-width:42%}
-.hero-next small{display:block;color:#d8ecfa;font-size:13px;overflow-wrap:anywhere}
-.hero-next b{font-size:19px;white-space:nowrap}
-.hero-tl{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:16px;position:relative;text-align:center}
-.hero-tl::before{content:"";position:absolute;left:16%;right:16%;top:25px;border-top:2px dashed rgba(255,255,255,.55)}
-.hero-tl>div{position:relative;padding:0 3px;min-width:0}
-.hero-tl small{display:block;color:#d8ecfa;font-size:12.5px;height:16px;overflow:hidden}
-.hero-tl i{display:block;width:17px;height:17px;margin:3px auto 6px;border-radius:50%;background:#0a4f8f;border:3px solid #fff;position:relative;z-index:1}
-.hero-tl .done i{background:#35d46a;border-color:#35d46a;color:#fff;font-style:normal;font-size:11px;line-height:12px}
-.hero-tl b{display:block;font-size:14.5px;overflow-wrap:anywhere}
-.hero-tl span{font-size:13px;color:#d8ecfa}
-.detail-actions{background:#0a4f8f;padding:0 12px 14px}
-@media(max-width:380px){.detail-actions{gap:6px;padding-left:10px;padding-right:10px}.detail-actions .pill{font-size:13px;padding:8px 6px}.helper-pill{flex:1 1 52%}#detailShare{flex:1 1 38%}.hero-train{padding-right:92px}.hero-art{width:112px;top:48px}.hero-name{font-size:23px}.hero-route{font-size:15.5px}.hero-status-main b{font-size:20px}.hero-next b{font-size:16px}.detail-hero{padding-left:13px;padding-right:13px}}
-
-
-/* ---------- home hero (image UI) ---------- */
-#view-home{background:linear-gradient(180deg,#083d6d 0,#0a4f8f 340px,#eef3f8 341px,#eef3f8 100%);min-height:100dvh}
-.home-hero{background:linear-gradient(160deg,#0d6ab8 0%,#0a4f8f 55%,#083d6d 100%);color:#fff;padding:12px 16px 74px;position:relative;overflow:hidden}
-.home-hero::after{content:"";position:absolute;right:-80px;top:-90px;width:250px;height:250px;border-radius:50%;background:rgba(255,255,255,.08)}
-.home-hero .hero-top{z-index:3}
-.home-hero-title{position:relative;z-index:2;margin-top:22px;padding-right:112px;min-height:96px}
-.home-hero-title h1{font-size:31px;line-height:1.08;font-weight:800;letter-spacing:-.4px}
-.home-hero-title p{margin-top:8px;color:#d8ecfa;font-size:14.5px;line-height:1.45}
-.home-hero .hero-art{top:74px;right:-10px;width:150px}
-.home-main{position:relative;z-index:3;margin-top:-58px;padding-top:0}
-#view-home .card{background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.75);border-radius:16px;box-shadow:0 8px 24px rgba(8,61,109,.16);backdrop-filter:blur(8px)}
-.home-card-label{display:flex;align-items:center;gap:8px;color:var(--blue-d);font-size:12.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;margin-bottom:10px}
-.home-card-label::after{content:"";flex:1;border-top:1px solid #d7e6f3}
-#view-home .explore-card{border-radius:16px;box-shadow:0 8px 24px rgba(8,61,109,.13)}
-#view-home .history-card{border-radius:16px}
-#view-home .bottombar{background:rgba(255,255,255,.96);backdrop-filter:blur(8px)}
-@media(max-width:380px){.home-hero{padding-left:13px;padding-right:13px;padding-bottom:68px}.home-hero-title{padding-right:88px;margin-top:18px}.home-hero-title h1{font-size:27px}.home-hero-title p{font-size:13.5px}.home-hero .hero-art{width:116px;top:88px}.home-main{margin-top:-52px}}
-
-/* ---------- fine tune polish ---------- */
-body{letter-spacing:.1px}
-.result-row,.stn-row{padding:16px}
-.rr-name,.stn-name{font-weight:600;letter-spacing:.1px}
-.rr-times,.stn-times,.stop .sch,.stop .exp,.hero-next b,.hero-tl span{font-variant-numeric:tabular-nums}
-.appbar{box-shadow:0 2px 10px rgba(8,61,109,.25)}
-.filterbar,.pillbar,.detail-actions{box-shadow:0 4px 14px rgba(8,61,109,.18)}
-.filterbar button,.pill{min-height:44px}
-.bottombar button,.bottombar a{min-height:58px}
-.bottombar button:active,.bottombar a:active{background:#eef5fc}
-.findbtn,.green-search,.swap,.helper-open-btn{transition:transform .12s ease,background .15s ease}
-.findbtn:active,.green-search:active,.swap:active{transform:scale(.98)}
-.msg{padding:28px 20px;font-size:15px}
-.ac{border-radius:12px;box-shadow:0 12px 28px rgba(8,61,109,.22)}
-.ac-item{padding:13px 15px}
-.code-chip{border-radius:7px;padding:4px 9px}
-.station-row input,.search-row input{font-weight:500}
-.dialog-card{border-radius:16px}
-.toast{border-radius:12px;padding:13px 18px}
-.statusbar{box-shadow:0 -6px 22px rgba(8,61,109,.2)}
-.helper-sheet{border-radius:20px 20px 0 0}
-@media(max-width:380px){.result-row,.stn-row{padding:14px 13px}.rr-name,.stn-name{font-size:16px}.msg{padding:24px 16px}.bottombar button,.bottombar a{font-size:15px;padding:15px 4px}}
-
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -435,19 +352,13 @@ body{letter-spacing:.1px}
 
 <!-- ================= HOME ================= -->
 <section id="view-home">
-<header class="home-hero">
-<div class="hero-top">
+<header class="appbar">
 <button class="iconbtn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<img class="hero-logo" src="icon-v2-192.png" alt="">
-<div class="hero-brand"><b>RailTrack</b><em class="beta-pill">BETA</em><span>Indian Rail Journeys</span></div>
+<h1>RailTrack</h1>
 <button class="iconbtn" id="micBtn" aria-label="Voice search"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 1 0-7 0v5A3.5 3.5 0 0 0 12 15z"/><path d="M19 11a7 7 0 0 1-14 0H3.5a8.5 8.5 0 0 0 7 8.4V22h3v-2.6a8.5 8.5 0 0 0 7-8.4H19z"/></svg></button>
-</div>
-<svg class="hero-art" viewBox="0 0 180 110" fill="none" stroke="#bfe0f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 78 L58 34 Q64 26 76 26 L150 26 Q166 26 168 44 L170 78"/><path d="M18 78 H170 M28 92 H164"/><path d="M58 34 L48 78 M92 26 V78 M128 26 V78"/><rect x="66" y="36" width="18" height="16" rx="3"/><rect x="100" y="36" width="20" height="16" rx="3"/><rect x="134" y="36" width="22" height="16" rx="3"/><circle cx="42" cy="66" r="5"/><circle cx="72" cy="66" r="5"/><path d="M8 100 L44 84 M172 100 L136 84 M44 92 H136"/></svg>
-<div class="home-hero-title"><h1>Where are<br>you going?</h1><p>Live trains, station boards and PNR in one place.</p></div>
 </header>
 <main class="home-main">
 <div class="card">
-<div class="home-card-label">Between stations</div>
 <div class="route-fields">
 <div class="dotted"></div>
 <div class="station-row"><span class="marker"></span><span class="code-chip" id="fromChip">JID</span>
@@ -463,7 +374,6 @@ body{letter-spacing:.1px}
 </div>
 
 <div class="card">
-<div class="home-card-label">Train search</div>
 <div class="search-row"><span class="code-chip" id="trainChip">15960</span>
 <div class="rel"><input id="trainQ" value="Kamrup Express" data-num="15960" data-name="Kamrup Express" placeholder="Search train — number or name" autocomplete="off" aria-label="Search train"></div>
 <button class="clearbtn" data-clear="trainQ" aria-label="Clear train search">✕</button>
@@ -472,7 +382,6 @@ body{letter-spacing:.1px}
 </div>
 
 <div class="card">
-<div class="home-card-label">Station board</div>
 <div class="search-row"><span class="code-chip" id="stationChip">GHY</span>
 <div class="rel"><input id="stationQ" value="Guwahati" data-code="GHY" data-name="Guwahati" placeholder="Search station" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="stationAC" aria-label="Search station"><div class="ac hidden" id="stationAC" role="listbox"></div></div>
 <button class="clearbtn" data-clear="stationQ" aria-label="Clear station search">✕</button>
@@ -519,23 +428,12 @@ body{letter-spacing:.1px}
 
 <!-- ================= DETAIL ================= -->
 <section id="view-detail" class="hidden">
-<div class="detail-hero">
-<div class="hero-top">
-<button class="iconbtn" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-<img class="hero-logo" src="icon-v2-192.png" alt="">
-<div class="hero-brand"><b>RailTrack</b><em class="beta-pill">BETA</em><span>Indian Rail Journeys</span></div>
+<header class="appbar">
+<button class="iconbtn" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
+<h1 id="detailTitle">Train</h1>
 <button class="iconbtn" data-menu aria-label="More options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
-</div>
-<svg class="hero-art" viewBox="0 0 180 110" fill="none" stroke="#bfe0f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 78 L58 34 Q64 26 76 26 L150 26 Q166 26 168 44 L170 78"/><path d="M18 78 H170 M28 92 H164"/><path d="M58 34 L48 78 M92 26 V78 M128 26 V78"/><rect x="66" y="36" width="18" height="16" rx="3"/><rect x="100" y="36" width="20" height="16" rx="3"/><rect x="134" y="36" width="22" height="16" rx="3"/><circle cx="42" cy="66" r="5"/><circle cx="72" cy="66" r="5"/><path d="M8 100 L44 84 M172 100 L136 84 M44 92 H136"/></svg>
-<div class="hero-train">
-<div class="hero-numrow"><span class="hero-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2"/></svg><span id="detailNumChip">Train</span></span><span class="hero-name" id="detailName">Loading…</span></div>
-<div class="hero-route" id="detailRoute"></div>
-<div class="hero-meta" id="detailMeta"></div>
-<h1 id="detailTitle" class="hidden">Train</h1>
-</div>
-<div class="hero-glass" id="detailHeroStatus"></div>
-</div>
-<div class="pillbar detail-actions">
+</header>
+<div class="pillbar">
 <select class="pill" id="detailDay" aria-label="Journey day"><option value="0">Today</option><option value="1">Tomorrow</option><option value="-1">Yesterday</option></select>
 <button class="pill" id="alarmBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.6M5 3 2.8 5.2M19 3l2.2 2.2"/></svg>Alarm</button>
 <button class="pill" id="coachBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2"/></svg>Coach</button>
@@ -1300,50 +1198,6 @@ async function fetchSchedule(num){
   }
   throw err||new Error('schedule failed');
 }
-
-function heroDays(s){
-  const bits=s&&s.departure_days;
-  if(typeof bits!=='number')return '';
-  if(bits===127)return 'Daily';
-  const names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-  const on=names.filter((_,i)=>((bits>>i)&1)===1);
-  return on.length?on.join(' '):'';
-}
-function renderHero(num,offset,s,stops,lv,curIdx,livePending){
-  const name=cleanTrainName(s.train_name)||'Train '+num;
-  $('detailNumChip').textContent=s.train_number||num;
-  $('detailName').textContent=name;
-  const origin=stops[0],dest=stops[stops.length-1];
-  $('detailRoute').textContent=origin&&dest?((origin.name||origin.code)+' → '+(dest.name||dest.code)):'';
-  const meta=[heroDays(s),detailState.classes&&detailState.classes.length?detailState.classes.map(classLabel).join(' · '):'',s.type||''].filter(Boolean);
-  $('detailMeta').textContent=meta.join(' • ');
-  const liveByCode={};(lv?lv.rows:[]).forEach(r=>{liveByCode[r.code]=r});
-  const showLive=!!(lv&&lv.running&&curIdx>=0);
-  const cur=showLive?stops[curIdx]:null;
-  const next=showLive?stops[curIdx+1]:null;
-  const curRow=cur?liveByCode[String(cur.code).toUpperCase()]:null;
-  const departed=!!(lv&&(lv.departed||(curRow&&curRow.departed)));
-  const expTime=(st,arr)=>{
-    if(!st)return '';
-    const r=liveByCode[String(st.code).toUpperCase()];
-    if(showLive&&r)return fmt12(arr?(r.expArr||addMins(st.arr_time,r.dArr)):(r.expDep||addMins(st.dep_time,r.dDep)));
-    return fmt12(arr?st.arr_time:st.dep_time);
-  };
-  const d=new Date();d.setDate(d.getDate()+offset);
-  const dateTxt=d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
-  let statusHtml;
-  if(showLive&&cur){
-    statusHtml=`<div class="hero-status"><div class="hero-check">✓</div><div class="hero-status-main"><small>${departed?'Departed':'At station'}</small><b>${esc(cur.name||cur.code)}</b><span>${esc(dateTxt)}${expTime(cur,!departed)?', '+esc(expTime(cur,!departed)):''} · <span class="rel-upd">${esc(relUpdated(lv.updatedTs))}</span></span></div>${next?`<div class="hero-next"><small>Next: ${esc(next.name||next.code)}</small><b>${esc(expTime(next,true))}</b></div>`:''}</div>`;
-  }else{
-    statusHtml=`<div class="hero-status"><div class="hero-check wait">…</div><div class="hero-status-main"><small>${livePending?'Loading live status':'Live status not available'}</small><b>${esc(origin?(origin.name||origin.code):'')}</b><span>${esc(dateTxt)} · Showing scheduled timetable</span></div>${dest?`<div class="hero-next"><small>Destination</small><b>${esc(expTime(dest,true))}</b></div>`:''}</div>`;
-  }
-  const a=showLive&&cur?cur:origin;
-  const b=showLive&&next?next:(stops[1]||dest);
-  const c=dest;
-  const point=(st,label,cls,time)=>st?`<div class="${cls}"><small>${esc(label)}</small><i>${cls==='done'?'✓':''}</i><b>${esc(st.name||st.code)}</b><span>${esc(time||'')}</span></div>`:'<div></div>';
-  const tl=`<div class="hero-tl">${point(a,showLive?(departed?'Departed':'At'):'Starts',showLive?'done':'',expTime(a,showLive&&!departed))}${point(b,showLive?'Arriving':'Next','',expTime(b,true))}${point(c,'Destination','',expTime(c,true))}</div>`;
-  $('detailHeroStatus').innerHTML=statusHtml+tl;
-}
 function renderDetail(num,offset,s,lv,livePending){
     const stops=(s.stations||[]).filter(st=>st.is_stop!==false);
     const liveRows=lv?lv.rows:[];
@@ -1365,11 +1219,10 @@ function renderDetail(num,offset,s,lv,livePending){
           detailState.classes=classesByTrain[String(num)]||[];
           detailState.rake=detailState.rake||rakeByTrain[String(num)]||'';
           renderDetailClasses();
-          if(detailState&&detailState.schedule)renderHero(num,offset,detailState.schedule,(detailState.schedule.stations||[]).filter(st=>st.is_stop!==false),detailState.live||null,detailState.curIdx??-1,!detailState.live);
         }
       }).catch(()=>{});
     }
-    detailState.live=lv;detailState.schedule=s;
+    detailState.live=lv;
     addHistory(num,name,(s.from_stn&&s.to_stn)?s.from_stn+' - '+s.to_stn:'');
     let curIdx=-1;
     if(showLive){
@@ -1385,8 +1238,6 @@ function renderDetail(num,offset,s,lv,livePending){
     const curName=curStop?(curStop.name||curStop.code):(lv?lv.curName:'');
     const curDeparted=!!(lv&&(lv.departed||(curRow&&curRow.departed)));
     const statusWord=curDeparted?'Departed':'At';
-    detailState.curIdx=curIdx;
-    renderHero(num,offset,s,stops,lv,curIdx,livePending);
     let lastDay=null,html='';
     stops.forEach((st,i)=>{
       const day=st.day??1;
@@ -1500,7 +1351,8 @@ function renderDetail(num,offset,s,lv,livePending){
       title.textContent='Live status not available';title.className='st-title';
       sub.textContent='Showing scheduled timetable';
     }
-
+    const cur=$('curStop');
+    if(cur)setTimeout(()=>cur.scrollIntoView({behavior:'smooth',block:'center'}),80);
 }
 
 async function openTrain(num,dayOffset,seg){
@@ -1513,10 +1365,6 @@ async function openTrain(num,dayOffset,seg){
   showView('detail');
   const localName=(NE_TRAINS.find(([n])=>n===String(num))||[])[1];
   $('detailTitle').textContent=localName?String(num)+' - '+localName:String(num);
-  $('detailNumChip').textContent=String(num);
-  $('detailName').textContent=localName||'Loading…';
-  $('detailRoute').textContent='';$('detailMeta').textContent='';
-  $('detailHeroStatus').innerHTML='<div class="hero-status"><div class="hero-check wait">…</div><div class="hero-status-main"><small>Loading</small><b>Train '+esc(num)+'</b><span>Fetching schedule and live status</span></div></div>';
   $('coachPanel').classList.add('hidden');
   detailHelperStops=[];detailHelperIdx=0;detailHelperManual=false;renderDetailHelper();
   const d=new Date();d.setDate(d.getDate()+offset);

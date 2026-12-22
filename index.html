@@ -331,6 +331,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 .helper-value .sep{color:#9aa0a3;font-weight:400}
 .verify-badge{display:inline-block;vertical-align:1px;margin-left:6px;background:#fff3e0;color:#b45309;border:1px solid #f2c078;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:700;letter-spacing:.3px;text-transform:uppercase}
 .helper-note{margin-top:10px;color:var(--muted);font-size:12.5px;line-height:1.45}
+.pillbar{flex-wrap:wrap}
+.helper-pill{flex:1 1 150px;background:#fff;color:var(--blue-d);border-color:#fff;font-weight:700}
+.helper-btn-wrap{padding:12px 14px;background:#f4f4f2}
+.helper-open-btn{width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;gap:9px;appearance:none;border:1.6px solid #b9d2ea;border-radius:12px;background:#fff;color:var(--blue-d);font:inherit;font-size:16.5px;font-weight:700;box-shadow:0 1px 3px rgba(16,42,67,.13),0 4px 14px rgba(16,42,67,.06);cursor:pointer}
+.helper-open-btn svg{width:20px;height:20px;flex:0 0 auto}
+.helper-open-btn:active{transform:translateY(1px);background:#eef5fc}
+.helper-overlay{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);z-index:130;background:rgba(4,32,54,.55);display:flex;align-items:flex-end}
+.helper-sheet{width:100%;max-height:88dvh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:8px 14px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 28px rgba(0,0,0,.3);transition:transform .22s ease;touch-action:pan-y}
+.helper-sheet-handle{width:52px;height:5px;border-radius:3px;background:#9db8d2;margin:2px auto 12px;cursor:pointer;touch-action:none;padding:8px 0;background-clip:content-box}
+.helper-sheet .helper-wrap{padding:0;background:transparent}
+.helper-sheet .helper-card{border:0;box-shadow:none;padding:2px 2px 4px}
 @media(max-width:380px){.helper-wrap{padding:10px 12px}.helper-card{padding:14px}.helper-call{font-size:15px}.helper-row{gap:12px}.helper-value{font-size:14.5px}}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -427,10 +438,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 <button class="pill" id="alarmBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.6M5 3 2.8 5.2M19 3l2.2 2.2"/></svg>Alarm</button>
 <button class="pill" id="coachBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2"/></svg>Coach</button>
 <button class="pill" id="detailShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.8 6.8-4M8.4 13.2l6.8 4"/></svg>Share</button>
+<button class="pill helper-pill" id="detailHelperBtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>Station Helper</button>
 </div>
 <div id="detailClasses" class="detail-classes"></div>
 <div id="coachPanel" class="coach-panel hidden"></div>
-<div id="detailHelper"></div>
 <div class="blackbar"><span>Arrival</span><span class="c" id="detailDayLabel"></span><span class="r">Departure</span></div>
 <div id="detailBody" class="timeline"></div>
 <div class="statusbar" id="statusBar">
@@ -455,7 +466,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 <div class="to-row"><span class="ret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v7a3 3 0 0 0 3 3h11M15 9l5 5-5 5"/></svg></span>
 <div class="rel"><input id="stationToQ" placeholder="To Station (Optional)" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="stationToAC" aria-label="To station optional"><div class="ac hidden" id="stationToAC" role="listbox"></div></div>
 <button class="clearbtn hidden" id="stationToClear" aria-label="Clear to station">✕</button></div>
-<div id="stationHelper"></div>
+<div class="helper-btn-wrap"><button class="helper-open-btn" id="stationHelperBtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span>Station Helper</span></button></div>
 <div class="blackbar station-bar"><span></span><span>SCHEDULED</span><button id="stationSort" aria-label="Sort by expected time">EXPECTED <span id="stationSortArrow">▲</span></button></div>
 <div id="stationResults"></div>
 </section>
@@ -474,6 +485,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 </div></main>
 </section>
 
+<div id="helperOverlay" class="helper-overlay hidden" role="dialog" aria-modal="true" aria-label="Station Helper"><div class="helper-sheet" id="helperSheet"><div class="helper-sheet-handle" id="helperSheetHandle" aria-hidden="true"></div><div id="helperSheetBody"></div></div></div>
 <div id="dialogOverlay" class="dialog-overlay hidden" role="dialog" aria-modal="true"><div class="dialog-card"><div class="dialog-head" id="dialogTitle"></div><div class="dialog-body" id="dialogBody"></div><button class="dialog-cancel" id="dialogCancel">Cancel</button></div></div>
 <div id="drawer" class="drawer hidden"><div class="drawer-panel">
 <h2>RailTrack</h2>
@@ -1031,21 +1043,53 @@ function stationHelperHtml(code,name){
     <div class="helper-note">Station numbers may activate during disruption. Checked ${STATION_HELP_CHECKED}.</div>
   </div></div>`;
 }
+let stationHelperCurrent=null,helperSheetMode=null;
 function renderStationHelper(st){
-  const box=$('stationHelper');if(!box)return;
-  box.innerHTML=st?stationHelperHtml(st.code,st.name):'';
+  stationHelperCurrent=st?{code:st.code,name:st.name}:null;
+  if(helperSheetMode==='station')renderHelperSheet();
 }
 let detailHelperStops=[],detailHelperIdx=0,detailHelperManual=false;
 function renderDetailHelper(){
-  const box=$('detailHelper');if(!box)return;
-  if(!detailHelperStops.length){box.innerHTML='';return}
   if(detailHelperIdx>=detailHelperStops.length)detailHelperIdx=0;
-  const tabs=detailHelperStops.length>1
-    ?'<div class="helper-tabs">'+detailHelperStops.map((x,i)=>`<button type="button" class="helper-tab${i===detailHelperIdx?' sel':''}" data-helper-idx="${i}">${esc(x.label)}</button>`).join('')+'</div>'
-    :'';
-  const cur=detailHelperStops[detailHelperIdx];
-  box.innerHTML=stationHelperHtml(cur.code,cur.name).replace('<div class="helper-card">','<div class="helper-card">'+tabs);
+  if(helperSheetMode==='detail')renderHelperSheet();
 }
+function renderHelperSheet(){
+  const body=$('helperSheetBody');if(!body)return;
+  if(helperSheetMode==='detail'&&detailHelperStops.length){
+    if(detailHelperIdx>=detailHelperStops.length)detailHelperIdx=0;
+    const tabs=detailHelperStops.length>1
+      ?'<div class="helper-tabs">'+detailHelperStops.map((x,i)=>`<button type="button" class="helper-tab${i===detailHelperIdx?' sel':''}" data-helper-idx="${i}">${esc(x.label)}</button>`).join('')+'</div>'
+      :'';
+    const cur=detailHelperStops[detailHelperIdx];
+    body.innerHTML=stationHelperHtml(cur.code,cur.name).replace('<div class="helper-card">','<div class="helper-card">'+tabs);
+  }else if(helperSheetMode==='station'&&stationHelperCurrent){
+    body.innerHTML=stationHelperHtml(stationHelperCurrent.code,stationHelperCurrent.name);
+  }else{
+    body.innerHTML=stationHelperHtml('','Station');
+  }
+}
+function openHelperSheet(mode){
+  helperSheetMode=mode;renderHelperSheet();
+  const ov=$('helperOverlay'),sheet=$('helperSheet');
+  sheet.style.transform='';ov.classList.remove('hidden');
+}
+function closeHelperSheet(){
+  helperSheetMode=null;
+  $('helperOverlay').classList.add('hidden');
+  $('helperSheet').style.transform='';
+}
+$('stationHelperBtn').addEventListener('click',()=>openHelperSheet('station'));
+$('detailHelperBtn').addEventListener('click',()=>openHelperSheet('detail'));
+$('helperOverlay').addEventListener('click',e=>{if(e.target.id==='helperOverlay')closeHelperSheet()});
+$('helperSheetBody').addEventListener('click',e=>{const b=e.target.closest('[data-helper-idx]');if(!b)return;detailHelperIdx=parseInt(b.dataset.helperIdx,10)||0;detailHelperManual=true;renderHelperSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&helperSheetMode)closeHelperSheet()});
+let helperDragY=null;
+const helperHandle=$('helperSheetHandle');
+helperHandle.addEventListener('pointerdown',e=>{helperDragY=e.clientY;try{helperHandle.setPointerCapture(e.pointerId)}catch(_){}$('helperSheet').style.transition='none'});
+helperHandle.addEventListener('pointermove',e=>{if(helperDragY===null)return;const dy=Math.max(0,e.clientY-helperDragY);$('helperSheet').style.transform='translateY('+dy+'px)'});
+const helperDragEnd=e=>{if(helperDragY===null)return;const dy=Math.max(0,e.clientY-helperDragY);helperDragY=null;$('helperSheet').style.transition='';if(dy>45)closeHelperSheet();else $('helperSheet').style.transform=''};
+helperHandle.addEventListener('pointerup',helperDragEnd);
+helperHandle.addEventListener('pointercancel',helperDragEnd);
 
 /* ---------- train detail ---------- */
 function renderDetailClasses(){
@@ -1061,7 +1105,6 @@ $('detailClasses').addEventListener('click',e=>{
   renderDetailClasses();
   if(routeState)renderRouteResults();
 });
-$('detailHelper').addEventListener('click',e=>{const b=e.target.closest('[data-helper-idx]');if(!b)return;detailHelperIdx=parseInt(b.dataset.helperIdx,10)||0;detailHelperManual=true;renderDetailHelper()});
 let detailState=null,detailTick=null;
 const TRAIN_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2M8.5 13.5h.01M15.5 13.5h.01"/></svg>';
 const PIN_SVG='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" fill="#e53935"/><circle cx="12" cy="10" r="2.7" fill="#fff"/></svg>';

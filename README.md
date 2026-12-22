@@ -9,3 +9,5 @@ Live: https://sauravhhh.com/RailTrack/
 Classes are shown per train from Loko data and can be selected to filter results.
 
 Station Helper button (directly visible near Share on train detail and on the station board) opens a sheet showing tap-to-call 139/112 and manually checked station helplines for selected Assam/North East stations (checked 21 Dec 2026); unknown stations show 139/112 only.
+
+Train detail uses a blue hero with live departed/next glass status, 3-point timeline and approaching-next-station card from real schedule/live data; Station Helper remains a button near Share.

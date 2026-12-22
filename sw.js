@@ -1,4 +1,4 @@
-const CACHE='railtrack-v39';
+const CACHE='railtrack-v40';
 const SHELL=['./','index.html','manifest.json?v=2','icon-v2-192.png','icon-v2-512.png','icon-v2-maskable-512.png','apple-touch-icon-v2.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
